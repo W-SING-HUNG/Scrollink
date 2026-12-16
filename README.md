@@ -1,78 +1,91 @@
-<h1 align="center">
-  <img width="100%" src="docs/cover.svg" alt="叠影 Scrollink · 将多屏聊天拼接成长图，整理为匿名问答。">
-</h1>
+<h1 align="center">叠影 Scrollink</h1>
 
-<p align="center"><strong>把多屏聊天整理成独立问答图。</strong></p>
+<p align="center"><strong>拼接长图，匿名分享。</strong></p>
+<p align="center">在浏览器里对齐多屏截图，遮挡隐私，把完整记录或选中的问答导出为图片与 PDF。</p>
 <p align="center">
-  <a href="docs/getting-started.md">快速开始</a> ·
-  <a href="docs/portfolio.md">作品解读</a> ·
-  <a href="docs/README.md">源码</a> ·
+  <a href="https://github.com/W-SING-HUNG/Scrollink/releases/download/v1.7.0/Scrollink-1.7.0-Preview.html"><strong>下载免安装示例</strong></a>&nbsp;·&nbsp;
+  <a href="https://github.com/W-SING-HUNG/Scrollink/releases/download/v1.7.0/Scrollink-Accounts-1.7.0.zip"><strong>完整源码</strong></a><br>
+  <a href="docs/getting-started.md">快速开始</a>&nbsp;·&nbsp;
   <a href="README.en.md">English</a>
 </p>
 
-## 三屏群聊，三张回答
-
-摄影社出发前，群里有人问：「下雨也去吗？」只截一句「小雨照常」，就漏掉了暴雨改期和通知时间。转发整段聊天，又会带出昵称、集合点和报名码。
-
-叠影在浏览器里拼好截图，为重复头像换上同一代号。选好问答，检查遮挡，再导出长图、分张图片或 A4 PDF。
-
 <p align="center">
-  <a href="product/web/case-1.png"><img width="32%" src="product/web/case-1.png" alt="器材：只带手机能否参加"></a>
-  <a href="product/web/case-2.png"><img width="32%" src="product/web/case-2.png" alt="天气：小雨照常，暴雨改期"></a>
-  <a href="product/web/case-3.png"><img width="32%" src="product/web/case-3.png" alt="合照：发布前征得入镜者同意"></a>
+  <a href="docs/stitch-full.png"><img width="100%" src="docs/stitching-overview.png" alt="三张 780 × 1,688 的虚构聊天截图，经两处重叠对齐，拼成 780 × 3,564 的完整长图。"></a>
+</p>
+<p align="center">
+  周末摄影社 · 三张原图 → 两道接缝 → 一张完整长图<br>
+  A、B 是图外的接缝标记，完整长图为未遮挡的虚构示例。<br>
+  <a href="product/client/assets/club-1.webp">原图 1</a> ·
+  <a href="product/client/assets/club-2.webp">原图 2</a> ·
+  <a href="product/client/assets/club-3.webp">原图 3</a> ·
+  <a href="docs/stitch-full.png"><strong>查看 780 × 3,564 完整长图</strong></a>
 </p>
 
-<p align="center">虚构群聊导出图，点图放大。<br>
-<a href="product/web/show-before.webp">原始截图</a> → <a href="product/web/show-after.png">遮挡后</a> → <a href="docs/portfolio.md">选段成片</a></p>
+## 从接缝到成片
 
-## 选择一种开始方式
+「小雨照常」只回答了一半。先检查截图交接处有没有重复或漏字，再把头像换成统一代号，保留暴雨改期的条件和通知时间。下面是同一组虚构素材的两步实际操作。
 
-### 直接体验
+<p align="center">
+  <a href="docs/ui-seam-editor.png"><img width="100%" src="docs/ui-seam-editor.png" alt="工作台的接缝编辑：左侧是相邻两张原图及橙色裁切线，右侧显示拼接后接缝附近的内容。"></a>
+</p>
+<p align="center"><strong>1. 调整接缝。</strong> 工作台并排显示相邻原图和结果，可沿橙线调整裁切。</p>
 
-已有 **Scrollink-1.7.0-Preview.html** 时，直接用桌面浏览器打开。若拿到的是源码，可在根目录使用 [Node.js](https://nodejs.org/) 24.x（至少 24.15，含 npm）生成它：
+<p align="center">
+  <a href="docs/ui-example-export.png"><img width="100%" src="docs/ui-example-export.png" alt="免登录示例的导出界面：天气和合照已匿名，右侧显示分张 ZIP 已生成，包内有两张图。"></a>
+</p>
+<p align="center"><strong>2. 预览并出图。</strong> 免登录示例保留已匿名的「天气」与「合照」，各自导出为一张图。</p>
 
-```sh
-npm run preview
-```
+<p align="center">
+  <a href="product/web/show-before.webp">遮挡前</a> → <a href="product/web/show-after.png"><strong>遮挡后</strong></a> ·
+  <a href="docs/portfolio.md">查看这组案例怎么做</a>
+</p>
 
-打开 `preview/Scrollink-1.7.0-Preview.html`，选择 **试用一段聊天**。在「选段」里取消「器材」，保留「天气」与「合照」，再选择「导出 → 分张 → 下载 ZIP」，确认「保存 ZIP」。下载的 ZIP 应当只有上面第二、第三组问答。演示只使用内置素材和预设匿名位置。
+<details>
+<summary>查看三张导出样例</summary>
 
-### 用自己的截图
+<p align="center">
+  <a href="product/web/case-1.png"><img width="32%" src="product/web/case-1.png" alt="器材问答：只带手机能否参加。"></a>
+  <a href="product/web/case-2.png"><img width="32%" src="product/web/case-2.png" alt="天气问答：小雨照常，暴雨改期。"></a>
+  <a href="product/web/case-3.png"><img width="32%" src="product/web/case-3.png" alt="合照问答：发布前征得入镜者同意。"></a>
+</p>
 
-使用 Node.js 24.x（至少 24.15）。Windows 可双击 `Start-Trial.cmd`；也可以在项目目录运行：
+</details>
+
+## 试一次拼接与出图
+
+1. 在桌面浏览器打开下载好的 `Scrollink-1.7.0-Preview.html`，选择「试用一段聊天」。
+2. 在「拼接」切换「三张原图」和「拼接结果」，点两道接缝核对重叠。切到「匿名」，查看同一组素材的遮挡效果。
+3. 在「选段」取消「器材」，保留「天气」和「合照」；选择「导出 → 分张 → 下载 ZIP」，再点「保存 ZIP」。解压后应当只看到这两张问答图。
+
+离线示例只使用内置素材和预设遮挡，无需安装或登录。下载[示例成片](https://github.com/W-SING-HUNG/Scrollink/releases/download/v1.7.0/Scrollink-1.7.0-Examples.zip)也可以直接查看长图、分张和 PDF。
+
+## 用自己的截图
+
+下载[完整源码 `Scrollink-Accounts-1.7.0.zip`](https://github.com/W-SING-HUNG/Scrollink/releases/download/v1.7.0/Scrollink-Accounts-1.7.0.zip)，解压并进入含 `package.json` 的目录。安装 [Node.js](https://nodejs.org/) 24.x（至少 24.15，含 npm）。Windows 可双击 `Start-Trial.cmd`；Windows、macOS、Linux 也可用终端启动：
 
 ```sh
 npm ci --include=optional --ignore-scripts --no-fund --no-audit
 npm run trial
 ```
 
-1. 在本机打开 [http://127.0.0.1:4391/](http://127.0.0.1:4391/)，选择「登录 → 注册测试账户」。
-2. 填入 `demo@example.invalid`，另设 15–128 字符的测试密码。进入验证页后，在启动窗口输入 **M** 并回车，回到原页面输入最新的 6 位验证码。邮件只在本机模拟。
-3. 在工作台新建项目，按阅读顺序选图；也可打开内置素材。逐处确认接缝，补充遮挡，选取需要的片段，逐屏检查后导出。
-4. 想继续编辑，先**保存项目**，设置独立的项目密码。在启动窗口输入 **Q** 并回车停止。再次运行 `npm run trial` 后，用原测试账户登录。
+在 [本机首页](http://127.0.0.1:4391/) 选择「登录 → 注册测试账户」，用 `demo@example.invalid` 和 15–128 字符的独立测试密码注册。在启动窗口输入 **M** 并回车，回原浏览器填写收件箱里最新的注册验证码。进入工作台后新建项目或打开内置素材。首次安装需联网；测试邮件只出现在本机收件箱。详见[快速开始与排障](docs/getting-started.md)。
 
-首次安装需联网。预览与试用均无需配置真实邮箱或域名。遇到安装、启动或本机项目问题，先看[快速开始与排障](docs/getting-started.md)。
+| 用途 | 使用方式 |
+| --- | --- |
+| 分享成片 | 选长图 PNG、分张 PNG/ZIP 或图片型 A4 PDF。发送前打开成片，复核接缝、头像、昵称、引文和图码。 |
+| 下次继续 | 用「保存项目」加密保存。浏览器、站点、账户需与保存时相同；项目名、时间和大小可见。 |
+| 换设备 | 下载加密的 `.scrollink` 工程，单独保管项目密码。它包含原图，文件名可见；对外分享请选择成片。 |
 
-## 分享成片，保留工程
+支持静态 PNG、JPEG、WebP。每组最多 24 张，每张至多 24 MiB、1,600 万像素，尺寸上限 4,096 × 16,384；窄屏和低内存设备的整组预算更小。图案相似的头像可能来自不同的人，请逐屏确认代号和遮挡。项目密码与登录密码独立，遗失后无法找回。
 
-| 用途 | 文件或位置 | 说明 |
-| --- | --- | --- |
-| 分享 | 长图或单张 PNG、多张 ZIP、图片型 A4 PDF | 分享前打开成片，复核头像、昵称、引用、号码和图码。PDF 不含可搜索的文字层。 |
-| 下次接着做 | 当前浏览器、站点和账户下的本机项目 | 原图和编辑内容加密，项目名、时间和大小可见。清除网站数据、换浏览器或换域名之前先下载工程备份。 |
-| 换设备 | 加密的 `.scrollink` 工程 | 含未遮挡原图，文件名可见。请勿把工程当成片分享。 |
+## 验证、开发与自托管
 
-项目密码至少 8 个字符，与登录密码分开。请妥善保存，遗失后无法通过账户找回。再次编辑后需要重新保存。
-
-支持静态 PNG、JPEG、WebP，每组至多 24 张，每张不超过 24 MiB、1,600 万像素及 4,096 × 16,384 像素。窄屏和低内存设备有更低的整组像素上限。图案相似的头像可能来自不同的人。导出前，请逐屏确认接缝与代号。
-
-## 开发与自托管
-
-- **参与开发**：[更新记录](CHANGELOG.md) · [架构和文档索引](docs/README.md) · [贡献指南](CONTRIBUTING.md) · [安全与隐私报告](SECURITY.md)
-- **验证和打包**：安装依赖后运行 `npm run verify`。收到配套源码 ZIP 时，修改前还可用 `npm run check:source` 核对包内清单。`npm run release` 验证后在本机生成源码 ZIP、单文件示例和校验和。[发行说明](docs/releasing.md) · [1.7.0 验收](docs/verification.md)
-- **独立站**：[部署与恢复](docs/deploy.md) · [接口](docs/api.md) · [上线条件](docs/release-gates.md)。独立邮箱账户支持注册、验证、登录、找回和改密。单实例 SQLite 支持最多 50 个受邀邮箱。项目保留在浏览器本地。正式站另需 HTTPS、私有持久卷和发件服务。
+- **校验下载件**：仅上面的 `Scrollink-Accounts-1.7.0.zip` 带包内清单，解压后、修改前可运行 `npm run check:source`。GitHub 自动生成的 **Source code (zip/tar.gz)** 与 Git 检出不带清单；安装依赖后用 `npm run verify`。也可以从任一源码副本运行 `npm run preview`，无需安装项目依赖。
+- **参与开发**：[更新记录](CHANGELOG.md) · [开发与文档索引](docs/README.md) · [贡献指南](CONTRIBUTING.md) · [验证指南](docs/verification.md) · [私下报告安全问题](SECURITY.md)
+- **运行独立站**：独立邮箱账户支持注册、验证、登录、找回和改密。单实例 SQLite 最多允许 50 个受邀邮箱；项目保存在浏览器，不会随登录同步。部署需配置 HTTPS、私有持久卷和邮件服务。[部署与恢复](docs/deploy.md) · [接口](docs/api.md) · [上线检查](docs/release-gates.md)
 
 ## 作者与许可
 
 [翁成航 (Chenghang Weng)](https://github.com/W-SING-HUNG) · [NOTICE](NOTICE) · [素材与署名](docs/credits.md)
 
-项目自有且有权授权的代码、文档、虚构示例和自绘素材（含图标、封面与标题字形）采用 [MIT 许可](LICENSE)。[第三方组件](docs/third-party.md)按各自许可使用；用户输入不在本项目许可范围内。MIT 许可不授予项目商标使用权，也不表示官方背书。
+项目自有且有权授权的代码、文档、虚构示例、自绘图标、封面与标题字形使用 [MIT 许可](LICENSE)。[第三方组件](docs/third-party.md)保留各自条款。用户输入、项目商标使用权与官方背书不在许可范围内。

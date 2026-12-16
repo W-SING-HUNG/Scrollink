@@ -1,4 +1,4 @@
-# 从源码开始
+# 开始使用叠影
 
 - [只试示例](#只试示例)：用虚构聊天导出第一份成片。
 - [本机工作台](#本机工作台)：处理自己的截图，保存并重开项目。
@@ -13,13 +13,13 @@
 
 ### 只试示例
 
-```sh
-npm run preview
-```
+[下载免安装示例](https://github.com/W-SING-HUNG/Scrollink/releases/download/v1.7.0/Scrollink-1.7.0-Preview.html)，用桌面浏览器打开 HTML 即可。若已下载源码，在源码目录运行 `npm run preview`（只用 Node.js 内置模块），再打开 `preview/` 中生成的 HTML。
 
-这条命令仅使用 Node.js 内置模块。在桌面浏览器中打开 `preview/` 里的 `Scrollink-*-Preview.html`，选择「试用一段聊天」。调整拼接、匿名与选段，下载长图、分张图片或 PDF。分张导出时，一张保存为 PNG，多张打包为 ZIP。示例只使用虚构内容，关闭前请下载成片。要实际注册或导入图片，请按下节启动工作台。
+选择「试用一段聊天」。在「拼接」切换「三张原图」与「拼接结果」，点接缝看重叠处。再试匿名和选段，关闭前下载成片。分张导出时，一张保存为 PNG，多张打包为 ZIP。示例只使用虚构内容；想导入自己的图片，请继续下节。
 
 ### 本机工作台
+
+[下载完整源码 `Scrollink-Accounts-1.7.0.zip`](https://github.com/W-SING-HUNG/Scrollink/releases/download/v1.7.0/Scrollink-Accounts-1.7.0.zip)并解压。正式源码包与 GitHub 自动源码 ZIP 的校验差异见[验证指南](verification.md)。
 
 **Windows** 可双击完整解压目录里的 `Start-Trial.cmd`；若提示安装依赖，确认后按 **Y**。脚本会构建工作台，并尝试打开默认浏览器。也可以和 macOS、Linux 一样使用下面的命令。
 

@@ -19,7 +19,15 @@ test('Distribution: explicit candidate status, attribution and current paths agr
     assert.ok(text(doc).includes(url),doc)
   }
   for (const doc of ['README.md','README.en.md']) {
-    assert.ok(text(doc).includes('src="docs/cover.svg"'),doc)
+    assert.ok(text(doc).includes('src="docs/stitching-overview.png"'),doc)
+    assert.ok(text(doc).includes('href="docs/stitch-full.png"'),doc)
+    for(const image of ['ui-seam-editor.png','ui-example-export.png']) {
+      assert.ok(text(doc).includes('src="docs/'+image+'"') && text(doc).includes('href="docs/'+image+'"'),doc)
+      assert.ok(files.get('docs/'+image).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),image)
+    }
+    for (const asset of ['Scrollink-'+pkg.version+'-Preview.html','Scrollink-Accounts-'+pkg.version+'.zip']) {
+      assert.ok(text(doc).includes(pkg.author.url+'/Scrollink/releases/download/v'+pkg.version+'/'+asset),doc)
+    }
     for (let i=1;i<=3;i++) assert.ok(text(doc).includes('src="product/web/case-'+i+'.png"'),doc)
   }
   assert.doesNotMatch(text('docs/cover.svg'), /<script|foreignObject|(?:xlink:)?href="(?!#)/i)

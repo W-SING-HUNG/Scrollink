@@ -12,7 +12,7 @@
 | `/login` 等 | 单独处理邮箱账户、验证、找回和退出；不在官网代收信息。 | [账户流程](../server/account-routes.mjs)、[账户界面](../views/account.mjs) |
 | `/app` | 校验身份后显示工作台，继续项目或创建新内容。 | [服务分发](../server/app.mjs)、[会话](../server/sessions.mjs)、[工作台首页](../product/client/workbench.js)、[编辑流程](../product/client/app.js) |
 
-旧书签只由[固定跳转表](../product/web/legacy.mjs)接入，不构成另一套导航。服务端先按身份和运行方式选择构建结果，**构建件数量不是页面数量**。单文件示例由[离线装配器](../preview/sampler.mjs)仅选出公开页面和虚构示例；它不是账户站点。
+[固定跳转表](../product/web/legacy.mjs)处理旧书签。站点根据登录状态提供访客页或工作台；[离线装配器](../preview/sampler.mjs)把公开页面和虚构示例打包成单个 HTML 文件。账户服务只随工作台启动。
 
 ## 从一组图片到文件
 

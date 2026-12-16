@@ -21,7 +21,7 @@ const sources = {
   'tests': /^[\w.-]+\.mjs$/,
   'scripts': /^(?:[\w.-]+\.mjs|source-files\.txt)$/,
   'preview': /^[\w-]+\.mjs$/,
-  'docs': /^(?:(?:README|api|architecture|credits|deploy|getting-started|navigation|portfolio|release-gates|releasing|third-party|verification)\.md|media-inventory\.json|(?:sequence|cover|hotpot)\.svg)$/,
+  'docs': /^(?:(?:README|api|architecture|credits|deploy|getting-started|navigation|portfolio|release-gates|releasing|third-party|verification)\.md|media-inventory\.json|(?:sequence|cover|hotpot)\.svg|(?:stitch-full|stitching-overview|ui-seam-editor|ui-example-export)\.png)$/,
   'product/client': /^(?:[\w-]+\.(?:js|css)|index\.html)$/,
   'product/client/assets': /^(?:(?:demo-\d|demo-long|club-\d|ticket|walk-\d|proof-\d)\.webp|mark\.svg)$/,
   'product/scripts': /^(?:[\w-]+\.mjs|(?:press-type|repository-cover|hotpot-card)\.py|sample-(?:art|club)\.cjs)$/,

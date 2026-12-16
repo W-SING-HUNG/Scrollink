@@ -6,7 +6,10 @@
 
 ## 安装与验证
 
-先核对可信来源提供的文件摘要，再解压到独立目录。使用 Node.js 24.x（至少 24.15）。配套源码 ZIP 能在安装依赖前逐字节检查，Git 检出可从第二条开始。
+使用 Node.js 24.x（至少 24.15）。先核对可信来源提供的文件摘要，再将下载件解压到独立目录。
+
+- [Scrollink-Accounts-1.7.0.zip](https://github.com/W-SING-HUNG/Scrollink/releases/download/v1.7.0/Scrollink-Accounts-1.7.0.zip) 带包内清单。解压后、修改前可用 `npm run check:source` 核对，无需安装依赖。
+- GitHub 自动生成的 **Source code (zip/tar.gz)** 和 Git 检出不带包内清单。从第二条开始，安装依赖后运行 `npm run verify`。
 
 ```sh
 npm run check:source

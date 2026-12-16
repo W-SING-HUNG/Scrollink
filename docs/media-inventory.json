@@ -27,6 +27,53 @@
       "sha256": "c9d26c1fc6de3c723713e95284b4b4d192364d4b0e2288bb5ab1353faaaada5d"
     },
     {
+      "path": "docs/stitch-full.png",
+      "kind": "sample",
+      "source": [
+        "product/client/assets/club-1.webp",
+        "product/client/assets/club-2.webp",
+        "product/client/assets/club-3.webp",
+        "product/client/stitch.js",
+        "product/client/demo-scene.js"
+      ],
+      "sha256": "5133ba07cc4a5d66f20d96f4400aed4b1103cbcbfbc55c07c636a50240125610"
+    },
+    {
+      "path": "docs/stitching-overview.png",
+      "kind": "art",
+      "source": [
+        "product/client/assets/club-1.webp",
+        "product/client/assets/club-2.webp",
+        "product/client/assets/club-3.webp",
+        "docs/stitch-full.png"
+      ],
+      "sha256": "798f894f956254a4eb7154800782d3245586d690ed80696d1856e9d20578fe41"
+    },
+    {
+      "path": "docs/ui-example-export.png",
+      "kind": "sample",
+      "source": [
+        "product/client/demo-desk.js",
+        "product/client/demo-core.js",
+        "product/client/assets/club-1.webp",
+        "product/client/assets/club-2.webp",
+        "product/client/assets/club-3.webp"
+      ],
+      "sha256": "dcd0aa97445733948d2f11eef2404625f474ec27f79053f630dbe3b6aa3417c6"
+    },
+    {
+      "path": "docs/ui-seam-editor.png",
+      "kind": "sample",
+      "source": [
+        "product/client/seams.js",
+        "product/client/seam-review.js",
+        "product/client/assets/club-1.webp",
+        "product/client/assets/club-2.webp",
+        "product/client/assets/club-3.webp"
+      ],
+      "sha256": "fae79ed94d801c1db1062d93ecc8336dbb30f11cf74d3d5ac0f5bbe3f293e96c"
+    },
+    {
       "path": "product/client/assets/club-1.webp",
       "kind": "sample",
       "source": [

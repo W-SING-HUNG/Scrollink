@@ -29,7 +29,11 @@ docs/portfolio.md
 docs/release-gates.md
 docs/releasing.md
 docs/sequence.svg
+docs/stitch-full.png
+docs/stitching-overview.png
 docs/third-party.md
+docs/ui-example-export.png
+docs/ui-seam-editor.png
 docs/verification.md
 package-lock.json
 package.json
