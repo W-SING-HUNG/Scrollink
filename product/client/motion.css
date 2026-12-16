@@ -1,0 +1,42 @@
+/* Paper contact on controls, never on the image or the redaction itself.
+   Retain a stationary keyboard outline and active targets throughout. */
+:root{
+  --sl-contact:130ms cubic-bezier(.2,.02,.31,1);
+  --sl-settle:240ms cubic-bezier(.19,.73,.22,1)
+}
+.trial-hit:focus-visible:not(:disabled)+.trial-ring::after{
+  opacity:1;border-color:#165fc7;transition:none;transform:none
+}
+@media(forced-colors:active){
+  .trial-hit:focus-visible:not(:disabled)+.trial-ring::after{border-color:Highlight}
+}
+@media(prefers-reduced-motion:no-preference){
+  :is(.desk-create,.home-header button,.trial-button,.studio-head button,.workspace-tools button,.recent-entry):active:not(:disabled){transform:none}
+  :is(.desk-create,.trial-edit,.studio-head button) :is([data-icon],.trial-symbol){
+    transition:transform var(--sl-contact)
+  }
+  .desk-create:active [data-icon],.studio-head button:active:not(:disabled) [data-icon]{transform:scale(.9)}
+  .workspace-tools button[aria-pressed=true]>[data-icon],.save-trigger.saved-here>[data-icon],.sl-toast.success .sl-toast-icon{
+    animation:sl-ink-contact var(--sl-settle)
+  }
+  @keyframes sl-ink-contact{
+    0%{transform:scale(.84)}68%{transform:scale(1.05)}100%{transform:scale(1)}
+  }
+  @media(hover:hover) and (pointer:fine){
+    .trial-edit:hover:not(:disabled) .trial-symbol{transform:translateX(2px)}
+  }
+  /* The original, synthetic practice pixels change synchronously. Only the
+     registration imprint fades; a focused ring is still visually distinct. */
+  .trial-ring>.motion-imprint{
+    position:absolute;pointer-events:none;inset:-2px;border:2px solid #c13a21;
+    border-radius:4px;opacity:0
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .trial-ring>.motion-imprint{display:none}
+  .trial-ring::after,.trial-hit:hover:not(:disabled)+.trial-ring::after,
+  .trial-hit:active:not(:disabled)+.trial-ring::after,
+  :is(.desk-create,.home-header button,.trial-button,.studio-head button,.workspace-tools button,.recent-entry):active:not(:disabled){
+    animation:none!important;transition:none!important;transform:none
+  }
+}

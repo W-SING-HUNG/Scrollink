@@ -1,0 +1,107 @@
+/* The same four destinations at every width. No duplicate mobile tree,
+   disclosure state, or script needed to read or navigate these pages. */
+html{scrollbar-gutter:stable}
+.portal-mast{position:relative;z-index:5;background:var(--ik-base);container-type:inline-size}
+.portal-mast .site-head{
+  display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;
+  gap:4px clamp(18px,3vw,42px);padding-block:clamp(11px,2svh,20px);
+  border-bottom:1px solid var(--ik-line)
+}
+.site-head .signature{margin-right:auto;min-width:44px;min-height:44px}
+.site-head .portal-nav{display:flex;flex-wrap:wrap;gap:0 clamp(15px,2.4vw,35px)}
+.portal-nav a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;position:relative;white-space:nowrap;
+  font:570 1rem/1.4 var(--ik-ui);color:#373b36
+}
+.portal-nav a[aria-current]{color:var(--ik-text)}
+.portal-nav a::after{
+  content:'';position:absolute;inset:auto .28em 1px;height:3px;border-radius:2px;
+  background:var(--ik-signal);transform:scaleX(0);transform-origin:left
+}
+.portal-nav a:is([aria-current],:focus-visible)::after{transform:scaleX(1)}
+.portal-mast .site-head .account-entry{
+  display:inline-flex;min-width:4.75rem;min-height:44px;
+  padding:.55rem 1.15rem;border-radius:100px;
+  font:620 .97rem/1.35 var(--ik-ui);color:var(--ik-text);
+  border:1px solid #8a8e84;background:var(--ik-paper);white-space:nowrap
+}
+.site-head .access-status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.portal-mast :focus-visible{outline-offset:1px}
+.opening .intro .get-started{flex-wrap:wrap;gap:.6rem clamp(14px,1.7vw,27px)}
+.opening .intro .get-started .local-note{
+  display:inline-flex;align-items:center;gap:.37rem;color:#4c534b;
+  letter-spacing:0;font-size:.925rem;white-space:nowrap;line-height:1.45;margin:0
+}
+.get-started .local-note svg{color:#2c6558;flex:none}
+.get-started .see-example[hidden],.get-started .see-example:not([hidden])~.local-note{display:none}
+.get-started .see-example:not([hidden]){color:var(--ik-accent);text-decoration:underline;text-underline-offset:.32em}
+#content .questions details:last-of-type{border-bottom:1px solid var(--sl-rule)}
+.portal-foot{container-type:inline-size;color:var(--ik-paper);background:var(--ik-text);border-top:0}
+.portal-foot .foot-main{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem clamp(20px,3.5vw,54px);padding-block:clamp(18px,3vw,42px)}
+.portal-foot .signature{font-size:1.24rem;color:inherit;margin-right:auto}
+.portal-foot .signature img{height:30px;width:30px}
+.portal-foot .portal-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(15px,2.5vw,40px)}
+.portal-foot :is(a,.up){display:inline-flex;align-items:center;color:inherit;min-height:44px;white-space:nowrap;font:530 .94rem/1.45 var(--ik-ui);margin-left:0}
+.portal-foot .up::after{
+  content:'';width:.62em;height:.69em;margin-left:.45em;background:currentColor;
+  clip-path:polygon(0 43%,50% 0,100% 43%,90% 54%,57% 25%,57% 100%,43% 100%,43% 25%,10% 54%)
+}
+.portal-foot [aria-current]{color:#ffb6a4;text-decoration:underline;text-underline-offset:.31em}
+.portal-foot :focus-visible{outline-color:#9fc6ff}
+@media(max-width:669px){
+  .portal-mast .site-head{padding-block:clamp(8px,1.2svh,12px)}
+  .portal-foot .foot-main{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .portal-foot .portal-bottom{grid-area:2/1/3/-1;min-width:0;border-top:1px solid #ffffff30;justify-content:flex-start;gap:0 1.2rem}
+  .portal-foot .up{grid-area:1/2;justify-self:end}
+}
+@media(max-width:410px),(min-width:670px) and (max-width:870px){
+  .opening .intro .get-started{column-gap:12px}
+  .opening .intro .get-started .enter{font-size:1rem;padding-inline:.95rem;gap:.65rem}
+  .opening .intro .get-started .local-note{font-size:.86rem}
+}
+@media(max-width:360px){
+  .opening .intro .get-started .local-note{font-size:.81rem;gap:.21rem}
+  .opening .intro .get-started .local-note svg{width:15px}
+  .opening .intro .get-started .enter{padding-inline:.78rem}
+}
+@container(max-width:36rem){
+  .portal-mast .site-head{column-gap:clamp(8px,3vw,16px)}
+  .site-head .signature span{display:none}
+  .site-head .portal-nav{column-gap:clamp(4px,2vw,12px)}
+  .portal-nav a{font-size:.94rem}
+  .portal-mast .site-head .account-entry{min-width:3.9rem;padding-inline:.8rem;font-size:.94rem}
+}
+/* Let the wordmark yield to links at large text sizes; do not clip or
+   shrink actionable text, and let support links wrap onto another row. */
+@container(max-width:24rem){
+  .portal-foot .signature span{display:none}
+}
+@container(max-width:22rem){
+  .portal-mast .site-head{column-gap:6px}
+  .site-head .portal-nav{column-gap:2px}
+  .portal-mast .site-head .account-entry{min-width:44px;padding-inline:.6rem}
+}
+@container(max-width:18.5rem){
+  .site-head .signature b{display:none}
+  .site-head .portal-nav{column-gap:.35rem}
+  .portal-mast .site-head .account-entry{padding-inline:.25rem}
+}
+@container(max-width:13rem){
+  .portal-foot .signature b{display:none}
+}
+@media(hover:hover){
+  .portal-mast .portal-nav a:hover{color:var(--ik-accent)}
+  .portal-nav a:hover::after{transform:scaleX(1)}
+  .portal-mast .site-head .account-entry:hover{background:var(--ik-text);border-color:var(--ik-text);color:white;transform:none;box-shadow:none}
+  .portal-foot a:hover{color:#ffb6a4;text-decoration:underline;text-underline-offset:.32em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .portal-nav a::after{transition:transform var(--ik-turn) var(--ik-out)}
+  .portal-foot .up::after{transition:translate .18s var(--ik-out)}
+  .portal-foot .up:hover::after{translate:0 -3px}
+}
+@media(forced-colors:active){
+  .portal-nav a[aria-current],.portal-foot a[aria-current]{text-decoration:underline}
+  .portal-mast .site-head .account-entry{border-color:ButtonText}
+}

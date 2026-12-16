@@ -1,0 +1,148 @@
+/* Press / app: edits commit immediately. This layer touches controls and
+   the paper around the synthetic exercise only, not the actual document. */
+.desk-practice{--proof-ok:#196246;--proof-live:#ad301d}
+.desk-practice .trial{--proof-stroke:#c8c7be;--proof-paper:#fff}
+.desk-practice .trial[data-step=partial]{--proof-stroke:#ce745a;--proof-paper:#fffaf6}
+.desk-practice .trial[data-step=done]{--proof-stroke:#47846e;--proof-paper:#f7fffa}
+.desk-practice .trial[data-step=partial] .trial-title{color:var(--proof-live)}
+.desk-practice .trial[data-step=done] .trial-title{color:var(--proof-ok)}
+.desk-practice .trial:not([data-step=done]) .trial-all{color:white;background:#c93921}
+.desk-practice .trial:not([data-step=done]) .trial-all:hover{background:#a72c19}
+.desk-practice .trial-shot{
+ --yet:#828a8a;--covered:var(--proof-ok);--fringe:5px;
+ box-shadow:0 0 0 1px #25271221,0 0 0 var(--fringe) var(--proof-paper),
+  0 0 0 calc(var(--fringe) + 1px) var(--proof-stroke),
+  0 22px 28px -19px #352c1b32,0 6px 6px -3px #38251115
+}
+.desk-practice .trial-shot:after{
+ width:18px;height:3px;box-shadow:-23px 0 var(--first,var(--yet)),23px 0 var(--last,var(--yet))
+}
+.desk-practice .trial-hit:not([aria-pressed=true])+.trial-ring:after{border-color:#c6361a}
+.desk-practice .trial-hit:focus-visible+.trial-ring:after{border-color:#165fc7}
+.desk-practice .trial .trial-all:focus-visible,.desk-practice .trial .trial-edit:focus-visible{
+ outline:3px solid #284786;outline-offset:3px
+}
+#home .recent-entry .recent-open{color:#383e38;font-weight:620}
+#home .recent-entry:focus-visible,.project-panel .project-open:focus-visible{
+ outline:2px solid #284786;outline-offset:-2px
+}
+#home .recent-entry:focus-visible .recent-open,
+.project-panel .project-open:focus-visible strong{color:#9b2b18;text-decoration:underline;text-underline-offset:.2em}
+#home .recent-entry:focus-visible .recent-lock,.project-panel .project-open:focus-visible i{
+ color:#a32b17;background:#f9e3da
+}
+.studio .workspace-tools button:focus-visible,.studio .inspect-tabs button:focus-visible{
+ outline:2px solid #264d94;outline-offset:-2px
+}
+.studio .workspace-tools button[aria-pressed=true]:focus-visible{outline-color:#ffe7a6}
+.studio #save-indicator.up-to-date{font-weight:590}
+.dlv-dialog .dlv-option input:checked+span,.project-panel .project-destination input:checked+span{
+ color:#9f2c18;background:#fff0e9;box-shadow:inset 0 0 0 1px #bc5039
+}
+.dlv-dialog .dlv-option input:focus-visible+span,
+.project-panel .project-destination input:focus-visible+span{outline:2px solid #234885;outline-offset:1px}
+.dlv-dialog .dlv-screen.dlv-reviewed{font-weight:650}
+.dlv-dialog .dlv-page:focus-visible{outline:2px solid #264d94;outline-offset:2px;border-radius:4px}
+@media(max-width:690px){
+ .desk-practice .trial-shot{--fringe:3px}
+ .desk-practice .trial-shot:after{height:2px}
+}
+@media(hover:hover) and (pointer:fine){
+ .desk-practice .trial-hit:hover:not(:focus-visible)+.trial-ring:after{box-shadow:0 0 0 2px white,0 0 0 4px #c6361a38}
+ #home .recent-entry:hover .recent-open{color:#a22b17}
+ #home .recent-entry:hover .recent-lock,.project-panel .project-open:hover i{
+  color:#a22b17;background:#f9e3da
+ }
+ #home .home-header nav button:hover svg,.studio .studio-head .btn.ghost:not(:disabled):hover svg{color:#9f2d18}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .desk-practice .trial-shot{transition:box-shadow .25s ease}
+ .desk-practice .trial[data-step=done] .trial-edit .trial-symbol{animation:proof-next .38s cubic-bezier(.2,.7,.3,1)}
+ .desk-practice .trial[data-step=done] .trial-club svg{animation:proof-ink .3s ease-out}
+ :is(#home .recent-lock,#home .recent-open,.project-panel .project-open i,.project-panel .project-field>span){
+   transition:background-color var(--sl-contact),color var(--sl-contact),translate var(--sl-contact)
+ }
+ .project-panel .project-open:focus-visible i,.recent-entry:focus-visible .recent-lock{animation:proof-ink .21s ease-out}
+ .studio .inspect-tabs button[aria-pressed=true]:after{animation:proof-rule .2s cubic-bezier(.2,.7,.3,1)}
+ .studio .workspace-tools button[aria-pressed=true]{animation:proof-set .22s ease-out}
+ .studio .workspace-tools .is-applied:after{animation:proof-ink .24s ease-out}
+ .dlv-dialog .dlv-screen.dlv-reviewed svg,.dlv-dialog .dlv-option input:checked+span svg,
+ .project-panel .project-empty>svg{animation:proof-ink .24s ease-out}
+ .dlv-dialog .dlv-option input:checked+span,.project-panel .project-destination input:checked+span{
+   animation:proof-set .22s ease-out
+ }
+ .dlv-dialog .dlv-save:not([hidden])[href] svg{animation:proof-download .33s ease-out}
+ .dlv-dialog .dlv-options:not([hidden]) legend{animation:proof-rule-ink .24s ease-out}
+ @media(hover:hover) and (pointer:fine){
+  #home .recent-entry:hover .recent-open,.project-panel .project-open:hover i{translate:2px 0}
+  #home .desk-tour button:hover [data-icon=right]{animation:proof-next .36s ease-out}
+  .studio .export-trigger:not(:disabled):hover [data-icon]{animation:proof-download .36s ease-out}
+ }
+ @keyframes proof-ink{from{scale:.82}64%{scale:1.07}}
+ @keyframes proof-next{50%{translate:3px 0}}
+ @keyframes proof-rule{from{scale:.23 1}}
+ @keyframes proof-set{from{box-shadow:0 0 0 3px #cf50294a}}
+ @keyframes proof-download{from{translate:0 -2px}60%{translate:0 2px}}
+ @keyframes proof-rule-ink{from{color:#a12d19}}
+}
+@media(forced-colors:active){
+ .desk-practice .trial-hit+.trial-ring:after,.desk-practice .trial-hit:focus-visible+.trial-ring:after{border-color:Highlight}
+ .desk-practice .trial-hit:focus-visible+.trial-ring{outline-color:Highlight}
+ .studio .workspace-tools button[aria-pressed=true],.dlv-dialog .dlv-option input:checked+span,
+ .project-panel .project-destination input:checked+span{outline:1px solid ButtonText;outline-offset:-2px;text-decoration:underline}
+ :is(#home,.studio,.sl-dialog) :is(button,a):focus-visible{outline-color:Highlight!important}
+ .studio .workspace-tools button[aria-pressed=true]:focus-visible{outline:3px solid Highlight}
+}
+
+/* The compact export header is 36 pixels tall.
+   Touch targets take space from padding, not from the preview. */
+@media(max-width:665px) and (min-height:540px),(max-width:560px){
+ .dlv-dialog .sl-dialog-header>.btn.icon-btn{
+   --btn-h:44px;min-width:44px;min-height:44px;margin-block:-4px
+ }
+ .dlv-dialog .sl-dialog-header .dlv-config{min-height:44px;margin-block:-4px}
+ .dlv-dialog .dlv-settings{scroll-padding-block:10px}
+ .dlv-dialog .dlv-settings .dlv-extras{padding-top:5px}
+}
+.project-panel .project-note:not(:empty){
+ border-inline-start:2px solid #b9bcae;padding-left:.78em;line-height:1.65;overflow-wrap:anywhere
+}
+.project-panel .project-error:not(:empty),.dlv-dialog .dlv-feedback:not([hidden]){
+ padding:.6em .8em;border-radius:8px;color:#8f2c16;background:#fff0e8;overflow-wrap:anywhere
+}
+.project-panel .project-field input[aria-invalid=true]{
+ border-color:#ae4027;box-shadow:0 0 0 2px #f6d9ca
+}
+.dlv-dialog .dlv-buttons .btn[aria-busy=true]{
+ background:#454943;opacity:1;color:white;cursor:progress
+}
+.dlv-dialog .dlv-progress::-webkit-progress-value{background:#bf3b21}
+.dlv-dialog .dlv-progress::-moz-progress-bar{background:#bf3b21}
+.sl-sweep .sw-count{font-variant-numeric:tabular-nums}
+.sl-sweep .sw-select:focus-within{outline:2px solid #284786;outline-offset:2px;border-radius:8px}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .dlv-dialog .dlv-buttons .btn[aria-busy=true]{
+   background-image:linear-gradient(103deg,transparent 28%,#ffffff28 47%,transparent 66%);
+   background-size:245% 100%;animation:proof-wait .65s ease-out
+ }
+ .dlv-dialog .dlv-buttons .dlv-save[href]:not([hidden]){animation:proof-arrived .26s ease-out}
+ .dlv-dialog .dlv-screen.dlv-reviewed,.sl-sweep .sw-count.sw-complete{animation:proof-confirm .28s ease-out}
+ .sl-sweep .sw-tile[aria-current=true]{animation:proof-set .21s ease-out}
+ .sl-sweep .sw-progress::-webkit-progress-value{transition:width .16s ease-out}
+ .sl-sweep .sw-progress::-moz-progress-bar{transition:transform .16s ease-out}
+ .sl-sweep .sw-context,.project-panel .project-field input,.dlv-dialog .dlv-input{
+   transition:border-color .15s,box-shadow .13s
+ }
+ .dlv-dialog .dlv-overview:before{animation:proof-ink .27s ease-out}
+ .dlv-dialog .dlv-config[aria-expanded=true] svg,.sl-sweep .sw-undo:not([hidden]) svg{
+   animation:proof-ink .22s ease-out
+ }
+ .sl-dialog:is(.dlv-dialog,.sl-sweep,.project-panel,.desk-create-dialog,.desk-practice)::backdrop{
+   animation:proof-mat .16s ease-out
+ }
+ @keyframes proof-wait{from{background-position:100% 0}to{background-position:0 0}}
+ @keyframes proof-arrived{from{box-shadow:0 0 0 3px #292c243d}to{box-shadow:0 0 0 0 transparent}}
+ @keyframes proof-confirm{from{box-shadow:0 0 0 3px #47846e4f}}
+ @keyframes proof-mat{from{background-color:#11161e54}}
+}
+

@@ -1,0 +1,10 @@
+# Keep generated HTML and content hashes stable across checkouts.
+* text=auto eol=lf
+*.cmd text eol=crlf
+START-HERE.txt text eol=crlf
+*.png binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.jpg binary
+*.pdf binary

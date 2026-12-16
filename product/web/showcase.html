@@ -1,0 +1,71 @@
+<section class="showcase" id="examples" aria-labelledby="show-heading">
+  <div class="show-inner">
+    <div class="show-copy">
+      <p class="show-source">周末摄影社<span aria-hidden="true"> / </span>虚构示例</p>
+      <h2 id="show-heading">同一头像，<br>同一代号。</h2>
+      <div class="show-details">
+        <p class="show-lead">将相同头像替换为同一代号，<span>保留发言顺序和上下文。</span></p>
+        <p class="show-lead">引用中的昵称可以单独遮挡。</p>
+        <div class="show-inspect" hidden role="group" aria-label="点按局部，还原或遮住示例中的信息">
+          <button type="button" data-lens="camera" aria-controls="show-photo" aria-pressed="false"><span class="lens-pair" aria-hidden="true"></span><span class="lens-copy">核对两处头像<small>两处均替换为 B</small></span></button>
+          <button type="button" data-lens="quote" aria-controls="show-photo" aria-pressed="false"><span class="lens-pair" aria-hidden="true"></span><span class="lens-copy">核对引用昵称<small>单独遮挡引用中的姓名</small></span></button>
+        </div>
+      </div>
+      <div class="show-choices" role="group" aria-label="选择对照画面" hidden>
+        <button type="button" data-show-position="100" aria-controls="show-photo" aria-pressed="false">原截图</button>
+        <button type="button" data-show-position="32" aria-controls="show-photo" aria-pressed="true">滑动对照</button>
+        <button type="button" data-show-position="0" aria-controls="show-photo" aria-pressed="false">匿名后</button>
+      </div>
+      <a class="show-series" href="/examples"><svg class="show-leaves" width="79" height="48" viewBox="0 0 79 48" fill="none" aria-hidden="true" focusable="false">
+          <g class="leaf-third">
+            <rect x="49" y="6" width="28" height="37" rx="1.6" fill="#feeedd" stroke="#242521"/>
+            <path d="M50 8h26m-26 33h26" stroke="#fc532b" stroke-width="1.5"/>
+            <g fill="#243a79"><circle cx="58" cy="21" r="3"/><circle cx="68" cy="21" r="3"/></g>
+            <path d="M53 31a5 5 0 0 1 10 0m0 0a5 5 0 0 1 10 0" fill="#2b559c"/>
+          </g>
+          <g class="leaf-second">
+            <rect x="25.5" y="6" width="28" height="37" rx="1.6" fill="#fff6df" stroke="#242521"/>
+            <path d="M26.5 8h26m-26 33h26" stroke="#fc532b" stroke-width="1.5"/>
+            <path d="M33 25c-4 0-5-8 1-8 3-6 10-5 11 1 6-1 6 7 1 7z" fill="#254d96"/>
+            <path d="M35 27v4m5-4v6m5-6v4" stroke="#264f98" stroke-width="2"/>
+          </g>
+          <g class="leaf-first">
+            <rect x="2" y="6" width="28" height="37" rx="1.6" fill="#fff7ed" stroke="#242521"/>
+            <path d="M3 8h26M3 41h26" stroke="#fc532b" stroke-width="1.5"/>
+            <path d="M6 34V24a10 10 0 0 1 20 0v10Z" fill="#f7916d"/>
+            <circle cx="18" cy="23" r="4" fill="#f9ecb6"/>
+            <path d="M6 34v-9l10 5 10-4v8Z" fill="#243c7d"/>
+          </g>
+        </svg>查看三张问答图</a>
+    </div>
+    <figure class="show-shot">
+      <div class="show-photo" id="show-photo">
+        <div class="show-window">
+          <img class="show-after" src="show-after.png" alt="A 问：周日扫街，手机也能参加吗？B 回答：当然！这次只练一件事：用前景给画面加个框。B 又发了一张从拱门看日落的示例图。引用的名字已遮挡。" width="780" height="1495" loading="lazy" decoding="async" draggable="false">
+          <div class="show-before" hidden>
+            <img src="show-before.webp" alt="原截图里，阿橘问：周日扫街，手机也能参加吗？相机头像的群友回复：当然！这次只练一件事：用前景给画面加个框。引文里出现了阿橘的昵称。相机头像的群友又发了一幅从拱门看日落的插画。" width="780" height="1688" loading="lazy" decoding="async" draggable="false">
+          </div>
+        </div>
+        <!-- Mark the two actual 88-pixel aliases, then the 60 × 44 quote mask.
+             Every corner is outside the protected rectangle. No copied content. -->
+        <svg class="show-register" viewBox="0 0 780 736" aria-hidden="true" focusable="false" fill="none">
+          <path d="M685 165H660V190M739 165H764V190M685 269H660V244M739 269H764V244"/>
+          <path d="M685 407H660V432M739 407H764V432M685 511H660V486M739 511H764V486"/>
+          <path d="M310 321H294V337M346 321H362V337M310 373H294V357M346 373H362V357"/>
+        </svg>
+        <div class="show-guide" aria-hidden="true" hidden>
+          <i></i>
+          <span>
+            <svg viewBox="0 0 32 20" fill="none" width="30" height="20" aria-hidden="true" focusable="false">
+              <path d="M11 4 5 10l6 6m10-12 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <input class="show-drag" type="range" min="0" max="100" step="1" value="32"
+          aria-label="原截图显示比例" aria-describedby="show-hint" hidden>
+        <span id="show-hint" hidden>左右拖动或用方向键调整，左侧原截图，右侧匿名后。</span>
+      </div>
+      <figcaption id="show-tip" class="show-tip">器材问答 · 匿名后</figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,230 @@
+/* The mast, the reverse-out stamp and the physical comparison share a
+   baseline. No text or identity information is animated in or out. */
+.opening{background:var(--ik-base);isolation:isolate;position:relative}
+.opening:before{content:'';position:absolute;inset:0 0 0 43%;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle,#8b755935 .75px,transparent .95px) 50% 50% / 10px 10px;
+ mask-image:radial-gradient(ellipse 64% 74% at 52% 47%,#000 20%,transparent 78%)}
+.opening .intro{
+  display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;
+  padding-block:clamp(28px,5.4svh,72px) clamp(45px,8svh,112px);
+  min-height:clamp(34rem,calc(94svh - 6rem),60rem)
+}
+.intro .intro-text{min-width:0;padding-bottom:.22rem}
+.opening .brand-art{position:relative;justify-self:center;width:min(100%,105svh);min-width:0}
+.opening .intro h1{line-height:1.19;letter-spacing:.007em;font-size:clamp(2.65rem,min(6.8vw,12.5svh),6.9rem)}
+.opening .intro h1 em{
+ display:inline;position:relative;isolation:isolate;
+ color:var(--ik-paper);padding-inline:.095em;margin-inline:-.03em .16em;font-style:normal
+}
+.opening .intro h1 em:before,.opening .intro h1 em:after{
+ content:'';pointer-events:none;position:absolute;top:calc(50% - .542em);left:0;
+ width:100%;height:1.064em;background:var(--ik-text);border-radius:.055em;z-index:-1;
+ transform-origin:left center
+}
+.opening .intro h1 em:after{
+ background:var(--ik-signal);transform:translate(.068em,.066em);
+ z-index:-2;clip-path:polygon(19% 0,100% 0,100% 100%,0 100%,0 58%,19% 58%)
+}
+/* The headline is not a switch. Its plate responds to the labelled control in the art. */
+.opening:has(.fold-art[data-proof="original"]) .intro h1 em{color:var(--ik-text)}
+.opening:has(.fold-art[data-proof="original"]) .intro h1 em:before{background:var(--ik-light)}
+.opening:has(.fold-art[data-proof="original"]) .intro h1 em:after{transform:translate(0,0);background:var(--ik-light)}
+.intro .lede{color:#41443e;text-wrap:pretty}
+.intro .see-example{position:relative;gap:.46em;font-weight:610}
+@media(min-width:921px) and (max-height:775px){
+ .opening .intro{padding-block:clamp(14px,3.35svh,32px) clamp(27px,4.65svh,40px);min-height:0}
+ .opening .brand-art{width:min(100%,97svh)}
+}
+@media(min-width:670px) and (max-width:920px){
+ .opening .intro{min-height:0;padding-block:clamp(25px,6vw,56px) clamp(36px,8vw,72px)}
+ .opening .intro h1{font-size:clamp(2.25rem,6.5vw,4rem)}
+ .opening .lede{font-size:1rem;letter-spacing:0}
+}
+@media(min-width:670px) and (max-height:550px){
+ .opening .intro{padding-block:14px 23px;min-height:0}
+ .opening .brand-art{width:min(100%,91svh)}
+ .opening .intro h1{font-size:clamp(2.18rem,min(6vw,11.2svh),3.6rem)}
+}
+@media(max-width:669px){
+ .opening:before{inset:42% 0 1%}
+ .opening .intro{display:flex;min-height:0;align-items:start;gap:clamp(8px,2.2svh,24px);padding-block:clamp(16px,3.25svh,38px) clamp(20px,6.3svh,54px)}
+ .opening .brand-art{width:min(100%,495px);align-self:center}
+ .opening .intro h1{font-size:clamp(2.4rem,min(13.5vw,8.2svh),4.65rem);line-height:1.17}
+ .intro .lede{font-size:clamp(1rem,4.25vw,1.17rem)}
+}
+@media(max-width:669px) and (max-height:686px){
+ .opening .intro{padding-block:11px 27px;gap:11px}
+ .opening .intro h1{font-size:clamp(2.3rem,min(12.95vw,7.5svh),3.35rem)}
+ .opening .intro .lede{margin-top:11px;font-size:1rem}
+ .opening .intro .local-note{margin-top:8px}
+}
+/* Keep the controls as big as on tall phones. Recover space from the
+   sheet's top/bottom margins rather than the question or the type. */
+@media(max-width:460px) and (max-height:636px) {
+ .opening .intro{gap:5px;padding-top:8px}
+ .opening .intro .lede{margin-top:8px;line-height:1.48}
+ .opening .intro .local-note{margin-top:4px}
+ .opening .intro .intro-text{padding-bottom:0}
+}
+@media(max-width:360px){.opening .intro .get-started{column-gap:14px}.intro .see-example{gap:.3rem}}
+@media(max-width:669px) and (max-height:585px){
+ .opening .intro .lede{margin-top:8px}
+ .opening .intro .get-started{margin-top:9px}
+ .opening .intro .local-note{margin-top:5px}
+}
+/* This second spread is the functional before/after, not a background mock-up. */
+#examples{
+ --show-ink:#1c211f;--show-type:#fffef8;--show-accent:#ff6a41;--show-mid:#d0d3cb;
+ background:radial-gradient(ellipse at 20% 70%,#2a3533,transparent 58%),var(--show-ink)
+}
+#examples .show-copy h2{letter-spacing:-.035em;font-weight:710}
+#examples .show-source{font-weight:540;color:#e2e3db;font-size:.99rem}
+#examples .show-source::before{
+ content:"";display:inline-block;width:1.4em;height:.93em;
+ background:linear-gradient(#ff6744 0 0) left top/85% 42% no-repeat,linear-gradient(#f8f7f2 0 0) right bottom/85% 42% no-repeat
+}
+#examples .show-lead{color:#d9dbd6}
+#examples .show-photo{box-shadow:0 1px 0 #fff6,0 13px 26px -6px #0005,0 27px 60px -17px #0007}
+#examples .show-photo:before,#examples .show-photo:after{
+ content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:inherit;
+ inset:auto 3% -7px;height:25%;background:#acbbb7
+}
+#examples .show-photo:after{inset:auto 6% -13px;z-index:-2;background:#72857e}
+#examples .show-tip{margin-top:27px}
+#examples .show-choices{border-radius:13px;background:#10151061;border:1px solid #ffffff40}
+#examples .show-choices button{border-radius:10px}
+#examples .show-series{display:flex;width:max-content;max-width:100%;margin-top:12px;min-height:44px;align-items:center;gap:10px;color:#fffaf3;font-size:1rem;font-weight:610}
+#examples .show-series svg{color:#ff875f}
+#examples .show-series:after{content:"";width:.45em;height:.45em;transform:rotate(45deg);border:2px solid;border-width:2px 2px 0 0;color:#ff875f}
+#examples .show-series:focus-visible{outline-color:#ff9970}
+@media(max-width:660px){
+ #examples .show-series{grid-column:1;margin-top:2px;min-height:44px;font-size:.93rem}
+ #examples .show-tip{margin-top:21px}
+}
+@media(min-width:661px) and (max-height:670px){
+ #examples .show-choices{margin-top:17px}
+ #examples .show-series{margin-top:5px}
+}
+.info.rail{padding-block:clamp(60px,7.25vw,118px) clamp(66px,8.5vw,143px);gap:clamp(44px,7vw,124px)}
+.local-copy .local-mark{margin:-1.2rem 0 .8rem -.65rem}
+.local-copy .local-mark svg{display:block;overflow:visible;width:clamp(118px,12.8vw,185px);height:auto;filter:drop-shadow(0px 13px 11px #51261122)}
+.local-copy h2 span{color:var(--ik-accent)}
+.local-copy>p{font-size:clamp(1.01rem,1.28vw,1.2rem);line-height:1.86;margin-top:1.04em}
+.questions h2{margin-bottom:1.25em;font-size:clamp(1.18rem,1.7vw,1.5rem)}
+.questions summary{padding-right:40px}
+.questions summary:before,.questions summary:after{width:14px;right:8px}
+.questions summary:before{height:30px;width:30px;right:0;margin-top:-14px;border-radius:9px;background:linear-gradient(currentColor,currentColor) no-repeat center/14px 2px,#ebece5}
+.questions details[open] summary:before{background-color:var(--ik-light)}
+.questions details p{padding-block-start:.45rem;padding-inline-end:2.7rem;line-height:1.83}
+@media(max-width:669px){
+ .info.rail{gap:48px}
+ .local-copy .local-mark{margin:-.85rem 0 .55rem -.5rem}
+ .local-copy .local-mark svg{width:110px}
+ .questions details p{padding-inline-end:.5rem}
+ .questions h2{margin-bottom:.8rem}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+
+ .opening .intro h1 em:after{transition:transform .29s var(--ik-out),background-color .21s var(--ik-out)}
+ #examples .show-photo:before,#examples .show-photo:after{transition:translate .22s var(--ik-out)}
+ #examples .show-photo:active:after{translate:0 3px}
+ #examples .show-series:after{transition:translate .18s var(--ik-out)}
+}
+@media(hover:hover){#examples .show-series:hover:after{translate:3px 0}}
+@media(forced-colors:active){
+ .opening:before,.opening .intro h1 em:before,.opening .intro h1 em:after,#examples .show-photo:before,#examples .show-photo:after{display:none}
+ .opening .intro h1 em{text-decoration:underline;color:CanvasText}
+ .questions summary:before{background:CanvasText;height:2px;width:14px;right:8px;margin:0}
+}
+/* Proofing corners sit OUTSIDE the masked pixels, in the gutter.
+   Only the deliberate, full "after" button highlights the three details.
+   Drag and keyboard adjustment of the divider remain immediate and clean. */
+#examples .show-register{display:none;pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+#examples .show-photo[data-mode="after"] .show-register{display:block;stroke:#c73618;stroke-width:4;stroke-linejoin:round}
+#examples .show-register path:nth-child(3){stroke:#294b9f;stroke-width:3}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ #examples .show-photo[data-mode=after] .show-register path{
+    transform-box:fill-box;transform-origin:center;
+    animation:ik-proof-corners 1.8s var(--ik-out) both .16s
+ }
+ #examples .show-photo[data-mode=after] .show-register path:nth-child(2){animation-delay:.26s}
+ #examples .show-photo[data-mode=after] .show-register path:nth-child(3){animation-delay:.39s}
+ @keyframes ik-proof-corners{
+   0%{opacity:0;scale:1.11}
+   23%,75%{opacity:1;scale:1}
+   100%{opacity:0;scale:1}
+ }
+}
+@media(forced-colors:active){
+ #examples .show-register{display:none!important}
+}
+
+/* One settling movement; the padlock never opens. */
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ #privacy[data-placed] .sealed-sheet{animation:sl-insert .52s var(--ik-out)}
+ #privacy[data-placed] .sealed-clasp{animation:sl-contact .36s var(--ik-out) .15s backwards}
+ @keyframes sl-insert{from{transform:translateY(-8px)}70%{transform:translateY(1.1px)}}
+ @keyframes sl-contact{from{transform:translateY(4px)}68%{transform:translateY(-.5px)}}
+}
+/* The illustrations are a single link to the three stories, never three
+   miniature clickable exports. Its accessible name is the visible text. */
+#examples .show-series{margin-top:clamp(11px,1.3vw,25px);gap:.72rem}
+#examples .show-leaves{flex:0 0 auto;width:4.95em;height:auto;overflow:visible}
+#examples .show-leaves .leaf-third{transform:translateX(-14px)}
+#examples .show-leaves .leaf-second{transform:translateX(-7px)}
+#examples .show-series:is(:hover,:focus-visible) .show-leaves .leaf-third,
+#examples:has(.show-photo[data-mode="after"]) .leaf-third{transform:none}
+#examples .show-series:is(:hover,:focus-visible) .show-leaves .leaf-second,
+#examples:has(.show-photo[data-mode="after"]) .leaf-second{transform:translateY(-3px)}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ #examples .show-leaves .leaf-third{transition:transform .3s var(--ik-out)}
+ #examples .show-leaves .leaf-second{transition:transform .27s .03s var(--ik-out)}
+}
+@media(max-width:680px),(max-height:480px){
+ #examples .show-leaves{width:3.75em}
+ #examples .show-series{gap:.5rem;margin-top:5px}
+}
+@media(max-width:340px){#examples .show-leaves{width:3.1em}}
+@media(forced-colors:active){#examples .show-leaves{display:none}}
+/* Two live details, not a third, miniature copy of the entire screenshot.
+   In each pair, the source and the exact output are independently clipped. */
+#examples .show-details:has(.show-inspect:not([hidden])) .show-lead{display:none}
+#examples .show-inspect{width:min(100%,24rem);display:grid;gap:5px}
+#examples .show-inspect button{
+ display:flex;align-items:center;gap:clamp(12px,1.35vw,24px);padding:9px 1px;border:0;
+ color:#fffefa;background:none;cursor:pointer;touch-action:manipulation;
+ border-bottom:1px solid #ffffff2e;min-height:52px;text-align:start;font:640 1rem/1.4 var(--ik-ui)
+}
+#examples .show-inspect button:after{content:'';display:block;flex:none;margin-inline:auto 4px;width:.58em;height:.58em;border:2px solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#examples .show-inspect [aria-pressed=true]{color:#ffac89;border-color:#ff7a4f}
+#examples .show-inspect button:focus-visible{outline:3px solid #ff9970;outline-offset:3px}
+#examples .show-inspect small{display:block;color:#d1d6ce;font-size:.84rem;font-weight:485;margin-top:1px}
+#examples .lens-pair{display:flex;gap:1.3em;align-items:center;position:relative}
+#examples .lens-pair:after{content:'';position:absolute;left:calc(50% - .31em);width:.62em;height:.46em;background:#d9dbd6;clip-path:polygon(0 39%,64% 39%,45% 12%,59% 0,100% 50%,59% 100%,45% 88%,64% 60%,0 60%)}
+#examples .lens-cut{display:block;overflow:hidden;position:relative;width:2.3em;flex:none;pointer-events:none;box-shadow:0 0 0 1px #fff6}
+#examples .lens-cut img{position:absolute;max-width:none;max-height:none;height:auto;border-radius:0;pointer-events:none}
+#examples .lens-pair .lens-cut{border-radius:.27em;background:#242922}
+#examples .lens-window{position:absolute;z-index:3;outline:3px solid #e84e22;outline-offset:3px}
+#examples .show-photo[data-inspect=quote] .lens-window{outline-color:#304b9c;outline-width:2px;outline-offset:2px}
+#examples .show-photo[data-inspect] .show-register{display:none}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ #examples .show-inspect button:after{transition:transform .24s var(--ik-out)}
+ #examples .show-inspect [aria-pressed=true]:after{transform:rotate(135deg)}
+ #examples .show-inspect [aria-pressed=true] .lens-pair:after{transform:rotate(180deg)}
+}
+@media(hover:hover){#examples .show-inspect button:hover{border-color:#ff946c;color:#ffbdaa}}
+@media(max-width:679px),(max-width:820px) and (orientation:portrait){
+ #examples .show-inspect{width:100%}
+ #examples .show-details{margin-top:11px}
+}
+@media(max-height:520px) and (min-width:680px){
+ #examples .show-inspect button{padding-block:5px}
+ #examples .show-inspect{gap:1px}
+}
+@media(forced-colors:active){
+ #examples .show-inspect [aria-pressed=true]{text-decoration:underline}
+ #examples .lens-window{outline-color:Highlight}
+}
+
+#examples .show-tip{text-wrap:balance}
+#examples .show-details,#examples .show-tip{overflow-anchor:none}

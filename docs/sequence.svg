@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="512" viewBox="0 0 1080 512" role="img" aria-labelledby="t d">
+  <title id="t">叠影摄影社示例：三屏到两张问答卡</title>
+  <desc id="d">三张高度为 1688 的截图，错位 924 和 952 行，拼成高度 3564 的长图。保留天气 341 行与合照 330 行，分张时每段独立排版。</desc>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="6" height="6" fill="#dfe4f5"/><path d="M0 0V6" stroke="#9faed1" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="512" rx="20" fill="#f6f5ef"/>
+  <g font-family="system-ui, Noto Sans CJK SC, sans-serif" fill="#1e201e">
+    <path d="M376 28V484M754 28V484" stroke="#d1d1c8"/>
+    <g font-size="22" font-weight="bold">
+      <text x="40" y="54"><tspan fill="#b5371d">01</tspan>　重叠区对齐</text>
+      <text x="416" y="54"><tspan fill="#b5371d">02</tspan>　匿名后选段</text>
+      <text x="794" y="54"><tspan fill="#b5371d">03</tspan>　分张</text>
+    </g>
+    <g transform="translate(46 98)">
+      <path d="M0 92.4H277 M0 168.8H277 M0 187.6H277 M0 261.2H277" stroke="#8b99b6" stroke-dasharray="3 4"/>
+      <g transform="translate(0 0)">
+        <rect width="78" height="168.8" rx="6" fill="white" stroke="#496182"/>
+        <path fill="url(#hatch)" d="M1 92.4 H77 V163 Q77 167.8 72 167.8 H6 Q1 167.8 1 163 Z"/>
+      </g>
+      <g transform="translate(99 92.4)">
+        <rect width="78" height="168.8" rx="6" fill="white" stroke="#496182"/>
+        <path fill="url(#hatch)" d="M1 6 Q1 1 6 1 H72 Q77 1 77 6 V76.4 H1 Z M1 95.2 H77 V163 Q77 167.8 72 167.8 H6 Q1 167.8 1 163 Z"/>
+      </g>
+      <g transform="translate(198 187.6)">
+        <rect width="78" height="168.8" rx="6" fill="white" stroke="#496182"/>
+        <path fill="url(#hatch)" d="M1 6 Q1 1 6 1 H72 Q77 1 77 6 V73.6 H1 Z"/>
+      </g>
+      <g font-family="monospace" font-size="19" fill="#193967" text-anchor="middle">
+        <text x="39" y="49">A</text><text x="138" y="65">+924</text>
+        <text x="138" y="181">B</text><text x="237" y="161">+952</text>
+        <text x="237" y="313">C</text>
+      </g>
+      <path stroke="#213d72" d="M99 4h7v43m-5-5 5 5 5-5 M198 99h7v44m-5-5 5 5 5-5" fill="none"/>
+    </g>
+    <g transform="translate(419 98)">
+      <rect width="78" height="356.4" rx="6" fill="white" stroke="#9b9b90"/>
+      <rect x="1" y="23.7" width="76" height="73.6" fill="#e4e4dc"/>
+      <rect x="1" y="168.9" width="76" height="34.1" fill="#254777"/>
+      <rect x="1" y="273.7" width="76" height="33" fill="#b5371d"/>
+      <g font-size="19">
+        <text x="100" y="68" fill="#5f5f57">器材　略过</text>
+        <text x="100" y="192" fill="#254777">天气　341 行</text>
+        <text x="100" y="296" fill="#a12b13">合照　330 行</text>
+      </g>
+      <g font-family="monospace" font-size="16" fill="#50554f">
+        <text x="100" y="218">[1689, 2030)</text>
+        <text x="100" y="322">[2737, 3067)</text>
+      </g>
+      <g fill="none" stroke="white" stroke-width="3"><path d="M30 185l6 6 12-12M30 289l6 6 12-12"/></g>
+    </g>
+    <g transform="translate(854 95)">
+      <rect width="120" height="160" rx="3" fill="white" stroke="#8c9597"/>
+      <rect x="6" y="61.2" width="108" height="47" fill="#254777"/>
+      <text x="60" y="92" fill="white" font-size="19" text-anchor="middle">天气</text>
+      <g transform="translate(0 188)">
+        <rect width="120" height="160" rx="3" fill="white" stroke="#8c9597"/>
+        <rect x="6" y="62" width="108" height="45.5" fill="#b5371d"/>
+        <text x="60" y="92" fill="white" font-size="19" text-anchor="middle">合照</text>
+      </g>
+      <g fill="#33372e" font-family="monospace" font-size="15">
+        <text x="9" y="25">01 / 02</text><text x="9" y="213">02 / 02</text>
+      </g>
+    </g>
+    <g font-family="monospace" font-size="17" text-anchor="middle" fill="#41473e">
+      <text x="182" y="489">780 × 1688　× 3</text>
+      <text x="565" y="489">780 × 3564</text>
+      <text x="914" y="489">870 × 1160　× 2</text>
+    </g>
+  </g>
+</svg>

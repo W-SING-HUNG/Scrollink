@@ -1,0 +1,46 @@
+/* Ink on public surfaces. Never move active buttons, the divider or the lens.
+   This enhancement is not required to see, read, zoom or select any paper. */
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .mounted .proof-copy,.mounted .proof-print,.proof-zoom[open],
+  .answers details[open] .pub-prose{animation:none}
+  .proof-zoom[open] .zoom-scroll:not(.native-size)>img{animation:ik-zoom .26s var(--ik-out)}
+  .case-strip [aria-current=true] span:before{animation:ik-spot .27s var(--ik-out)}
+  .answers details[open]:has(summary:focus) .pub-prose{animation:ik-answer .18s var(--ik-out)}
+  .help-contact [role=status]:not(:empty){animation:ik-answer .18s var(--ik-out)}
+  .privacy-index a[aria-current=location]{animation:ik-answer .19s var(--ik-out)}
+  .pub-prose:target>svg{animation:ik-spot .25s var(--ik-out)}
+  .portal-nav a[aria-current=page]::after{transform-origin:left center;animation:ik-register .28s var(--ik-out)}
+  @media(hover:hover) and (pointer:fine){
+    .case-strip a:not([aria-current]):hover::before{transform:translateY(-2px)}
+    .zoom-print svg,.pub-link::after{transition:transform .18s var(--ik-out)}
+    .zoom-print:hover svg{transform:scale(1.12)}
+    .pub-link:hover::after{transform:translateX(2px)}
+  }
+  @keyframes ik-spot{from{scale:.73}65%{scale:1.05}}
+  @keyframes ik-zoom{from{scale:.975;opacity:.87}}
+  @keyframes ik-answer{from{opacity:.75}}
+  @keyframes ik-register{from{scale:0 1}}
+}
+.mounted .case-set .proof-print{touch-action:pan-y pinch-zoom}
+.mounted .case-set .proof-print img{-webkit-user-drag:none;user-select:none}
+@media(pointer:coarse) and (min-width:360px){
+ .mounted .case-set .case-size::after{content:' · 左右滑动';letter-spacing:0}
+}
+/* A physical sheet appears from the centre fold on the first visit.
+   Choosing another sheet (including a URL hash) has its own FLIP path.
+   The native image remains in its natural box and is never snapshotted. */
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .exhibit.mounted{animation:ik-exhibit .63s var(--ik-out)}
+  .exhibit.mounted .case-strip a[aria-current=true]::before{animation:ik-catch .44s var(--ik-out)}
+  .exhibit.mounted .proof-copy h2{animation:ik-blade .35s var(--ik-out)}
+  .proof-zoom[open] .zoom-scroll:not(.native-size)>img{animation:ik-print-zoom .37s var(--ik-out)}
+  .proof-zoom[open]::backdrop{animation:ik-shade .24s ease-out}
+  .public-page .reader-emblem{animation:ik-turn-page .51s var(--ik-out)}
+  @keyframes ik-hinge{from{transform:translateX(1.4em);opacity:.28}}
+  @keyframes ik-exhibit{from{opacity:.36;translate:0 16px}}
+  @keyframes ik-catch{from{scale:.7}55%{scale:1.12}}
+  @keyframes ik-blade{from{clip-path:inset(0 90% 0 0)}to{clip-path:inset(0)}}
+  @keyframes ik-print-zoom{from{transform:scale(.77);opacity:.52}}
+  @keyframes ik-shade{from{opacity:.25}}
+  @keyframes ik-turn-page{from{scale:.75;translate:0 19px}70%{scale:1.04;translate:0 -3px}}
+}

@@ -1,0 +1,70 @@
+/* One fixed illustration box. Its exposed paper edges are horizontal
+   and independent of the text column or other page breakpoints. */
+.opening .brand-art{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(44px,auto);align-items:center;
+  justify-items:center;gap:clamp(4px,.8vw,13px);aspect-ratio:auto;
+  min-width:0;isolation:isolate
+}
+.opening .brand-art::before{content:none}
+.opening .brand-art .fold-art{
+  display:block;position:relative;width:100%;height:auto;aspect-ratio:1120/798;
+  min-width:0;pointer-events:none;user-select:none;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent
+}
+.opening .brand-art[data-printable] .fold-art{pointer-events:auto;cursor:pointer}
+.fold-art>svg{display:block;width:100%;height:auto;overflow:visible}
+.fold-art text{letter-spacing:0;text-rendering:geometricPrecision}
+.fold-art .st-face,.fold-art .st-stitch{opacity:0}
+.fold-art[data-proof=original] :is(.st-id,.st-cover,.st-joint){opacity:0}
+.fold-art[data-proof=original] .st-face{opacity:1}
+.fold-art :is(.st-leaf,.st-cover,.st-face,.st-id,.st-stitch,.st-teeth,.st-feed,.st-tail){transform-box:fill-box;transform-origin:center}
+.fold-art[data-proof=original] .st-leaf:first-child{transform:translate(44px,-29px)}
+.fold-art[data-proof=original] .st-leaf:nth-child(2){transform:translate(-44px,29px)}
+.fold-art .st-cover,.fold-art .st-stitch{transform-origin:left}
+.fold-art .st-teeth{transform-origin:bottom}
+.fold-art[data-proof=original] .st-teeth{opacity:.24}
+.fold-art .st-look{transform:translate(var(--gaze-x,0px),var(--gaze-y,0px))}
+.fold-art .st-face,.fold-art .st-id{transform-origin:50% 50%}
+@media(forced-colors:active){.fold-art{forced-color-adjust:none}}
+@media print{.opening .brand-art .press-switch{display:none}}
+.opening .brand-art[data-printable] .fold-art[data-can-pull]{touch-action:pan-y pinch-zoom}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .opening .brand-art[data-printable] .fold-art[data-can-pull]{cursor:grab}
+ .opening .brand-art[data-printable] .fold-art[data-pulling]{cursor:grabbing}
+}
+
+/* The sheets, print dies, and thumbnails share the same grid cell. The
+   control strip is independent so neither pressure nor media decoding
+   moves a focusable control. No transform rotates paper or its contents. */
+.opening .brand-art .fold-art,.brand-art .st-deck{grid-area:1/1}
+.brand-art .st-dock{grid-area:2/1}
+.fold-art .st-pair,.fold-art .st-tool,.fold-art .st-ring,.fold-art .st-slide{transform-origin:center;transform-box:fill-box}
+.fold-art .st-ring,.fold-art .st-slide{opacity:0;pointer-events:none}
+.fold-art[data-proof=output] .st-pair{opacity:0}
+.fold-art[data-proof=output] .st-teeth{fill:#ffbba7}
+.st-deck[hidden],.st-dock[hidden]{display:none!important}
+.brand-art .st-deck{
+  width:92%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.2%;
+  margin:0;align-items:center;position:relative;isolation:isolate;min-width:0
+}
+.st-deck a{
+  position:relative;display:block;color:#fffefa;background:#fff6dd;
+  box-shadow:0 0 0 1px #64544826,0 3px 0 #efe7ca,0 4px 0 #998e74,0 15px 22px -13px #13090070;
+  min-width:0;isolation:isolate;touch-action:manipulation
+}
+.st-deck a img{display:block;width:100%;height:auto;aspect-ratio:3/4}
+.st-deck a span{
+  display:flex;align-items:center;justify-content:center;gap:.35em;
+  background:#1b1e1b;color:#fffefa;margin:0;position:absolute;
+  inset:auto 0 4% 0;font:620 clamp(.8rem,1.12vw,1rem)/1.5 var(--ik-ui);
+  padding-block:.15em
+}
+.st-deck a span:after{content:'';border:solid currentColor;border-width:1.5px 1.5px 0 0;width:.43em;height:.43em;transform:rotate(45deg);margin-right:.17em}
+.st-deck a:focus-visible{outline:3px solid #243d8d;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .st-deck a{transition:translate .21s var(--ik-out),box-shadow .21s var(--ik-out)}
+  .st-deck a:hover{translate:0 -5%;box-shadow:0 0 0 1px #64544828,0 3px 0 #efe7ca,0 4px 0 #998e74,0 19px 20px -10px #13090060}
+  .st-deck a:hover span{background:#173778}
+}
+@media print{.st-dock{display:none!important}}

@@ -1,0 +1,23 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db*
+dist/
+runtime/
+.build-*/
+*.log
+*.zip
+*.slbackup
+.trial-key
+*.scrollink
+preview/Scrollink-*-Preview.html
+preview/demo-build-*/
+
+# Regenerated delivery, local checks, and operating system preferences
+/release/
+/SHA256SUMS.txt
+.DS_Store
+Thumbs.db
+*.tmp

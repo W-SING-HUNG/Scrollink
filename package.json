@@ -1,0 +1,45 @@
+{
+  "name": "scrollink-account-studio",
+  "version": "1.7.0",
+  "private": true,
+  "type": "module",
+  "description": "叠影独立账户网站与本机截图工作台",
+  "author": {
+    "name": "翁成航 (Chenghang Weng)",
+    "url": "https://github.com/W-SING-HUNG"
+  },
+  "license": "MIT",
+  "keywords": [
+    "screenshot-stitching",
+    "redaction",
+    "local-first",
+    "canvas",
+    "privacy",
+    "scrollink"
+  ],
+  "engines": {
+    "node": ">=24.15 <25"
+  },
+  "scripts": {
+    "build": "node server/build.mjs",
+    "preview": "node scripts/verify.mjs preview",
+    "start": "node server/production.mjs",
+    "init-data": "node server/volume.mjs",
+    "preflight": "node server/volume.mjs check",
+    "test": "node scripts/verify.mjs test",
+    "verify": "node scripts/verify.mjs",
+    "trial": "node tests/trial.mjs",
+    "smoke": "node scripts/verify.mjs smoke",
+    "backup": "node server/snapshot.mjs backup",
+    "restore": "node server/snapshot.mjs restore",
+    "verify-backup": "node server/verify-backup.mjs",
+    "release": "node scripts/release.mjs",
+    "check:source": "node scripts/release.mjs --integrity"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "2.2.2",
+    "better-auth": "1.7.30",
+    "nodemailer": "10.6.7",
+    "zod": "4.6.6"
+  }
+}

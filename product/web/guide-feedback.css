@@ -1,0 +1,44 @@
+/* Keep text, hit areas and focus outlines still. The moving elements are
+   a highlighter stroke, a tab behind the reader's index and the margin icon. */
+::highlight(sl-guide-hit){color:#302215;background-color:#ffdb8d;text-decoration:underline #a74d15}
+.answers [data-guide-hit]>summary,.help-contact[data-guide-hit] h2{position:relative}
+.answers [data-guide-hit]>summary::before,
+.help-contact[data-guide-hit] h2::after,.data-part[data-guide-reading]::before{
+  content:"";position:absolute;inset:-2px 0 auto;pointer-events:none;height:3px;
+  background:linear-gradient(90deg,var(--ik-signal,#ed4e2f) 0 3.4rem,var(--ik-text,#171916) 3.4rem);
+  transform-origin:left center
+}
+.help-contact[data-guide-hit] h2::after{top:-.52em}
+.help-filter [role=status]:not(:empty){color:#263f81;font-weight:600}
+.answers [data-guide-hit]>summary::after{color:var(--ik-accent)}
+.privacy-index{position:relative;isolation:isolate}
+.privacy-index[data-guide-index] a[aria-current=location]{box-shadow:none}
+.privacy-index[data-guide-index]::after{
+  content:"";position:absolute;inset:0 auto auto 0;z-index:-1;pointer-events:none;
+  transform:translate(var(--guide-x),var(--guide-y));box-sizing:border-box;
+  width:var(--guide-w);height:var(--guide-h);
+  background:linear-gradient(90deg,#fce1d5,transparent 93%);
+  box-shadow:inset 3px 0 var(--ik-signal,#ed4e2f)
+}
+.data-part[data-guide-reading]>svg{color:var(--ik-accent)}
+@media(max-width:850px){
+  .privacy-index[data-guide-index]::after{
+    background:linear-gradient(0deg,#ffe3d7,transparent 78%);box-shadow:inset 0 -2px var(--ik-signal,#ed4e2f)
+  }
+  .privacy-index[data-guide-index] a[aria-current=location]{text-decoration:none}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .answers [data-guide-hit]>summary::before,.help-contact[data-guide-hit] h2::after,
+  .data-part[data-guide-reading]::before{animation:sl-ink-draw .38s cubic-bezier(.16,.8,.24,1)}
+  .privacy-index[data-guide-index]::after{transition:transform .32s cubic-bezier(.18,.8,.15,1),width .24s,height .24s}
+  .data-part[data-guide-reading]>svg path{animation:sl-trace .5s cubic-bezier(.16,.74,.35,1)}
+  .empty-answers:not([hidden]){animation:sl-ink-note .33s ease-out}
+  @keyframes sl-ink-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes sl-trace{from{stroke-dasharray:210;stroke-dashoffset:210}to{stroke-dasharray:210;stroke-dashoffset:0}}
+  @keyframes sl-ink-note{from{background-color:#ffdfac}to{background-color:transparent}}
+}
+@media(forced-colors:active){
+  ::highlight(sl-guide-hit){background-color:Highlight;color:HighlightText}
+  .answers [data-guide-hit]>summary,.privacy-index[data-guide-index] a[aria-current=location]{text-decoration:underline}
+  .privacy-index[data-guide-index]::after{display:none}
+}

@@ -1,0 +1,24 @@
+/* Screen-paper binding. Public web only: these rules never select a project canvas. */
+:root{--sl-paper:var(--ik-base);--sl-ink:var(--ik-text);--sl-rule:var(--ik-line);--sl-muted:var(--ik-muted);--sl-signal:var(--ik-signal);--sl-tone:var(--ik-accent)}
+body{background:var(--ik-base)}
+::selection{background:#ffd1c1;color:#191b18}
+.public-page .enter,.get-started .enter{border-radius:var(--ik-control)}
+.signature img{transition:box-shadow var(--ik-turn) var(--ik-out),translate var(--ik-turn) var(--ik-out)}
+.enter.wide,.sl-entry .primary{
+ background:var(--ik-text);border-radius:var(--ik-control);
+ box-shadow:0 2px 0 #0b0b0a,0 6px 13px -5px #25191238;
+ letter-spacing:.01em;gap:1.15em
+}
+.enter.wide{padding-right:1.23em;transition:box-shadow .2s var(--ik-out),background-color .2s var(--ik-out)}
+.enter.wide::after{width:1.08em;height:.93em;flex:none;transition:translate .21s var(--ik-out)}
+#content .enter.wide:active{box-shadow:none;background:#343631;translate:0 1px}
+@media(hover:hover){
+ .site-head .signature:hover img{translate:0 -2px;box-shadow:0 3px 0 #fdad91;border-radius:28%}
+ #content .enter.wide:hover{transform:none;box-shadow:0 3px 0 var(--ik-signal),0 8px 20px -8px #38230833}
+ #content .enter.wide:hover::after{translate:3px 0}
+}
+@media(forced-colors:active){
+ .enter.wide{border:1px solid ButtonText}
+}
+@media(prefers-reduced-motion:reduce){:where(a,button,summary),.signature img,.enter.wide:after,.portal-nav a:after{transition:none!important;translate:none!important}}
+

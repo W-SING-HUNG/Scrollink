@@ -1,0 +1,56 @@
+/* Shared cadence. All controls stay stationary and immediately usable. */
+:root{--sl-contact:130ms cubic-bezier(.2,.02,.31,1);--sl-settle:240ms cubic-bezier(.19,.82,.19,1)}
+
+.st-dock{
+ --slot:0;display:grid;align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;
+ background:#fffefa;border-radius:28px;position:relative;isolation:isolate;
+ width:min(100%,18rem);max-width:100%;border:1px solid #aea99e;box-shadow:0 2px 0 #2626111c,0 6px 12px -6px #29140026
+}
+.st-dock::before{
+ content:'';position:absolute;z-index:-1;left:3px;inset-block:3px;border-radius:24px;
+ width:calc((100% - 44px - 6px) / 3);transform:translateX(calc(var(--slot)*100%));
+ background:#f9dbcf
+}
+.st-dock button{
+ font:640 .94rem/1.28 var(--ik-ui);letter-spacing:.035em;color:#424640;background:transparent;
+ border-radius:25px;display:flex;align-items:center;justify-content:center;min-width:44px;
+ min-height:44px;border:0;margin:0;padding:0;cursor:pointer;touch-action:manipulation;white-space:nowrap
+}
+.st-dock [aria-pressed=true]{color:#892813}
+.st-dock .press-switch{color:#22271e;position:relative}
+.press-switch .st-key{display:block;width:1.32em;height:1.32em;position:relative;min-width:18px;min-height:18px}
+.press-switch .st-key::before{content:'';position:absolute;inset:9%;border:2px solid currentColor;border-left-color:transparent;transform:rotate(-24deg);border-radius:50%}
+.press-switch .st-key::after{content:'';position:absolute;inset:4% auto auto 3%;width:39%;height:39%;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-9deg)}
+.st-dock button:focus-visible{outline:3px solid var(--ik-proof,#254591);outline-offset:2px}
+.st-dock .press-switch:hover,.st-dock [aria-pressed=false]:hover{background:#e9e9e1;color:#171b17}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .st-dock::before{transition:transform .24s cubic-bezier(.2,.8,.26,1.12)}
+ .st-dock .press-switch .st-key{transition:rotate .24s var(--ik-out)}
+ .st-dock .press-switch:hover .st-key{rotate:-36deg}
+ .fold-art .st-look{transition:transform .15s cubic-bezier(.2,.78,.22,1)}
+ .press-switch,.enter,.primary{transition:background-color var(--sl-contact),color var(--sl-contact),box-shadow var(--sl-settle)}
+ .enter.wide:after{transition:translate var(--sl-settle)}
+ .enter.wide:active:after{translate:3px 0}
+ .enter.wide:active{box-shadow:inset 0 2px 8px #0a0a0a52}
+ .opening .brand-art>.press-switch:active{box-shadow:inset 0 1px 4px #3b2b1a22}
+ .opening:has(.press-switch) .intro h1 em:after{
+   transform-origin:left center;animation:sl-seal 285ms cubic-bezier(.18,.65,.27,1) 235ms backwards
+ }
+ @keyframes sl-seal{from{scale:.03 1;opacity:.15}}
+ @media(hover:hover) and (pointer:fine){
+   .enter.wide:hover:after{translate:3px 0}
+
+ }
+}
+@media(forced-colors:active){
+ .st-dock [aria-pressed=true]{outline:2px solid SelectedItem;outline-offset:-4px;text-decoration:underline;text-underline-offset:.22em}
+ .st-dock button:focus-visible{outline-color:Highlight}
+}
+
+.st-dock button[hidden]{display:none}
+.st-dock:has(.press-switch[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.st-dock:has(.press-switch[hidden]):before{width:calc((100% - 6px)/3)}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+ .st-dock{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .st-dock:before{width:calc((100% - 6px)/3)}
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="把社群里的活动答疑和授权反馈整理成可分享的图文。截图在浏览器内拼接，批量隐去头像和昵称，选出完整问答，逐屏检查后按段出图。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; worker-src 'self' blob:; media-src 'none'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>工作台 · 叠影 Scrollink</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="seams.css">
+  <link rel="stylesheet" href="export.css">
+  <link rel="stylesheet" href="help.css">
+  <link rel="stylesheet" href="cast.css">
+  <link rel="stylesheet" href="excerpt.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="club.css">
+  <link rel="stylesheet" href="recents.css">
+  <link rel="stylesheet" href="tryout.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="press.css">
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="studio-polish.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="app-finish.css">
+  <link rel="stylesheet" href="print-desk.css">
+  <link rel="stylesheet" href="print-studio.css">
+  <link rel="stylesheet" href="kinetic.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<input id="import-files" type="file" hidden multiple accept="image/jpeg,image/png,image/webp,.jpeg,.jpg,.png,.webp">
+<div id="desk-boot" role="status">
+  <strong>正在载入工作台…</strong>
+  <p>如未能载入，请刷新页面。</p>
+  <noscript>请启用 JavaScript，以便在浏览器中处理图片。</noscript>
+</div>
+<div class="home" id="home" hidden>
+  <header class="home-header">
+    <a class="brand desk-brand" id="desk-brand"><img src="assets/mark.svg" alt="" width="32" height="32"><span class="brand-zh">叠影</span><span class="brand-en" lang="en">Scrollink</span></a>
+    <nav aria-label="帮助与账户">
+      <button type="button" data-act="help" aria-label="使用帮助" title="使用帮助 (?)"><i data-icon="help" data-size="19"></i><span>帮助</span></button>
+      <button type="button" data-act="account" class="ac-header" aria-haspopup="dialog" aria-label="账户" title="账户"><span data-account-mark aria-hidden="true"></span><span data-account-label>账户</span><i data-icon="down" data-size="15"></i></button>
+    </nav>
+  </header>
+  <main class="desk-main" aria-labelledby="desk-heading">
+    <div class="desk-intro">
+      <h1 id="desk-heading" tabindex="-1">工作台</h1>
+      <button class="desk-local" type="button" data-act="privacy-info" aria-haspopup="dialog" title="图片与隐私"><i data-icon="shield" data-size="17"></i>截图在本机处理</button>
+    </div>
+    <div class="desk-projects">
+      <button type="button" class="desk-create" data-act="create" aria-haspopup="dialog" aria-label="新建项目" aria-describedby="desk-desc">
+        <span class="desk-plus"><i data-icon="plus" data-size="24"></i></span>
+        <span class="desk-new-copy"><strong>新建项目</strong><small id="desk-desc">从截图开始拼接与编辑</small></span>
+        <svg class="desk-plate" aria-hidden="true" viewBox="0 0 248 250" fill="none">
+          <g stroke="#fff" stroke-opacity=".28" stroke-dasharray="2 4">
+            <path d="M34 0v250M210 0v250M0 36h248M0 212h248"/>
+          </g>
+          <g fill="#dddaca">
+            <path d="M26 36h16M34 28v16M202 36h16M210 28v16M26 212h16M34 204v16M202 212h16M210 204v16" stroke="#dddaca"/>
+          </g>
+          <g class="plate-bottom" stroke="#181b19" stroke-width="1.6" stroke-linejoin="round">
+            <path fill="#fc542d" d="M35 156l84-42 92 46v11l-84 42-92-46z"/>
+            <path fill="#ff6944" d="M35 156l84-42 92 46-84 42z"/>
+            <path d="M127 202v11"/>
+          </g>
+          <g class="plate-middle" stroke="#181b19" stroke-width="1.6" stroke-linejoin="round">
+            <path fill="#9ba8ed" d="M35 119l84-42 92 46v8l-84 42-92-46z"/>
+            <path fill="#bcc8ff" d="M35 119l84-42 92 46-84 42z"/>
+            <path d="M127 165v8"/>
+          </g>
+          <g class="plate-top" stroke="#181b19" stroke-width="1.6" stroke-linejoin="round">
+            <path fill="#d4d4c9" d="M35 81l84-42 92 46v7l-84 42-92-46z"/>
+            <path fill="#fffef9" d="M35 81l84-42 92 46-84 42z"/>
+            <path d="M127 127v7"/>
+            <g stroke="none" transform="matrix(1 .5 -1 .5 119 51)">
+              <rect fill="#ff522c" width="14" height="14" rx="3"/>
+              <rect x="20" y="2" width="37" height="4" rx="2" fill="#353832"/>
+              <rect x="20" y="10" width="25" height="3" rx="1.5" fill="#656860"/>
+              <rect x="55" y="21" width="14" height="14" rx="3" fill="#30372e"/>
+              <rect x="8" y="21" width="41" height="14" rx="5" fill="#b9dfb9"/>
+              <rect x="0" y="43" width="14" height="14" rx="3" fill="#ff522c"/>
+              <path d="M22 47h43M22 54h29" stroke="#353832" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+      </button>
+      <section class="desk-shelf" aria-label="我的项目" aria-busy="true">
+        <p class="desk-pending" role="status">正在读取最近项目…</p>
+        <div id="desk-empty" hidden>
+          <span class="desk-folder" aria-hidden="true"><i data-icon="folder" data-size="30"></i></span>
+          <div><h2>最近项目</h2><p>保存在此浏览器的项目会显示在这里。</p></div>
+        </div>
+        <div class="recent-panel" id="recent-root" hidden></div>
+        <div class="desk-shelf-actions">
+          <button type="button" data-act="library" aria-haspopup="dialog" hidden><i data-icon="folder" data-size="17"></i>我的项目<i data-icon="right" data-size="14"></i></button>
+          <span id="desk-reopen" hidden></span>
+        </div>
+      </section>
+    </div>
+    <section class="desk-guide" aria-labelledby="desk-samples">
+      <div class="desk-guide-head">
+        <h2 id="desk-samples">从示例开始</h2>
+        <button type="button" data-act="sample-book" aria-haspopup="dialog" aria-label="全部示例，4 组原始截图">全部示例<i data-icon="right" data-size="16"></i></button>
+      </div>
+      <div class="desk-tour">
+        <button type="button" class="ink-desk" data-act="demo-article" aria-label="试拼 4 张截图" aria-describedby="ink-walk-note">
+          <span class="desk-art art-stitch" aria-hidden="true"><span class="ink-join"><img src="assets/walk-1.webp" alt="" width="49" height="73"><img src="assets/walk-2.webp" alt="" width="49" height="73"><img src="assets/walk-3.webp" alt="" width="49" height="73"><img src="assets/walk-4.webp" alt="" width="49" height="73"></span></span>
+          <span class="ink-proof-note">试拼 4 张截图<small id="ink-walk-note">匹配重叠内容，校对接缝</small></span>
+          <i data-icon="right" data-size="17"></i>
+        </button>
+        <button type="button" class="ink-desk" data-practice aria-haspopup="dialog" aria-label="练习匿名" aria-describedby="ink-anon-note">
+          <span class="desk-art art-privacy" aria-hidden="true"><span class="desk-bubble"><span class="desk-avatar">C</span><span class="desk-example"><i></i>下雨也去吗？</span></span></span>
+          <span class="ink-proof-note">练习匿名<small id="ink-anon-note">替换头像，遮住昵称</small></span>
+          <i data-icon="right" data-size="17"></i>
+        </button>
+        <button type="button" class="ink-desk" data-act="club-preview" aria-label="预览整组问答" aria-describedby="ink-club-note" aria-haspopup="dialog">
+          <span class="desk-art art-proof" aria-hidden="true"><span class="proof-triptych"><img src="assets/proof-1.webp" alt="" width="60" height="80"><img src="assets/proof-2.webp" alt="" width="60" height="80"><img src="assets/proof-3.webp" alt="" width="60" height="80"></span></span>
+          <span class="ink-proof-note">预览整组问答<small id="ink-club-note">选择片段，按段导出</small></span>
+          <i data-icon="right" data-size="17"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+  <div id="tryout-root" hidden></div>
+</div>
+
+<section class="studio" id="studio" hidden aria-label="截图工作台">
+  <header class="studio-head">
+    <button type="button" class="brand studio-brand" data-act="home" aria-label="返回工作台" title="返回工作台"><i data-icon="left" data-size="18"></i><img src="assets/mark.svg" alt="" width="28" height="28"><span class="desk-back-title">工作台</span></button>
+    <div class="project-id"><span id="project-name">长截图</span><span id="sample-label" hidden>示例</span><span id="save-indicator" hidden></span><button class="ink-status" data-act="show-masks" type="button" title="查看遮挡列表" hidden></button></div>
+    <div class="tool-history">
+      <button type="button" class="btn ghost icon-btn" data-act="undo" aria-label="撤销" title="撤销 (Ctrl / ⌘ Z)"><i data-icon="undo"></i></button>
+      <button type="button" class="btn ghost icon-btn" data-act="redo" aria-label="重做" title="重做 (Ctrl / ⌘ Shift Z)"><i data-icon="redo"></i></button>
+    </div>
+    <div class="head-right">
+      <button type="button" class="btn ghost save-trigger" data-act="save" aria-label="保存项目" aria-describedby="save-indicator" title="保存项目 (Ctrl / ⌘ S)"><i data-icon="save" data-size="19"></i><span>保存项目</span></button>
+      <button type="button" class="btn ghost search-trigger" data-act="search" aria-label="更多工具" title="更多工具 (Ctrl / ⌘ K)"><i data-icon="more" data-size="21"></i><span>更多</span></button>
+      <button type="button" class="btn primary export-trigger" data-act="export" title="导出 (Ctrl / ⌘ E)"><i data-icon="download" data-size="18"></i>导出</button>
+    </div>
+  </header>
+
+  <div class="studio-grid">
+    <button type="button" class="drawer-scrim" data-act="close-drawer" tabindex="-1" aria-label="关闭侧栏"></button>
+    <aside class="sources-pane" id="sources-pane" aria-label="原始截图">
+      <div class="pane-top">
+        <h2>截图 <span id="source-count"></span></h2>
+        <div class="pane-tools">
+          <button type="button" class="btn small" data-act="import"><i data-icon="plus" data-size="15"></i>添加</button>
+          <button type="button" class="btn ghost icon-btn drawer-close" data-act="close-drawer" aria-label="关闭截图列表"><i data-icon="close"></i></button>
+        </div>
+      </div>
+      <div class="source-list" id="source-list" role="list"></div>
+      <div class="source-footer">
+        <div class="source-dim"><i data-icon="image" data-size="16"></i><span id="dimension-label"></span>
+          <button type="button" class="btn small ghost" data-act="trim"><i data-icon="crop" data-size="16"></i>裁边</button>
+        </div>
+      </div>
+
+    </aside>
+    <section class="workspace" aria-label="编辑画布">
+      <div class="workspace-tools" role="toolbar" aria-label="画布工具">
+        <button type="button" class="tool-sources" data-act="show-sources"><i data-icon="stack" data-size="18"></i>截图</button>
+        <button type="button" class="tool-seams" data-act="show-seams"><i data-icon="slice" data-size="18"></i>接缝<span id="dock-seam-count"></span></button>
+        <button type="button" class="tool-move" data-tool="hand" title="拖动画布 (V)" aria-pressed="true"><i data-icon="hand" data-size="18"></i>移动</button>
+        <button type="button" class="tool-mask" data-tool="mask" title="手动遮挡 (B)" aria-pressed="false"><i data-icon="mask" data-size="18"></i>遮挡</button>
+        <button type="button" class="tool-match" data-tool="match" title="框住重复信息 (F)" aria-pressed="false"><i data-icon="match" data-size="18"></i>找相似</button>
+        <button type="button" class="tool-cast" data-act="cast" aria-label="批量匿名" title="批量匿名"><i data-icon="scan" data-size="18"></i><span><i class="wide-label">批量</i>匿名</span></button>
+        <button type="button" class="tool-excerpt" data-act="excerpt" title="选择成品片段"><i data-icon="snip" data-size="18"></i>选段</button>
+        <button type="button" class="tool-mark" data-tool="mark" title="添加标注 (M)" aria-pressed="false"><i data-icon="edit" data-size="18"></i>标注</button>
+        <button type="button" class="tool-design" data-act="design" title="排版"><i data-icon="layout" data-size="18"></i>排版</button>
+        <button type="button" class="tool-review" data-act="review" aria-label="逐屏检查" title="逐屏检查"><i data-icon="shield" data-size="18"></i><span><i class="wide-label">逐屏</i>检查</span></button>
+      </div>
+
+      <div id="marks-host" hidden></div>
+      <div id="finish-status" hidden><span id="finish-summary"></span><button type="button" data-act="read">预览成片<i data-icon="eye" data-size="14"></i></button></div>
+      <div class="stage-wrap">
+        <div id="stage"></div>
+        <div id="editing-hint" hidden><span></span><button type="button" aria-label="关闭提示" data-act="close-hint"><i data-icon="close" data-size="15"></i></button></div>
+      </div>
+    </section>
+    <aside class="inspect-pane" id="inspect-pane" aria-label="编辑属性">
+      <div class="inspect-top pane-top">
+        <div class="inspect-tabs" role="group" aria-label="切换检查面板">
+          <button type="button" data-tab="seams" aria-pressed="true">拼接<span id="seams-count"></span></button>
+          <button type="button" data-tab="masks" aria-pressed="false">遮挡<span id="masks-count"></span></button>
+          <button type="button" data-tab="marks" aria-pressed="false" aria-label="标注图层">标注<span id="marks-count"></span></button>
+        </div>
+        <button type="button" class="btn ghost icon-btn drawer-close" data-act="close-drawer" aria-label="关闭检查面板"><i data-icon="close"></i></button>
+      </div>
+      <div id="inspect-content"></div>
+      <button type="button" class="privacy-note" data-act="privacy-info"><i data-icon="shield" data-size="17"></i>图片与隐私</button>
+    </aside>
+  </div>
+</section>
+<div class="file-drop-overlay" id="drop-overlay" hidden><div><i data-icon="image-plus" data-size="38"></i><p>松开以添加截图</p></div></div>
+</body>
+</html>

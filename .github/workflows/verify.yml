@@ -1,0 +1,50 @@
+name: Verify Scrollink
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source:
+    name: ${{ matrix.os }} · Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: '24.15.0'
+          - os: ubuntu-latest
+            node: '24.x'
+          - os: windows-latest
+            node: '24.x'
+          - os: macos-latest
+            node: '24.x'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Check tracked files against the source manifest
+        run: node scripts/release.mjs --tracked
+      - name: Build offline demo before installing dependencies
+        run: npm run preview
+      - name: Install locked dependencies
+        run: npm ci --include=optional --ignore-scripts --no-fund --no-audit
+      - name: Verify source and packaging without publishing
+        run: npm run verify
+      - name: Ensure tracked files stay unchanged
+        run: git diff --name-only --exit-code -- .

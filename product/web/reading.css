@@ -1,0 +1,149 @@
+/* The headline, document and its cross-links remain distinct at every zoom. */
+.public-page{--spine:var(--ik-line);--topic:var(--ik-accent);--fine:var(--ik-muted)}
+.page-examples #content{
+ background:radial-gradient(ellipse 54% 64% at 78% 48%,#f3e8d6a1,transparent),var(--ik-base)
+}
+.exhibit .pub-intro h1{line-height:1.18;letter-spacing:-.04em}
+.exhibit .pub-intro h1 span{color:var(--ik-text);box-shadow:inset 0 -.32em var(--ik-light)}
+.exhibit .pub-intro p{max-width:25em}
+.proof-choices{border-radius:14px;gap:5px;padding:4px;background:#ebeae2}
+.proof-choices button{
+ display:inline-flex;align-items:center;gap:.5em;justify-content:center;border-radius:10px;
+ color:#40443d;padding-inline:clamp(.9rem,1.65vw,1.8rem);font-size:1rem
+}
+.proof-choices button svg{width:1.32em;height:1.32em;flex:none}
+.proof-choices button[aria-pressed=true]{background:var(--ik-text);color:white;box-shadow:0 1px 3px #17181321}
+.proof-choices button[aria-pressed=true] svg{color:#ff9a7e}
+.proof-index{font-size:.9rem;letter-spacing:0}
+.proof-index span{letter-spacing:.04em;color:var(--ik-proof);font-weight:630}
+.proof-copy p.proof-tip{color:#50564d;border-color:var(--ik-signal)}
+.proof-actions .pub-link,.proof-actions .enter{min-height:48px}
+.proof-actions .enter.wide:after{background:currentColor}
+.proof-zoom button{border-radius:var(--ik-control)}
+.reference{padding-block-start:clamp(2.2rem,4.1vw,5rem)}
+.reference .pub-intro h1{font-size:clamp(2.35rem,3.85vw,4.15rem);letter-spacing:-.035em}
+.reference .pub-intro p{line-height:1.68;margin-top:.7rem}
+.reader-emblem{width:clamp(112px,10.4vw,168px);height:auto;display:block;margin:-.4rem 0 1.2rem -.35rem;overflow:visible}
+.reader-emblem .reader-pulse{transform-origin:center;transform-box:fill-box}
+.help-topics{display:flex;gap:0 1rem;flex-wrap:wrap;margin:0 0 .85rem}
+.help-topics a{display:inline-flex;color:var(--ik-proof);text-decoration:underline;text-underline-offset:.27em;text-decoration-color:#a4adcc;font-size:.94rem;line-height:1.6;align-items:center;min-height:44px}
+.help-filter{margin-bottom:0;margin-top:1.45rem}
+.help-search{border-radius:var(--ik-control);box-shadow:0 2px 0 #26211514}
+.help-search:focus-within{outline-color:var(--ik-proof);border-color:transparent}
+.help-contact{padding-block-start:clamp(1.45rem,2vw,2.25rem)}
+.help-contact textarea{background-color:var(--ik-paper)}
+.help-contact .template-row button{border-radius:var(--ik-control)}
+.answers details{position:relative}
+.answers summary:after{width:.52em;height:.52em}
+.answers details[open]{border-top-width:2px;border-color:var(--ik-text)}
+.answers [open] summary{color:var(--ik-text)}
+.answers [open] summary:after{color:var(--ik-accent)}
+.answers .pub-prose{padding-right:clamp(1rem,3.6vw,3.75rem)}
+.pub-prose p,.pub-prose li{line-height:1.8;color:#373c34;text-wrap:pretty}
+.pub-prose p.pub-note,.empty-answers{color:#514135;border-color:var(--ik-signal)}
+.privacy-index{gap:.22rem;margin-top:1.8rem}
+.privacy-index a{padding-left:1.1rem}
+.privacy-index a[aria-current="location"]{text-decoration:none;color:var(--ik-text);box-shadow:-3px 0 0 -1px var(--ik-accent);font-weight:680}
+.data-part>svg{color:var(--ik-proof)}
+.data-part:first-child{border-top:2px solid var(--ik-text)}
+.data-part:target>svg,.privacy-index a[aria-current="location"]{color:var(--ik-accent)}
+@media(min-width:851px) and (max-height:710px){
+ .reader-emblem{width:105px;margin-bottom:.9rem}
+ .reference{padding-top:2.45rem}
+ .index-column{top:1.3rem}
+}
+@media(max-width:850px){
+ .proof-choices button{padding-inline:.8rem}
+ .reference{padding-top:1.65rem}
+ .reference .pub-intro{min-height:48px}
+ .reference .pub-intro h1{font-size:clamp(2.1rem,7.25vw,3rem)}
+ .reader-emblem{float:right;width:clamp(68px,19vw,94px);margin-top:.05rem;margin-right:0;margin-bottom:.5rem;margin-left:8px}
+ .reference .pub-intro p{clear:both}
+ .help-filter{margin-top:1rem}.help-topics{margin-bottom:.25rem}
+ .answers .pub-prose{padding-right:0}
+ .privacy-index{margin-top:.9rem}
+ .privacy-index a{padding-left:0}
+ .privacy-index a[aria-current="location"]{text-decoration:underline;text-underline-offset:.23rem}
+}
+@media(max-width:515px){
+ .proof-choices{gap:2px;padding:2px}
+ .proof-choices button{padding-inline:.35rem;gap:.32em;font-size:.96rem}
+ .proof-choices button svg{width:1.16em;height:1.16em}
+ .help-topics{column-gap:.8rem}
+}
+@container(max-width:23rem){
+ .proof-choices button{padding-inline:.25rem;gap:.25em}
+}
+@container(max-width:18rem){
+ .proof-choices button svg{display:none}
+ .proof-choices button{padding-inline:.14rem}
+}
+@media(hover:hover) and (pointer:fine){
+ .help-topics a:hover{color:var(--ik-accent);text-decoration-color:currentColor}
+ .proof-choices button[aria-pressed=false]:hover svg,.answers summary:hover{color:var(--ik-accent)}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .proof-choices button svg,.reader-pulse{transition:transform var(--ik-turn) var(--ik-out)}
+ .proof-choices button[aria-pressed=true] svg{animation:ink-contact .26s var(--ik-out)}
+ .page-help .index-column:focus-within .reader-pulse{transform:translateY(-5px)}
+ .page-privacy .index-column:focus-within .reader-pulse{transform:translateY(-3px)}
+ .reader-emblem{animation:ink-settle .38s var(--ik-out)}
+ @keyframes ink-contact{from{transform:scale(.87)}65%{transform:scale(1.06)}}
+ @keyframes ink-settle{from{transform:translateY(5px);opacity:.65}}
+}
+@media(forced-colors:active){.exhibit .pub-intro h1 span{box-shadow:none}.reader-emblem{forced-color-adjust:none}}
+
+/* Reader's marks: plain CSS follows real disclosure state, not a timer.
+   A question answered, a question still open, or a marked page in the index. */
+.reader-feedback{display:none}
+.page-help .index-column:has(.help-clear:not([hidden])) .reader-dots{display:none}
+.page-help .index-column:has(.help-clear:not([hidden])) .reader-positive{display:block}
+.page-help .reference:has(.empty-answers:not([hidden])) .reader-positive{display:none}
+.page-help .reference:has(.empty-answers:not([hidden])) .reader-retry{display:block}
+.page-privacy .reader-insert{transform-origin:center;transform-box:fill-box}
+.page-privacy .index-column:has(a[href="#files"][aria-current]) .reader-insert{transform:translateY(-6px)}
+.page-privacy .index-column:has(a[href="#local"][aria-current]) .reader-insert{transform:translateY(5px)}
+.page-privacy .index-column:has(a[href="#account"][aria-current]) .reader-insert{transform:translateY(12px)}
+@media(prefers-reduced-motion:no-preference){
+ .reader-insert{transition:transform .28s var(--ik-out)}
+ .reader-feedback{animation:ink-contact .24s var(--ik-out);transform-box:fill-box;transform-origin:center}
+}
+@media(min-width:851px){
+ .reference .index-column{container-type:inline-size}
+ .reference .index-column[data-stays=still]{position:static}
+ .reference .index-column[data-stays=pinned]{position:sticky;top:1.25rem}
+ @container(max-width:16.5rem){.reference .pub-intro h1{font-size:clamp(1.8rem,12cqw,2.45rem)}}
+}
+@media(max-width:850px){
+ .page-privacy .pub-intro h1{max-width:100%}
+ .reference .index-column{container-type:inline-size}
+ @container(max-width:18rem){.reference .reader-emblem{display:none}}
+}
+
+/* One editing destination. Keep it next to the current sheet on short phones
+   rather than making readers pass the entire story a second time. */
+.proof-choices .mini-edit{display:none}
+@media(max-width:679px),(max-width:850px) and (min-height:811px){
+ /* Fragment arrivals need the answer selector and edit action above the image. */
+ .exhibit.mounted .proof[id]{scroll-margin-top:calc(5rem + 12px)}
+ .mounted .proof-choices .mini-edit{
+   display:flex;flex:none;align-items:center;justify-content:center;
+   border-radius:11px;margin-left:.15em;background:#233f80;color:white;
+   min-height:44px;font:650 .91rem/1.35 var(--ik-ui);padding:.15em .63em
+ }
+ .mounted .proof-choices button{padding-inline:.25rem}
+ .mounted .proof-actions .enter{display:none}
+ .mounted .proof-actions{margin-top:.6rem}
+ @container(max-width:24rem){
+  .mounted .proof-choices button svg{display:none}
+  .mounted .proof-choices button{padding-inline:.07rem;min-width:44px}
+ }
+ @container(max-width:13.8rem){
+  .mounted .proof-choices .mini-edit{padding-inline:.25em}
+  .mounted .proof-choices button{padding-inline:0;font-size:.9rem}
+ }
+ @container(max-width:12.6rem){
+  .mounted .proof-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mounted .proof-choices .mini-edit{grid-column:1/-1}
+ }
+}

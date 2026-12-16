@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="540" viewBox="0 0 1280 540" role="img" aria-labelledby="title desc">
+  <title id="title">叠影 Scrollink · 拼接长图，匿名分享。</title>
+  <desc id="desc">摄影社的两段对话被拼在一起，头像换成了代号。C 问下雨也去吗，B 回答小雨照常，暴雨会改期。</desc>
+  <rect width="1280" height="540" rx="26" fill="#f8f7f2"/>
+  <g fill="none" transform="translate(72 63)"><rect width="44" height="44" rx="13" fill="#fb573b"/><path d="M11 17a6 6 0 0 1 6-6h15v6H17v2h-6v-2ZM33 27a6 6 0 0 1-6 6H12v-6h15v-2h6v2Z" fill="white"/><path d="M9 22h6m4 0h6m4 0h6" stroke="white" stroke-width="2.3" stroke-linecap="round"/></g>
+  <path fill="#171916" transform="translate(130 65) scale(0.04)" d="M230 30H740L760 88Q590 217 250 240L220 175Q511 171 550 95H230ZM410 85Q489 165 780 175L752 240Q433 230 298 85ZM70 250H440L460 310Q337 446 90 470L60 403Q278 399 308 317H70ZM203 307Q262 393 480 403L452 470Q220 460 119 307ZM530 250H900L920 310Q797 446 550 470L520 403Q738 399 768 317H530ZM663 307Q722 393 940 403L912 470Q680 460 579 307ZM50 480H950V640H840V550H160V640H50ZM200 580H800V910H690V645H310V910H200ZM267 680H714Q720 680 720 686V730Q720 737 714 737H267Q260 737 260 730V686Q260 680 267 680ZM267 776H714Q720 776 720 782V826Q720 833 714 833H267Q260 833 260 826V782Q260 776 267 776ZM47 870H952Q960 870 960 878L940 942Q937 954 925 954H40V877Q40 870 47 870ZM1110 50H1580Q1600 50 1600 70V320Q1600 340 1580 340H1110Q1090 340 1090 320V70Q1090 50 1110 50ZM1206 120Q1197 120 1197 129V261Q1197 270 1206 270H1484Q1493 270 1493 261V129Q1493 120 1484 120ZM1157 163H1534Q1540 163 1540 169V218Q1540 225 1534 225H1157Q1150 225 1150 218V169Q1150 163 1157 163ZM1290 320H1420Q1420 320 1420 320V430Q1420 430 1420 430H1290Q1290 430 1290 430V320Q1290 320 1290 320ZM1047 390H1602Q1610 390 1610 398L1592 462Q1589 474 1577 474H1040V397Q1040 390 1047 390ZM1115 510H1565Q1580 510 1580 525V695Q1580 710 1565 710H1115Q1100 710 1100 695V525Q1100 510 1115 510ZM1211 576Q1202 576 1202 585V635Q1202 644 1211 644H1469Q1478 644 1478 635V585Q1478 576 1469 576ZM1280 690H1400V870Q1400 960 1310 960H1230L1210 860H1260Q1280 860 1280 840ZM1140 730 1240 760Q1200 870 1120 940L1030 880Q1100 810 1140 730ZM1500 720Q1560 780 1600 860L1500 910Q1470 840 1420 770ZM1840 40 1950 110Q1830 270 1660 360L1590 260Q1730 190 1840 40ZM1860 310 1960 380Q1840 550 1660 650L1590 540Q1750 460 1860 310ZM1870 590 1980 660Q1850 870 1630 960L1550 850Q1750 770 1870 590Z"/>
+  <path fill="#171916" transform="translate(224 64) scale(0.043)" d="M620 310H460Q453 265 421.5 242.5Q390 220 330 220Q278 220 244.0 241.0Q210 262 210 300Q210 350 290 370L450 410Q548 432 594.0 487.0Q640 542 640 640Q640 720 602.0 778.5Q564 837 494.5 868.5Q425 900 330 900Q50 900 30 650H200Q220 750 340 750Q400 750 435.0 727.5Q470 705 470 660Q470 600 380 580L230 540Q40 490 40 320Q40 245 77.0 188.5Q114 132 179.5 101.0Q245 70 330 70Q600 70 620 310ZM1260 520H1100Q1080 430 990 430Q945 430 916.5 451.0Q888 472 874.0 508.5Q860 545 860 590Q860 640 876.0 678.5Q892 717 921.0 738.5Q950 760 990 760Q1080 760 1100 670H1260Q1230 900 990 900Q900 900 832.5 862.0Q765 824 727.5 754.5Q690 685 690 590Q690 522 712.5 467.0Q735 412 776.0 372.5Q817 333 871.5 311.5Q926 290 990 290Q1220 290 1260 520ZM1320 310H1480V400Q1540 280 1690 300L1670 470Q1490 450 1490 610V880H1320ZM2025 290Q2118 290 2186.5 330.0Q2255 370 2292.5 438.5Q2330 507 2330 595Q2330 682 2292.5 751.0Q2255 820 2186.5 860.0Q2118 900 2025 900Q1932 900 1863.5 860.0Q1795 820 1757.5 751.0Q1720 682 1720 595Q1720 507 1757.5 438.5Q1795 370 1863.5 330.0Q1932 290 2025 290ZM2025 430Q1983 430 1952.5 451.5Q1922 473 1906.0 510.0Q1890 547 1890 595Q1890 674 1925.5 717.0Q1961 760 2025 760Q2089 760 2124.5 717.0Q2160 674 2160 595Q2160 547 2144.0 510.0Q2128 473 2098.0 451.5Q2068 430 2025 430ZM2395 90H2565V880H2395ZM2655 90H2825V880H2655ZM2921 305H3079Q3085 305 3085 311V874Q3085 880 3079 880H2921Q2915 880 2915 874V311Q2915 305 2921 305ZM2966 70H3034Q3090 70 3090 126V182Q3090 238 3034 238H2966Q2910 238 2910 182V126Q2910 70 2966 70ZM3170 310H3330V380Q3390 290 3520 290Q3730 290 3730 530V880H3560V560Q3560 440 3460 440Q3340 440 3340 580V880H3170ZM3817 90H3974Q3980 90 3980 96V873Q3980 880 3974 880H3817Q3810 880 3810 873V96Q3810 90 3817 90ZM3920 570 4160 310H4360L4130 560L4370 880H4170L4015 670L3930 760Z"/>
+  <path fill="#171916" transform="translate(66 152) scale(0.108)" d="M42 210H342Q350 210 350 218L340 313Q337 325 325 325H35V217Q35 210 42 210ZM150 40H270V840Q270 960 160 960H70L40 840H120Q150 840 150 810ZM30 520Q190 490 350 420V540Q200 610 50 650ZM390 90 500 40Q580 140 610 220L500 260Q460 180 390 90ZM790 30 920 70Q870 180 810 260H680Q750 150 790 30ZM382 220H952Q960 220 960 228L935 324Q932 336 920 336H375V227Q375 220 382 220ZM480 270H600V520Q600 820 400 970L310 870Q480 740 480 520ZM746 280H855Q860 280 860 285V954Q860 960 855 960H746Q740 960 740 954V285Q740 280 746 280ZM362 490H967Q975 490 975 498L950 593Q947 605 935 605H355V497Q355 490 362 490ZM1028 210H1328Q1336 210 1336 218L1326 313Q1323 325 1311 325H1021V217Q1021 210 1028 210ZM1136 40H1256V840Q1256 960 1146 960H1056L1026 840H1106Q1136 840 1136 810ZM1016 520Q1176 490 1336 420V540Q1186 610 1036 650ZM1546 40H1676L1716 150H1586ZM1373 130H1918Q1926 130 1926 138L1901 216Q1898 228 1886 228H1366V137Q1366 130 1373 130ZM1416 250 1526 220 1596 370H1466ZM1766 220 1886 240 1806 370H1676ZM1353 340H1948Q1956 340 1956 348L1931 424Q1928 436 1916 436H1346V347Q1346 340 1353 340ZM1348 510H1948Q1956 510 1956 518L1931 594Q1928 606 1916 606H1341V517Q1341 510 1348 510ZM1546 410 1676 430Q1616 550 1546 660Q1746 730 1946 850L1876 960Q1646 800 1386 720Q1466 590 1546 410ZM1726 570 1856 580Q1786 900 1366 970L1316 860Q1676 800 1726 570ZM2202 40H2332V780L2542 690L2562 820L2252 960L2162 860Q2202 830 2202 800ZM2722 40 2842 120Q2672 290 2442 390L2362 280Q2562 200 2722 40ZM2019 410H2934Q2942 410 2942 418L2917 520Q2914 532 2902 532H2012V417Q2012 410 2019 410ZM2562 480Q2672 720 2952 830L2872 960Q2552 830 2422 500ZM3050 60H3866Q3898 60 3898 92V918Q3898 950 3866 950H3050Q3018 950 3018 918V92Q3018 60 3050 60ZM3142 156Q3133 156 3133 165V845Q3133 854 3142 854H3774Q3783 854 3783 845V165Q3783 156 3774 156ZM3328 170 3438 190 3398 240H3688L3718 300Q3528 550 3188 600L3138 520Q3398 480 3548 330H3338Q3288 390 3208 440L3148 370Q3258 300 3328 170ZM3338 310Q3488 460 3768 500L3728 590Q3418 540 3268 370ZM3398 520Q3508 550 3608 600L3558 680Q3458 620 3348 590ZM3288 650Q3498 680 3648 750L3598 830Q3448 760 3248 730ZM4024 690H4144Q4174 690 4174 720V780Q4174 910 4014 970L3974 910Q4054 880 4064 840H4024Q3994 840 3994 810V720Q3994 690 4024 690Z"/>
+  <rect x="77" y="285" width="228" height="121" rx="10" fill="#fc522d"/>
+  <rect x="69" y="277" width="228" height="121" rx="10" fill="#171916"/>
+  <path fill="#fffefa" transform="translate(77 285) scale(0.107)" d="M80 70H950L930 175H200V830H960L940 940H80ZM247 250H922Q930 250 930 258L915 323Q912 335 900 335H240V257Q240 250 247 250ZM356 200H453Q458 200 458 205V384Q458 390 453 390H356Q350 390 350 384V205Q350 200 356 200ZM686 200H783Q788 200 788 205V384Q788 390 783 390H686Q680 390 680 384V205Q680 200 686 200ZM460 350 580 380Q500 580 270 700L210 610Q380 520 460 350ZM247 420H932Q940 420 940 428L923 496Q920 508 908 508H240V427Q240 420 247 420ZM406 550H854Q870 550 870 566V778Q870 794 854 794H406Q390 794 390 778V566Q390 550 406 550ZM507 626Q498 626 498 635V709Q498 718 507 718H753Q762 718 762 709V635Q762 626 753 626ZM1342 30 1492 60 1422 160H1802L1852 230Q1612 560 1072 680L1022 560Q1452 480 1642 270H1332Q1252 350 1122 420L1042 320Q1232 230 1342 30ZM1302 270Q1422 340 1512 420L1412 500Q1332 420 1222 350ZM1232 530H1872Q1902 530 1902 560V960H1772V910H1362V960H1232ZM1366 640Q1362 640 1362 644V796Q1362 800 1366 800H1768Q1772 800 1772 796V644Q1772 640 1768 640Z"/>
+  <path fill="#171916" transform="translate(309 285) scale(0.107)" d="M320 40 455 80Q428 155 380.5 226.5Q333 298 266.5 360.0Q200 422 115 470L35 360Q144 292 211.5 211.0Q279 130 320 40ZM670 40Q715 137 785.5 213.5Q856 290 965 350L890 470Q810 420 742.0 360.0Q674 300 623.5 230.0Q573 160 545 80ZM210 430H780Q820 430 820 470L800 780Q793 870 759.0 910.0Q725 950 650 950H520L480 830H610Q660 830 665 760L680 550H210ZM340 520H480Q475 630 438.5 714.0Q402 798 328.5 859.0Q255 920 140 960L60 850Q188 805 258.5 726.0Q329 647 340 520ZM1370 40 1530 30 1580 140H1410ZM1047 120H1932Q1940 120 1940 128L1915 212Q1912 224 1900 224H1040V127Q1040 120 1047 120ZM1177 260H1803Q1830 260 1830 287V473Q1830 500 1803 500H1177Q1150 500 1150 473V287Q1150 260 1177 260ZM1289 339Q1280 339 1280 348V412Q1280 421 1289 421H1691Q1700 421 1700 412V348Q1700 339 1691 339ZM1140 540H1800L1830 620L1540 770L1460 690L1590 630H1140ZM1037 700H1942Q1950 700 1950 708L1925 788Q1922 800 1910 800H1030V707Q1030 700 1037 700ZM1430 670H1560V860Q1560 960 1450 960H1300L1270 860H1400Q1430 860 1430 830ZM2160 650Q2196 650 2226.0 668.0Q2256 686 2274.0 716.0Q2292 746 2292 782Q2292 818 2274.0 848.0Q2256 878 2226.0 896.0Q2196 914 2160 914Q2124 914 2094.0 896.0Q2064 878 2046.0 848.0Q2028 818 2028 782Q2028 746 2046.0 716.0Q2064 686 2093.5 668.0Q2123 650 2160 650ZM2160 720Q2134 720 2116.0 738.0Q2098 756 2098 782Q2098 808 2116.0 826.0Q2134 844 2160 844Q2186 844 2204.0 826.0Q2222 808 2222 782Q2222 756 2204.0 738.0Q2186 720 2160 720Z"/>
+  <g fill="#494b43" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="73" y="473">PNG</text><text x="161" y="473">ZIP</text><text x="249" y="473">PDF</text>
+  </g>
+  <path d="M143 456l-5 19m93-19l-5 19" stroke="#a5a49d" stroke-width="2"/>
+  <path d="M325 465h186" stroke="#a5a49d" stroke-dasharray="8 8" stroke-width="2"/>
+  <path d="M520 456v18m-9-9h18" stroke="#fa532e" stroke-width="3"/>
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 798" width="650" height="463.125" x="584" y="38" fill="none">
+ <defs>
+  <linearGradient id="st-orange">
+   <stop stop-color="#d63311" /><stop offset=".09" stop-color="#ff633f" /><stop offset=".26" stop-color="#ff4e25" /><stop offset=".86" stop-color="#ff562d" /><stop offset="1" stop-color="#ff734e" />
+  </linearGradient>
+  <linearGradient id="st-blue">
+   <stop stop-color="#4663b4" /><stop offset=".35" stop-color="#334e9d" /><stop offset=".82" stop-color="#273e89" /><stop offset="1" stop-color="#172960" />
+  </linearGradient>
+  <linearGradient id="st-page" x1=".2" y1="0" x2=".31" y2="1">
+   <stop stop-color="#fffffd" /><stop offset=".96" stop-color="#fffefa" /><stop offset="1" stop-color="#f4f2eb" />
+  </linearGradient>
+  <linearGradient id="st-curl">
+   <stop stop-color="#5b3204" stop-opacity=".08" /><stop offset=".14" stop-color="#fff" stop-opacity="0" />
+   <stop offset=".81" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#715131" stop-opacity=".065" />
+  </linearGradient>
+  <linearGradient id="st-fold" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#4f150e" stop-opacity="0" /><stop offset="1" stop-color="#501206" stop-opacity=".44" />
+  </linearGradient>
+  <linearGradient id="st-fold-b" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#040a22" stop-opacity=".65" /><stop offset="1" stop-color="#040a22" stop-opacity="0" />
+  </linearGradient>
+  <radialGradient id="st-shadow">
+   <stop stop-color="#4a291b" stop-opacity=".29" /><stop offset="1" stop-color="#443426" stop-opacity="0" />
+  </radialGradient>
+  <pattern id="st-dot" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#44291d" opacity=".16" /></pattern>
+  <pattern id="st-rail" width="26" height="32" patternUnits="userSpaceOnUse"><path d="M0 0v23m13-23v10" stroke="white" stroke-width="4" /></pattern>
+  <path id="st-entry" d="M98 353V200Q98 26 276 26H919q31 0 31 32v120H343q-96 0-96 93v82Z" />
+  <path id="st-out" d="M1022 445v153q0 174-178 174H201q-31 0-31-32V620h607q96 0 96-93v-82Z" />
+  <path id="st-one" d="M53 352V217q0-50 50-50h914q50 0 50 50v135q-24 0-24 24H77q0-24-24-24Z" />
+  <path id="st-two" d="M77 376h966q0 24 24 24v170q0 51-50 51H103q-50 0-50-51V400q24 0 24-24Z" />
+  <path id="st-cut" d="M96 376h928" stroke-dasharray="12 12" stroke-width="3.5" />
+  <path id="st-brand" d="M0 23Q0 0 23 0h59v23H22v6H0ZM86 42q0 23-23 23H4V42h59v-6h23Z" />
+  <g id="st-ring" fill="none" stroke-linecap="round">
+   <path d="M-76-46v-28h28m96 0h28v28m0 92v28H48m-96 0h-28V46" stroke="#ff542e" stroke-width="8" />
+   <path d="M0-84v-15m0 183v15M-84 0h-15m183 0h15" stroke="#29468c" stroke-width="7" />
+  </g>
+ </defs>
+ <ellipse cx="576" cy="738" rx="516" ry="60" fill="url(#st-shadow)" />
+ <g class="st-feed">
+  <use href="#st-entry" y="7" fill="#bf370f" xlink:href="#st-entry" />
+  <use href="#st-entry" fill="url(#st-orange)" xlink:href="#st-entry" />
+  <use href="#st-entry" fill="url(#st-dot)" xlink:href="#st-entry" />
+  <path d="M98 190Q99 26 276 26H914q34 0 35 32" stroke="#ffb099" stroke-width="4" />
+  <path d="M145 188q8-119 141-119h430" stroke="#ffc5b2" stroke-opacity=".6" stroke-dasharray="12 10" stroke-width="3" />
+  <rect x="335" y="99" width="340" height="27" fill="url(#st-rail)" opacity=".65" />
+  <path d="M226 104h50m-25-25v50M882 87h36m-18-18v36" stroke="#fff5ec" stroke-width="4.5" />
+  <path d="M99 129h851v55H99z" fill="url(#st-fold)" />
+  <g class="st-eyes" transform="translate(744 50)">
+    <rect width="47" height="72" rx="23.5" fill="#fffaf2" />
+    <rect x="54" width="47" height="72" rx="23.5" fill="#fffaf2" />
+    <g class="st-look" fill="#231c1c">
+     <rect x="9" y="24" width="20" height="35" rx="10" /><rect x="63" y="24" width="20" height="35" rx="10" />
+    </g>
+  </g>
+ </g>
+ <g class="st-tail">
+  <use href="#st-out" y="6" fill="#14276a" xlink:href="#st-out" />
+  <use href="#st-out" fill="url(#st-blue)" xlink:href="#st-out" />
+  <use href="#st-out" fill="url(#st-dot)" opacity=".74" xlink:href="#st-out" />
+  <path d="M174 742q0 29 30 29h633q154 0 176-125" stroke="#8aa4ff" stroke-width="3.5" opacity=".7" />
+  <path d="M170 617h852q-2 40-16 71H170z" fill="url(#st-fold-b)" />
+  <use href="#st-brand" x="223" y="668" fill="#fffef8" xlink:href="#st-brand" />
+  <path d="M219 701h95" stroke="#fffef8" stroke-width="5" stroke-dasharray="18 10" />
+  <path d="M361 704h322" stroke="#b1c4ff" stroke-width="3" stroke-dasharray="10 12" />
+  <path d="M462 673v62m25-62v62" stroke="#b1c4ff" stroke-width="3" />
+  <g transform="translate(732 679)">
+    <path d="M0 0h81v48H0z" fill="#1d346b" />
+    <g class="st-teeth" fill="#bbf2d0">
+     <rect x="6" y="6" width="16" height="36" rx="3" /><rect x="32" y="6" width="16" height="36" rx="3" /><rect x="58" y="6" width="16" height="36" rx="3" />
+    </g>
+  </g>
+  <path d="M901 676v52m-26-26h52" stroke="#b7cafb" stroke-width="4.5" />
+ </g>
+ <g class="st-pair" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif" font-weight="650" fill="#191b18">
+  <g class="st-leaf">
+   <use href="#st-one" x="1" y="10" fill="#d3d0c6" xlink:href="#st-one" />
+   <use href="#st-one" y="6" fill="#edece6" xlink:href="#st-one" />
+   <use href="#st-one" fill="url(#st-page)" stroke="#c7c5bc" stroke-width="2" xlink:href="#st-one" />
+   <use href="#st-one" fill="url(#st-curl)" xlink:href="#st-one" />
+   <g transform="translate(119 216)">
+    <g class="st-id">
+     <rect width="116" height="116" rx="29" fill="#15685e" />
+     <path d="M80 41q-6-11-20-11-24 0-24 28t24 28q13 0 20-12" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none" />
+    </g>
+   </g>
+   <rect class="st-cover" x="288" y="199" width="107" height="53" rx="10" fill="#1b1c1d" />
+   <text x="290" y="334" font-size="75" font-weight="740">下雨也去吗？</text>
+   <g transform="translate(885 237)" fill="#f85a2e">
+     <path d="M0 0h37v35Q37 75 2 78v-17q15-4 15-20H0ZM56 0h37v35q0 40-35 43V61q15-4 15-20H56Z" />
+   </g>
+  </g>
+  <g class="st-leaf">
+   <use href="#st-two" y="18" fill="#361908" opacity=".09" xlink:href="#st-two" />
+   <use href="#st-two" y="13" fill="#b7b7af" xlink:href="#st-two" />
+   <use href="#st-two" y="10" fill="#fff" xlink:href="#st-two" />
+   <use href="#st-two" y="7" fill="#d4d2ca" xlink:href="#st-two" />
+   <use href="#st-two" fill="url(#st-page)" stroke="#c7c5bc" stroke-width="2" xlink:href="#st-two" />
+   <use href="#st-two" fill="url(#st-curl)" xlink:href="#st-two" />
+   <text x="830" y="475" font-size="56" text-anchor="end" font-weight="540">小雨照常，暴雨会改期。</text>
+   <text x="830" y="560" font-size="56" text-anchor="end" font-weight="540">上午十点前我在群里通知。</text>
+   <g transform="translate(885 439)">
+    <g class="st-id">
+     <rect width="116" height="116" rx="29" fill="#955024" />
+     <path d="M42 31h19q17 0 17 13 0 14-17 14H42V31Zm0 27h21q18 0 18 14 0 14-18 14H42V58Z" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </g>
+   </g>
+  </g>
+  <g class="st-joint">
+   <path d="M78 376h964" stroke="#fffef8" stroke-width="7" />
+   <use href="#st-cut" stroke="#c7c6bb" xlink:href="#st-cut" />
+   <use class="st-stitch" href="#st-cut" stroke="#fc522d" stroke-width="4" xlink:href="#st-cut" />
+   <path d="M25 376h21m1028 0h21" stroke="#322b20" stroke-width="4" stroke-linecap="round" />
+  </g>
+ </g>
+ <g class="st-tool">
+   <g class="st-slide"><rect x="69" y="358" width="90" height="36" rx="16" fill="#ff522b" />
+    <path d="M94 364v24m20-24v24m20-24v24" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+   </g>
+   <g transform="translate(177 274)"><g class="st-ring"><use href="#st-ring" xlink:href="#st-ring" /></g></g>
+   <g transform="translate(943 497)"><g class="st-ring"><use href="#st-ring" xlink:href="#st-ring" /></g></g>
+ </g>
+</svg>
+</svg>

@@ -1,0 +1,21 @@
+/* Scrollink. Shared primitives for interface chrome only; never applied
+   to editable text, source pixels or exported documents implicitly. */
+:root{
+ --ik-base:#f8f7f2;--ik-paper:#fffefa;--ik-text:#191b18;--ik-muted:#585c55;
+ --ik-line:#d8d8cf;--ik-line-bold:#868981;
+ --ik-signal:#ff512c;--ik-accent:#ad2b14;--ik-light:#ffe3d8;
+ --ik-proof:#2c478f;--ik-wash:#e7edfc;--ik-ok:#b9f6ce;
+ --ik-r:16px;--ik-control:12px;--ik-small:8px;
+ --ik-shadow:0 1px 2px #2621150c,0 9px 26px -12px #29201222;
+ --ik-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
+ --ik-display:"Scrollink Press",var(--ik-ui);
+ --ik-mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --ik-out:cubic-bezier(.19,.82,.19,1);--ik-in:cubic-bezier(.52,0,.48,1);
+ --ik-fast:140ms;--ik-turn:280ms;--ik-print:460ms;
+}
+.ik-sheet{border:1px solid var(--ik-line);background:var(--ik-paper);border-radius:var(--ik-r);box-shadow:var(--ik-shadow)}
+.ik-label{display:inline-flex;align-items:center;gap:.65em;color:var(--ik-muted);font:580 .875rem/1.5 var(--ik-ui);letter-spacing:.018em}
+.ik-mark{display:inline-block;width:1.18em;height:.86em;flex:none;background:linear-gradient(var(--ik-signal),var(--ik-signal)) no-repeat top left/88% 46%,linear-gradient(currentColor,currentColor) no-repeat bottom right/88% 46%}
+.ik-rule{height:1px;background:var(--ik-line);border:0}
+@media(prefers-reduced-motion:reduce){:root{--ik-fast:0ms;--ik-turn:0ms;--ik-print:0ms}}
+@media(forced-colors:active){.ik-sheet{border-color:CanvasText}.ik-mark{border-block:3px solid currentColor}}

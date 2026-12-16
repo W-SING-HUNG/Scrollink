@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "path": "docs/cover.svg",
+      "kind": "art",
+      "source": [
+        "product/scripts/repository-cover.py",
+        "product/scripts/press-type.py",
+        "product/web/hero-art.html",
+        "product/client/assets/mark.svg"
+      ],
+      "sha256": "a0ca28cddf4c368bb787d27b5631c6d520e550dfb9f54dee26593589605be301"
+    },
+    {
+      "path": "docs/hotpot.svg",
+      "kind": "art",
+      "source": [],
+      "sha256": "28a576d08943ad662141a3e195ecb36d60e6c39e36d9701e00ecf4033e840948"
+    },
+    {
+      "path": "docs/sequence.svg",
+      "kind": "art",
+      "source": [
+        "docs/portfolio.md"
+      ],
+      "sha256": "c9d26c1fc6de3c723713e95284b4b4d192364d4b0e2288bb5ab1353faaaada5d"
+    },
+    {
+      "path": "product/client/assets/club-1.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-club.cjs",
+        "product/scripts/sample-art.cjs"
+      ],
+      "sha256": "1a2ce0d4fa9902744b3301e7cf9008d2044bd99f3070903f65eb6ea11276f062"
+    },
+    {
+      "path": "product/client/assets/club-2.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-club.cjs",
+        "product/scripts/sample-art.cjs"
+      ],
+      "sha256": "5dd52f29f7a8dc2fab858518e068e438ecec2e3ecdf1889bd51073ffadb083a1"
+    },
+    {
+      "path": "product/client/assets/club-3.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-club.cjs",
+        "product/scripts/sample-art.cjs"
+      ],
+      "sha256": "7d053d630bbe303e8bd7d7973287774c6688fa70c9b18c6ceec188d2e58831b2"
+    },
+    {
+      "path": "product/client/assets/demo-1.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-art.cjs",
+        "docs/hotpot.svg",
+        "product/scripts/hotpot-card.py"
+      ],
+      "sha256": "e33f254b76443466488f4da1de517a496519d30df92772f7ece3dffd5ffd223d"
+    },
+    {
+      "path": "product/client/assets/demo-2.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-art.cjs"
+      ],
+      "sha256": "32081706ae2cecdfb36a371fb052b5f95e074515bce43d470a31c2e796acbbbd"
+    },
+    {
+      "path": "product/client/assets/demo-3.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-art.cjs"
+      ],
+      "sha256": "81bc406c37e5c315531c65c24d42ebb92dd7b2a07f0a64933092d729087d7402"
+    },
+    {
+      "path": "product/client/assets/demo-long.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-art.cjs",
+        "docs/hotpot.svg",
+        "product/scripts/hotpot-card.py"
+      ],
+      "sha256": "8119a123b449ceb7ddf1113f260046a3dd3af4a3caeee91d28603083da709899"
+    },
+    {
+      "path": "product/client/assets/mark.svg",
+      "kind": "art",
+      "source": [],
+      "sha256": "f4cb35eac0b79496b13b9dd5e50edda7a64f9c1ceb95ddc3ae48fc5265fa62cc"
+    },
+    {
+      "path": "product/client/assets/proof-1.webp",
+      "kind": "thumbnail",
+      "source": [
+        "product/web/case-1.png"
+      ],
+      "sha256": "969eaa9425f7e5d8ae35801c572a757178ae86a47c40202984effbe9be1d02c6"
+    },
+    {
+      "path": "product/client/assets/proof-2.webp",
+      "kind": "thumbnail",
+      "source": [
+        "product/web/case-2.png"
+      ],
+      "sha256": "9bd54fa6d421dfba54d9952569aada6830074293c0705788301ba09d825f7cc0"
+    },
+    {
+      "path": "product/client/assets/proof-3.webp",
+      "kind": "thumbnail",
+      "source": [
+        "product/web/case-3.png"
+      ],
+      "sha256": "65af77db23886bee51e6f304bbb68fffba3800c3deacb0ea509923f24d8a4abd"
+    },
+    {
+      "path": "product/client/assets/ticket.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-art.cjs"
+      ],
+      "sha256": "de32eb0c2d1310b916148f782c9d88719b42d7517d6d69b20a08a07558e2aa25"
+    },
+    {
+      "path": "product/client/assets/walk-1.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-art.cjs"
+      ],
+      "sha256": "cd3f4b493bf7f046b48fdad0bda0a8af1c1bca0712e15ef594d6f31ed70e124a"
+    },
+    {
+      "path": "product/client/assets/walk-2.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-art.cjs"
+      ],
+      "sha256": "d51ce827cb38ba8802b9ac0487af9e47b96d50d02f7d0a98bf52e16f96b4cb69"
+    },
+    {
+      "path": "product/client/assets/walk-3.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-art.cjs"
+      ],
+      "sha256": "6a8d3f7d3646b2a35af02b75fc53275ba52c1ad65e2e8a92fbcadaa17a51e7aa"
+    },
+    {
+      "path": "product/client/assets/walk-4.webp",
+      "kind": "sample",
+      "source": [
+        "product/scripts/sample-art.cjs"
+      ],
+      "sha256": "e647a52d703cf0973fe4b8c92db5fa61277103f8b17c85a40e536e655fbdb27e"
+    },
+    {
+      "path": "product/client/press.css",
+      "kind": "embedded-font",
+      "source": [
+        "product/scripts/press-type.py"
+      ],
+      "sha256": "b8112c25055b97eddccc47841e1a54ec92d981c827d21afad9e1c7560baa3cab"
+    },
+    {
+      "path": "product/web/case-1.png",
+      "kind": "rendered",
+      "source": [
+        "product/client/assets/club-1.webp",
+        "product/client/assets/club-2.webp",
+        "product/client/assets/club-3.webp",
+        "docs/portfolio.md"
+      ],
+      "sha256": "67c0f1ac28d44f0438b6ce804a061026cf678bf83f5eec837bf5dd73100e0787"
+    },
+    {
+      "path": "product/web/case-2.png",
+      "kind": "rendered",
+      "source": [
+        "product/client/assets/club-1.webp",
+        "product/client/assets/club-2.webp",
+        "product/client/assets/club-3.webp",
+        "docs/portfolio.md"
+      ],
+      "sha256": "e93bd3358d70d6fed60311bc4cee77e77f2844fad7bfdb0971f18f643213218e"
+    },
+    {
+      "path": "product/web/case-3.png",
+      "kind": "rendered",
+      "source": [
+        "product/client/assets/club-1.webp",
+        "product/client/assets/club-2.webp",
+        "product/client/assets/club-3.webp",
+        "docs/portfolio.md"
+      ],
+      "sha256": "08194c3bde72a2b8c3a47ccec4d959d1699c7a4dd3947b9f3d9276c4c5196093"
+    },
+    {
+      "path": "product/web/hero-art.html",
+      "kind": "art",
+      "source": [],
+      "sha256": "d9b4e72839ac8a47650f7a5444ee888b25df7e3f9ecb310151fda4f3dddab1c6"
+    },
+    {
+      "path": "product/web/press.css",
+      "kind": "embedded-font",
+      "source": [
+        "product/scripts/press-type.py"
+      ],
+      "sha256": "b8112c25055b97eddccc47841e1a54ec92d981c827d21afad9e1c7560baa3cab"
+    },
+    {
+      "path": "product/web/proof.css",
+      "kind": "embedded-thumbnails",
+      "source": [
+        "product/client/assets/proof-1.webp",
+        "product/client/assets/proof-2.webp",
+        "product/client/assets/proof-3.webp"
+      ],
+      "sha256": "a90d8a6abab161e8d8f30b8e7e8995894d9814704c8c3cdd0e566a4de180de70"
+    },
+    {
+      "path": "product/web/show-after.png",
+      "kind": "rendered",
+      "source": [
+        "product/client/assets/club-1.webp",
+        "product/client/assets/club-2.webp",
+        "product/client/assets/club-3.webp",
+        "docs/portfolio.md"
+      ],
+      "sha256": "663aaec3361d18cf663a0161a840ef5114dd0c82f1de0ef275fe56e0d7f54f47"
+    },
+    {
+      "path": "product/web/show-before.webp",
+      "kind": "copy",
+      "source": [
+        "product/client/assets/club-1.webp"
+      ],
+      "sha256": "1a2ce0d4fa9902744b3301e7cf9008d2044bd99f3070903f65eb6ea11276f062"
+    }
+  ]
+}

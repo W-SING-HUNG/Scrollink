@@ -1,0 +1,398 @@
+/* A shared ink-and-paper ground. Never animate the form, cursor or focus
+   outline. The printing plate is independent of real account content. */
+:root {
+  --paper:var(--ik-base);--ink:var(--ik-text);--muted:var(--ik-muted);
+  --rule:var(--ik-line);--signal:var(--ik-signal);--action:var(--ik-accent);
+  --focus:var(--ik-proof);--stroke:#81857c;--ui:var(--ik-ui);
+  font:100%/1.55 var(--ui);color:var(--ink);background:var(--paper);
+  color-scheme:light;line-break:strict;-webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+/* Verification, errors and disclosure panels may need a scrollbar.
+   Keep the form still without clipping content or hiding the scrollbar. */
+html{scrollbar-gutter:stable}
+@media(min-width:730px){
+  html{scrollbar-gutter:stable both-edges}
+  @supports not (scrollbar-gutter:stable){html{overflow-y:scroll}}
+}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,p,form,button,input,summary{margin:0}
+body{
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  overflow-wrap:anywhere;
+}
+a,button,summary,label{touch-action:manipulation}
+a,button,summary{cursor:pointer;color:inherit}
+button,input{font:inherit}
+button{padding:0;border:0;background:transparent}
+a{text-underline-offset:.23em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible{border-radius:6px}
+svg,img{display:block;flex:none}
+[hidden]{display:none!important}
+.mast,.signature,.field-head,.account-chip,.actions,.check-row,.session-row,.identity,.library-note,footer summary{display:flex;align-items:center}
+.mast{
+  min-height:78px;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:max(12px,env(safe-area-inset-top)) max(5.2vw,24px,env(safe-area-inset-right)) 12px max(5.2vw,24px,env(safe-area-inset-left));
+}
+.signature{gap:.35em;line-height:1.1;font-size:clamp(1.45rem,1.8vw,1.74rem)}
+.signature{min-height:44px;text-decoration:none}
+.signature img{margin-right:.08em}
+.signature b,.signature span{font-family:var(--ik-display);font-weight:700;font-synthesis:none;letter-spacing:.012em}
+.signature span{font-size:.94em;letter-spacing:-.006em}
+.intro .trial-entry{display:flex;align-items:center;flex-wrap:wrap;gap:0 .2em;justify-content:center}
+.trial-entry .link{font-size:inherit}
+@media(min-width:730px),(max-height:585px){.intro .trial-entry{justify-content:start}}
+main{position:relative;flex:1;display:flex;min-width:0;padding:clamp(24px,6vh,68px) max(4.6vw,24px,env(safe-area-inset-right)) clamp(20px,5vh,56px) max(4.6vw,24px,env(safe-area-inset-left))}
+.folio{
+  width:min(100%,1012px);min-width:0;margin:auto;
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,36vw,408px);
+  gap:clamp(28px,6.7vw,92px);align-items:center;
+}
+.sheet,.pair,.pair-info,.pair-fields,.intro{min-width:0}
+.sheet{width:100%}
+h1{font-size:clamp(1.92rem,3.3vw,2.58rem);line-height:1.23;font-weight:740;letter-spacing:-.045em;text-wrap:balance}
+.intro{display:grid;gap:12px;margin:0 0 26px}
+.intro p{font-size:1rem;color:var(--muted);text-wrap:pretty}
+.proof-art{position:relative;display:grid;place-items:center;width:100%;max-width:512px;justify-self:center;pointer-events:none;user-select:none}
+.proof-art svg{width:100%;height:auto;overflow:visible}
+.proof-art .blind{transform:scaleX(.04);transform-origin:center;transform-box:fill-box;opacity:0}
+.proof-art .proof-seal,.proof-art .plate,.proof-art .look,.proof-art .proof-shape{transform-box:fill-box;transform-origin:center}
+/* CSS-only, responding to the reveal control's visible state. No tracking
+   of what is typed, no digit counters, and no validation from the artwork. */
+.folio:has(.control input[id$="password"][type="text"]) .blind{transform:none;opacity:1}
+.folio:has(.control input[id$="password"][type="text"]) .look{opacity:0}
+
+.identity,.account-chip {
+  border:1px solid var(--rule); border-radius:var(--ik-control); gap:12px;
+  padding:9px 13px; background:var(--ik-paper); min-width:0; text-align:left;
+}
+.account-chip {margin-bottom:22px; min-height:52px; padding-block:2px}
+.account-chip bdi,.identity div {flex:1; min-width:0}
+.account-chip bdi {font-weight:550; font-size:.96rem}
+.account-chip .link {flex:none; margin-inline-end:-6px}
+.identity {align-items:center; margin-bottom:22px; padding:15px}
+.identity div {display:grid; gap:2px}
+.identity bdi {font-size:.94rem; overflow-wrap:anywhere}
+.identity bdi:first-child {font-weight:630; font-size:1.065rem}
+.identity small {display:inline-flex; align-items:center; gap:6px; color:#185435; font-weight:600; font-size:.875rem}
+.identity small::before {content:''; width:6px; height:6px; border-radius:50%; background:currentColor}
+.initial {display:grid; place-items:center; width:42px; height:42px; border-radius:50%;
+  background:var(--ik-proof); color:#fff; font-size:1.2rem; font-weight:650; flex:none}
+.sr-name,.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; margin:0; padding:0; border:0}
+.notice {padding:11px 13px; border-radius:10px; font-size:.96rem; margin:0 0 20px; text-wrap:balance; background:#edf4ee; color:#235937; line-height:1.55}
+.notice.waiting {background:#f5f3eb; border-inline-start:3px solid #a3863a; color:#53482f}
+.notice.problem {background:#fff0ec; color:#922517; border-inline-start:3px solid #c53722}
+.notice:focus {outline:2px solid currentColor; outline-offset:2px}
+.field {min-width:0; margin:0 0 19px}
+.field-head {justify-content:space-between; gap:12px; margin-bottom:7px}
+.field-head label,.form-title {font-weight:600; font-size:.9375rem}
+.field-head .link {margin:-8px 0 -2px}
+.control:focus-within .reveal:focus-visible {outline:2px solid var(--focus)}
+:is(input,button,a,summary,[tabindex]) {scroll-margin-block:18px}
+.control {display:flex; align-items:stretch; position:relative; width:100%; border:1px solid var(--stroke); border-radius:12px; background:#fff}
+.control input {
+  border:0; outline:none; padding:0 15px; color:var(--ink); width:100%; min-width:0; flex:1;
+  min-height:51px; border-radius:inherit; background:transparent; font-size:1.02rem;
+}
+.control input::placeholder {color:#6c7067; opacity:1; letter-spacing:normal}
+.control input[name=code] {font-size:1.32rem; font-variant-numeric:tabular-nums; font-weight:560; letter-spacing:.2em}
+.control.invalid {border-color:#b0311f; box-shadow:inset 0 0 0 1px #b0311f}
+.control:focus-within {border-color:var(--focus); box-shadow:0 0 0 1px var(--focus),0 0 0 4px var(--ik-wash)}
+.reveal {display:flex; align-items:center; justify-content:center; min-width:53px; padding:0 10px; font-size:.875rem; color:#41463e; font-weight:600; border-radius:9px}
+.reveal:focus-visible {outline-offset:-4px}
+.control:has(input[id$="password"][type="text"]) .reveal{color:var(--ik-proof);background:var(--ik-wash)}
+.note {margin-top:7px; color:var(--muted); font-size:.9rem; line-height:1.55; text-wrap:pretty}
+.recovery-note {text-align:center; margin-block-start:14px}
+.check-row {gap:10px; margin:-5px 0 13px; min-height:44px; cursor:pointer; font-size:.9375rem}
+.check-row input {width:19px; height:19px; flex:none; cursor:pointer; accent-color:var(--ink)}
+.button {display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; width:100%;
+  padding:11px 16px; border:1px solid var(--ink); border-radius:var(--ik-control); font-size:1.03rem; font-weight:620;
+  color:white; background:var(--ink); text-align:center; text-decoration:none; line-height:1.45}
+.button.neutral {background:#fff; color:var(--ink); border-color:var(--stroke)}
+.button.danger {background:#a82b1a; border-color:#a82b1a}
+.button:focus-visible {border-radius:13px}
+.link,.secondary a,.cancel {display:inline-flex; align-items:center; justify-content:center; font-size:.94rem;
+  font-weight:580; color:var(--action); min-width:44px; min-height:44px; line-height:1.45; text-decoration:underline; text-underline-offset:.22em}
+button:disabled {cursor:default}
+[data-busy] .button,[data-busy] .link {cursor:progress; opacity:.75}
+.link:disabled {color:var(--muted); text-decoration:none}
+.secondary,.resend,.cancel-row,.explain {text-align:center; margin-top:12px}
+.secondary,.explain {font-size:.95rem; color:var(--muted)}
+.secondary a {margin-left:1px}
+.cancel {color:#464c40}
+.resend {margin-top:6px}
+.resend+.cancel-row,.code-help+.cancel-row {margin-top:0}
+.code-help {font-size:.93rem; color:var(--muted)}
+.code-help summary {display:flex; justify-content:center; align-items:center; gap:3px; margin:auto; width:fit-content; min-height:44px; list-style:none}
+.code-help .next {transform:rotate(90deg)}
+.code-help[open] .next {transform:rotate(-90deg)}
+.code-help p {font-size:.92rem; line-height:1.6; padding-inline:12px; margin:7px 0 10px; border-inline-start:2px solid var(--rule); text-wrap:pretty}
+.trial-badge { color:#83341a; border-radius:6px; font-size:.875rem; font-weight:620; line-height:1.45; padding:4px 9px; background:#ffecde; white-space:nowrap}
+kbd {font:600 .9em/1.2 var(--ui); color:#263124; padding:0 .42em .08em; background:white; border-radius:4px; border:1px solid #929485; box-shadow:0 1px #929485}
+.issue-number {font-size:.9rem; font-weight:680; font-variant-numeric:tabular-nums; letter-spacing:.08em}
+[data-step="problem"] .intro {gap:12px}
+[data-step="problem"] .intro p:not(.issue-number) {max-width:23em}
+.resend .link {font-variant-numeric:tabular-nums}
+.other-links {display:flex; justify-content:center; gap:0 23px; align-items:center; flex-wrap:wrap}
+.library-note {align-items:flex-start; gap:9px; font-size:.91rem; margin:14px 0 22px; color:#494e43}
+.library-note svg {color:#25603f; margin-top:.17em}
+.sessions {border-top:1px solid var(--rule); margin-top:18px}
+.session-row {gap:12px; width:100%; min-height:54px; padding:9px 0; text-decoration:none;
+  font-size:.975rem; font-weight:550; text-align:left; list-style:none}
+.sessions>*,.sessions .inline-title {border-bottom:1px solid var(--rule)}
+.sessions>:last-child {border-bottom:0}
+.session-row>svg:first-child {color:#585e50}
+.session-row .next {margin-inline-start:auto}
+.session-row.logout,.session-row.logout>svg {color:#a12c1b}
+.inline-confirm {padding:10px 0 20px}
+.inline-confirm p {margin:0 0 14px; font-size:.93rem; color:var(--muted)}
+summary::-webkit-details-marker {display:none}
+details[open]>.session-row .next {transform:rotate(90deg)}
+.actions {gap:12px; flex-wrap:wrap; margin-top:23px}
+.actions>* {flex:1 1 125px}
+.actions form {margin:0}
+footer {padding:7px max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left)); text-align:center}
+/* Keep all three controls in their original columns when the notice opens.
+   The note itself spans the full row and follows its native summary. */
+.resources {display:grid;grid-template-columns:1fr 5rem 1fr;gap:0 clamp(8px,3vw,20px);align-items:start}
+.resources details {grid-area:1/1/2/-1;min-width:0}
+.resources a {grid-row:1;z-index:1;justify-self:end}
+.resources a:last-child {grid-column:3;justify-self:start}
+.resources a:first-child {grid-column:1}
+@media(max-width:19.5em){
+  .resources {grid-template-columns:1fr 1fr}
+  .resources a:last-child {grid-column:2}
+  .resources details {grid-row:2}
+}
+.resource {display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:44px;min-width:44px;font-size:.9rem;color:var(--muted);text-decoration:none}
+.code-help .resource {display:flex;margin:auto;width:fit-content;color:var(--ink);text-decoration:underline}
+footer summary,footer p {font-size:.91rem; color:var(--muted)}
+footer summary {min-height:44px; list-style:none; cursor:pointer; gap:.5em; justify-content:center; width:fit-content; margin:auto}
+footer summary::after {content:""; width:.48em; height:.48em; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin-bottom:.2em}
+footer details[open] summary::after {transform:rotate(225deg); margin-bottom:-.2em}
+footer details p {max-width:38rem; margin:8px auto 10px; text-align:start; line-height:1.65}
+@media(hover:hover) {
+  .button:not(.neutral,.danger):hover:not(:disabled) {background:#333730}
+  .code-help summary:hover {color:var(--ink)}
+  .button.danger:hover {background:#852413}
+  .button.neutral:hover,.reveal:hover {background:#f1f2ec}
+  .link:not(:disabled):hover,.secondary a:hover,.resource:hover,footer summary:hover {color:var(--ink); text-decoration:underline}
+  .session-row:hover {color:var(--action)}
+  .control:hover:not(:focus-within,.invalid) {border-color:var(--ink)}
+}
+.button:not(.danger,.neutral)::after{content:"";display:block;flex:none;width:1em;height:1em;
+  background:currentColor;clip-path:polygon(3% 44%,76% 44%,44% 12%,53% 3%,100% 50%,53% 97%,44% 88%,76% 56%,3% 56%)}
+
+
+.join-route{margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;list-style:none}
+.join-route li{display:grid;gap:8px;color:var(--muted);font-size:.9rem;text-align:center;text-wrap:balance}
+.join-route li::after{content:"";height:3px;border-radius:2px;background:var(--rule);transform-origin:left}
+.join-route li[aria-current]{color:var(--action);font-weight:650}
+.join-route li[aria-current]::after{background:var(--signal)}
+/* The resting print is complete without animation. Restrict every movement,
+   including the focus response, to an explicit no-preference environment. */
+@media(prefers-reduced-motion:no-preference) {
+ @media(forced-colors:none) {
+  .join-route [aria-current]::after{animation:ink-track .29s var(--ik-out) backwards}
+  @keyframes ink-track{from{transform:scaleX(.2)}}
+  .proof-art .plate{animation:ink-fit .39s var(--ik-out) backwards}
+  .proof-art .warm{--off-x:-25px;--off-y:10px}
+  .proof-art .cool{--off-x:25px;--off-y:-10px;animation-delay:45ms}
+  .proof-art .proof-seal{animation:ink-seat .32s .16s var(--ik-out) backwards}
+  @keyframes ink-fit{from{transform:translate(var(--off-x),var(--off-y))}}
+  @keyframes ink-seat{from{opacity:0;transform:translateY(-10px) scale(1.13)}70%{transform:scale(.97)}to{opacity:1;transform:none}}
+  /* On a retry the error, not an entrance performance, gets attention. */
+  .folio:has(.notice.problem) :is(.plate,.proof-seal),
+  .folio:has(.notice.problem) .join-route li[aria-current]::after,
+  [data-step=problem] .proof-art :is(.plate,.proof-seal){animation:none}
+  .proof-art .blind{transition:transform .21s var(--ik-out),opacity .11s ease}
+  .proof-art .look{transition:opacity .1s ease}
+  .proof-art .gaze,.proof-art .proof-shape,.proof-art .misprint,.proof-art .proof-seal>g{transition:transform .25s var(--ik-out)}
+  .folio:has(.control:focus-within) .gaze{transform:translate(5px,1px)}
+  .folio:has(.field~.field .control:focus-within) .gaze{transform:translate(4px,8px)}
+  .folio:has(.control:focus-within) .warm .proof-shape{transform:translate(6px,4px)}
+  .folio:has(.control:focus-within) .cool .proof-shape{transform:translate(-5px,-2px)}
+  .folio:has(.control:focus-within) .proof-seal>g{transform:translateY(-2px)}
+  .folio:has(form[data-busy]) .proof-shape{transform:translate(4px,5px)}
+  .button,.reveal,.control{transition:background-color .17s,border-color .15s,box-shadow .14s}
+  .button:active:not(:disabled){box-shadow:inset 0 3px 7px #1116}
+  .button::after,.session-row .next,.code-help .next,footer summary::after{transition:transform .2s var(--ik-out)}
+  .button:not(:disabled):is(:focus-visible,:active)::after{transform:translateX(4px)}
+
+  footer details[open] p,.code-help[open] p,.sessions details[open] .inline-confirm{animation:reveal-note .18s ease-out both}
+  @keyframes reveal-note{from{opacity:.48}to{opacity:1}}
+  form[data-busy]>.button::after{animation:ink-working .78s ease-in-out 4 alternate}
+  @keyframes ink-working{from{transform:translateX(0)}to{transform:translateX(4px)}}
+  @media(hover:hover){
+    .button:not(:disabled):hover::after,.session-row:not(summary):hover .next{transform:translateX(4px)}
+
+    .folio:has(.button:hover) .gaze{transform:translate(4px,9px)}
+    .folio:has(.account-chip .link:hover) .gaze{transform:translate(4px,-6px)}
+    .folio:has(.button:hover) .proof-seal>g{transform:translateX(3px)}
+  }
+  @media(max-width:729px){
+    .folio:has(.control:focus-within) .gaze,.folio:has(.button:hover) .gaze{transform:translate(-8px,11px)}
+    .folio:has(.field~.field .control:focus-within) .gaze{transform:translate(-6px,13px)}
+  }
+ }
+}
+
+@media(max-height:755px){
+  .mast{min-height:62px;padding-block:max(8px,env(safe-area-inset-top)) 8px}
+  main{padding-block:24px 15px}
+  .intro{gap:8px;margin-bottom:20px}
+  .proof-art{max-width:460px}
+  footer{padding-block:3px max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-height:720px){
+  .dense .intro,.dense .account-chip{margin-bottom:16px}
+  .dense .field{margin-bottom:14px}
+  .join-route{margin-bottom:15px}
+  .join-route li{gap:6px}
+  .resend{margin-top:4px}
+  .code-help{margin-top:-1px}
+}
+@media(min-width:730px) and (max-height:755px){
+  [data-step=verify] main,[data-step=reset] main{padding-block:8px}
+}
+@media(max-height:710px){
+  [data-step=account] main{padding-block:15px 12px}
+  [data-step=account] .intro{margin-bottom:15px}
+  [data-step=account] .identity{padding-block:12px;margin-bottom:17px}
+  [data-step=account] .library-note{margin-block:11px 17px}
+  [data-step=account] .session-row{min-height:50px}
+}
+@media(max-width:729px){
+  .mast{padding-inline:max(5vw,18px,env(safe-area-inset-left)) max(5vw,18px,env(safe-area-inset-right));gap:9px}
+  main{padding-inline:max(22px,env(safe-area-inset-left)) max(22px,env(safe-area-inset-right));padding-block:24px 14px}
+  .folio{width:min(100%,416px);grid-template-columns:minmax(0,1fr);gap:18px}
+  .intro{text-align:center;justify-items:center;gap:10px}
+  .intro p{text-wrap:balance}
+  .proof-art{max-width:min(50vw,220px,26vh)}
+  .signature{font-size:1.28rem}
+  .signature img{width:29px;height:29px}
+  .button{min-height:50px}
+  .control input{min-height:49px}
+}
+@media(max-width:729px) and (max-height:820px){
+  .folio:has(.dense),.folio:has(.personal){grid-template-columns:minmax(0,1fr) 96px;gap:0}
+  .folio:has(.dense,.personal) .sheet{grid-column:1/-1;grid-row:1}
+  .folio:has(.dense,.personal) .intro{justify-items:start;text-align:left}
+  .folio:has(.dense,.personal) .intro p{text-wrap:pretty}
+  .folio:has(.dense,.personal) h1{display:flex;align-items:center;min-height:68px;margin-right:98px}
+  .folio:has(.dense,.personal) .proof-art{grid-column:2;grid-row:1;align-self:start;max-width:93px;justify-self:end;margin-right:-4px}
+  .proof-register{display:none}
+}
+@media(max-width:729px) and (max-height:730px){
+  .proof-art{max-width:min(49vw,180px)}
+  .folio{gap:12px}
+}
+@media(max-width:729px) and (max-height:650px){
+  .folio:not(:has(.dense,.personal)){gap:8px}
+  .proof-art{max-width:136px}
+  .intro{gap:7px;margin-bottom:18px}
+}
+@media(min-height:678px) and (max-height:820px) and (max-width:729px){
+  [data-step=password] .folio:has(.dense){display:flex;flex-direction:column;gap:10px}
+  [data-step=password] .folio .proof-art{max-width:164px;align-self:center;margin:0}
+  [data-step=password] .folio .intro{justify-items:center;text-align:center}
+  [data-step=password] .folio .intro h1{margin:0;min-height:0}
+}
+@media(max-width:490px){
+
+  [data-trial] .mast{gap:9px}
+  [data-trial] .trial-badge{padding:3px 7px}
+}
+@media(max-width:360px){
+  .identity{padding-inline:10px;gap:8px}
+  .identity bdi:first-child{font-size:1rem}
+  .signature span{display:none}
+  main{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+  .check-row{font-size:.92rem}
+  .field{margin-bottom:16px}
+  .button{font-size:1rem}
+  .actions{gap:8px}
+  .actions .button{font-size:.93rem}
+  h1{font-size:1.7rem}
+}
+@media(max-width:350px){
+  [data-trial] .mast{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));flex-wrap:wrap}
+}
+@media(max-height:585px){
+  .intro{margin-bottom:16px}
+  .intro h1{font-size:1.65rem}
+  .field{margin-bottom:14px}
+  .control input{min-height:46px}
+  .button{min-height:47px}
+  main{padding-block:14px 8px}
+  .secondary,.cancel-row{margin-top:6px}
+  footer{padding-block:0 max(9px,env(safe-area-inset-bottom))}
+}
+@media(max-height:585px) and (max-width:729px){
+  .folio .proof-art,.folio:has(.dense,.personal) .proof-art{display:none}
+  [data-step=login] .folio{grid-template-columns:minmax(0,1fr) 80px;gap:0}
+  [data-step=login] .folio .proof-art{display:block;max-width:77px;grid-row:1;grid-column:2;align-self:start}
+  [data-step=login] .folio .sheet{grid-column:1/-1;grid-row:1}
+  [data-step=login] .intro h1{margin-right:85px;display:flex;align-items:center;min-height:62px}
+  .folio:has(.dense,.personal) h1{min-height:0;margin:0}
+  [data-step=password] .folio:has(.dense){grid-template-columns:minmax(0,1fr) 80px}
+  [data-step=password] .folio:has(.dense) .intro h1{min-height:62px;margin-right:82px}
+  [data-step=password] .folio:has(.dense) .proof-art{display:grid;max-width:77px}
+  .folio:has(.dense,.personal){grid-template-columns:minmax(0,1fr)}
+  .intro{justify-items:start;text-align:left}
+  .intro p{text-wrap:pretty}
+}
+@media(max-height:550px) and (max-width:530px){
+  main{padding-block:8px}
+  .dense .intro,.dense .account-chip{margin-bottom:8px}
+  .dense .account-chip{padding-inline:8px;gap:6px;min-height:46px}
+  /* An address can have many short hyphenated segments. Keep it whole,
+     not ellipsized, without forcing long words onto a new line. */
+  .dense .account-chip bdi{word-break:break-all;text-wrap:balance;font-size:.94rem;font-weight:500;line-height:1.31}
+  .dense .notice{margin-bottom:10px;padding:8px 10px}
+  .dense .intro{gap:5px}
+  .dense .field{margin-bottom:8px}
+  .dense .field-head{margin-bottom:3px}
+  .join-route{margin:0 0 9px;gap:6px}
+  .join-route li{gap:4px;font-size:.875rem}
+  .dense .note{margin-top:5px}
+  .mast{min-height:54px;padding-block:max(4px,env(safe-area-inset-top)) 4px}
+}
+@media(max-height:430px) and (min-width:531px){
+  .mast{min-height:52px;padding-block:max(4px,env(safe-area-inset-top)) 4px}
+  .intro,.dense .intro{margin-bottom:12px;gap:5px}
+  .account-chip,.dense .account-chip{margin-bottom:12px}
+  main{padding-top:10px}
+}
+/* Preserve a two-column information/form split in short landscape views. */
+@media(max-height:520px) and (min-width:650px){
+  .folio:has(.paired){display:block;width:min(100%,760px)}
+  [data-step=password] .folio:has(.paired) .proof-art{display:none}
+  .folio:has(.paired) .proof-art{display:none}
+  .folio:has(.paired) .intro h1{margin:0;min-height:0}
+  .pair{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(22px,4vw,44px);align-items:start}
+  .pair .intro{justify-items:start;text-align:start;margin-bottom:16px}
+  .pair .intro p,.pair .notice{text-wrap:pretty}
+  .pair .identity,.pair .account-chip{margin-bottom:0}
+  .pair .notice{margin-bottom:12px}
+  .pair .library-note{margin-bottom:8px}
+  .pair .sessions{margin-top:8px}
+  .pair .session-row{min-height:47px}
+  .pair .field{margin-bottom:9px}
+  .pair .resend,.pair .code-help{margin-top:0}
+  .pair .check-row{min-height:44px;margin-block:0 7px}
+}
+@media(forced-colors:active){
+  .control{border-color:ButtonText}
+  .control input:focus-visible{outline:2px solid Highlight;outline-offset:-3px}
+  .control:focus-within{outline:2px solid Highlight}
+  .button{border-color:ButtonText}
+  .button::after,.proof-art,:is([data-step=login],[data-step=password]) .folio .proof-art{display:none}
+  .folio,[data-step=password] .folio:has(.dense){display:block;width:min(100%,450px)}
+  [data-step=password] .folio:has(.dense) .proof-art{display:none}
+  .folio .sheet .intro h1{margin:0;min-height:0}
+  .notice.problem{border-color:LinkText}
+  .join-route li[aria-current]{text-decoration:underline}
+  .trial-badge,kbd{border:1px solid ButtonText}
+}

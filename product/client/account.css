@@ -1,0 +1,144 @@
+/* Keep the workspace out of view until its own identity is known. */
+[data-verifying] body>:not(.account-gate){visibility:hidden!important;pointer-events:none!important}
+[data-verifying] body>dialog:not(.account-gate)::backdrop{background:var(--sl-paper,#fbfaf6)!important}
+[data-verifying] body>dialog:not(.account-gate) *{visibility:hidden!important}
+.account-gate{
+  position:fixed;inset:0;border:0;padding:20px;margin:0;
+  width:100%;height:100%;max-width:none;max-height:none;overflow:auto;
+  color:var(--ink);background:var(--sl-paper,#fbfaf6);overscroll-behavior:contain
+}
+.account-gate[open]{display:flex}
+.account-gate::backdrop{background:var(--sl-paper,#fbfaf6)}
+.account-gate section{
+  width:min(100%,462px);min-width:0;overflow-wrap:anywhere;margin:auto;padding:clamp(22px,5vw,38px);
+  background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)
+}
+.ac-header [data-account-mark]{text-transform:uppercase}
+.ac-brand{font-family:var(--sl-press,var(--font));display:flex;align-items:center;gap:9px;font-size:1.125rem;letter-spacing:-.03em}
+.account-gate h1{font-size:1.5rem;line-height:1.38;margin:29px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.ac-copy,.ac-minor{font-size:1rem;line-height:1.7;color:#464c54}
+.ac-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
+.ac-choices a,.account-box a{text-decoration:none}
+.ac-choices .btn,.ac-desk-dialog .btn,.ac-leave .btn{min-height:44px}
+.account-box .sl-dialog-header>.icon-btn{width:44px;height:44px}
+.ac-choices .btn{padding-inline:13px;min-width:0;white-space:normal;text-align:center;text-wrap:balance}
+.account-box .sl-dialog-body{
+  display:flex;flex-direction:column;align-items:stretch;gap:16px;
+  padding:19px 24px 21px;overflow-wrap:anywhere
+}
+.account-box .sl-dialog-body>*{flex:none}
+.ac-user,.ac-desk,.ac-actions{display:flex;align-items:center;gap:12px}
+.ac-user{flex-wrap:wrap}
+.account-box,.account-gate{--ink:var(--sl-ink,#171916);--muted:var(--sl-muted,#53564e);--line:var(--sl-rule,#ddded5)}
+.ac-user>.ac-manage{flex:none;gap:5px}
+.ac-user>.ac-manage span{color:inherit;margin:0;line-height:1;font-size:1rem}
+.ac-user .ac-mail{max-width:100%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ac-actions .ac-signout{color:#a73520}
+.ac-desk-dialog .ac-access{font-variant-numeric:tabular-nums}
+@media(forced-colors:active){.account-box .ac-face{border:1px solid CanvasText}}
+.ac-identity{min-width:0;flex:1 1 9rem}
+.ac-user strong,.ac-user span,.ac-desk strong,.ac-note strong{display:block}
+.ac-user strong{font-size:1.125rem;line-height:1.42}
+.ac-face{
+  flex:none;width:45px;height:45px;border-radius:50%;
+  display:grid;place-items:center;color:white;background:linear-gradient(147deg,#353932,#151613);text-transform:uppercase;font-style:normal;font-weight:650;font-size:1.125rem
+}
+.ac-user .ac-identity span,.ac-count{font-size:.875rem;line-height:1.55;color:var(--muted);margin-top:3px}
+.ac-user .ac-identity span{color:#235f46}
+.ac-access{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;
+  margin-top:-7px;color:#4b5360;font-size:.875rem;line-height:1.5
+}
+.ac-desk{
+  justify-content:space-between;gap:10px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:16px
+}
+.ac-desk>.btn{flex:none}
+.ac-desk>div{min-width:0;flex:1 1 7rem}
+.ac-desk strong,.ac-note strong{font-size:1rem;font-weight:650}
+.ac-note{background:#f5f5f0;border-radius:12px;padding:14px 16px}
+.ac-note p{margin-top:4px;text-wrap:balance;font-size:1rem;line-height:1.58;color:#474d56}
+.ac-actions{justify-content:space-between;flex-wrap:wrap;gap:0 14px;margin-block:-6px -9px}
+.ac-action{
+  font-weight:560;font-size:.875rem;line-height:1.5;color:#373e46;display:inline-flex;
+  align-items:center;gap:7px;text-align:start;padding:5px 0;min-height:44px
+}
+.ac-action:hover{color:#aa351d;text-decoration:underline;text-underline-offset:4px}
+.ac-check{min-width:6em;justify-content:center}
+.ac-check[aria-disabled=true]{cursor:progress;text-decoration:none;color:var(--muted)}
+.ac-sm{text-wrap:balance;font-size:.875rem;line-height:1.65;color:#5b626d}
+.ac-leave .ac-copy{color:var(--ink)}
+.ac-leave .ac-minor{color:#5b626d;font-size:.9375rem}
+.ac-leave .sl-dialog-body{gap:8px}
+.account-box .sl-dialog-footer{justify-content:flex-end;flex-wrap:wrap;row-gap:8px}
+.ac-desk-dialog .sl-dialog-footer .btn:first-child:not(:only-child){margin-right:auto}
+.ac-desk-dialog .sl-dialog-footer .btn.primary{min-width:85px}
+.ac-desk-dialog .sl-dialog-title h2,.ac-leave .sl-dialog-title h2{text-wrap:balance}
+@media(max-width:480px){
+  .account-gate{padding:12px}
+  .account-gate section{border-radius:16px}
+  .ac-choices .btn{flex:auto}
+  .account-box .sl-dialog-body{padding:16px;gap:13px}
+  .account-box .sl-dialog-footer{gap:7px}
+  .account-box .sl-dialog-footer .btn{font-size:.875rem;padding-inline:10px}
+  .ac-note{padding:12px}
+  .ac-desk>.btn{padding-inline:10px;font-size:.875rem}
+  .ac-actions{margin-block:-4px -8px}
+  .ac-user{gap:10px}
+  .ac-face{width:38px;height:38px}
+  .ac-access{margin-top:-4px}
+  .ac-user .ac-manage{font-size:.875rem;padding-inline:6px}
+  .ac-leave .sl-dialog-body{gap:8px}
+}
+@media(max-width:385px){
+  .account-gate section{padding-inline:18px}
+  .ac-user .ac-face{display:none}
+  .ac-user .ac-mail{font-size:1rem}
+  .ac-identity{flex-basis:7.25rem}
+  .ac-choices .btn{flex:1 1 100%}
+  .ac-leave .sl-dialog-footer{padding-inline:13px;gap:6px}
+  .ac-leave .sl-dialog-footer .btn{flex:1 0 auto;padding-inline:8px}
+  .ac-desk-dialog .sl-dialog-footer .btn{flex:1}
+  .ac-desk-dialog .sl-dialog-body{padding:12px 14px;gap:10px;scrollbar-width:thin}
+  .ac-desk-dialog .ac-desk{padding-top:10px;gap:8px}
+  .ac-desk-dialog .ac-note{padding:10px 12px}
+  .ac-desk-dialog .ac-note p{line-height:1.5}
+  .ac-desk-dialog .ac-user{gap:8px}
+  .ac-desk-dialog .ac-actions{gap:0 8px;margin-block:-4px}
+  .ac-desk-dialog .ac-sm{line-height:1.5}
+  .ac-desk-dialog .sl-dialog-footer,.ac-desk-dialog .sl-dialog-header{padding-block:10px}
+}
+@media(max-width:385px) and (max-height:540px){
+  .ac-desk-dialog .sl-dialog-header,.ac-desk-dialog .sl-dialog-footer{padding-block:8px}
+  .ac-desk-dialog .sl-dialog-body{padding-block:9px;gap:7px}
+  .ac-desk-dialog .ac-note{padding-block:8px}
+  .ac-desk-dialog .ac-desk{padding-top:8px}
+}
+/* Keep Account's safety note in view on short laptop and sidebar panes. */
+@media(min-width:481px) and (min-height:501px) and (max-height:640px){
+  .ac-desk-dialog .sl-dialog-header,.ac-desk-dialog .sl-dialog-footer{padding-block:10px}
+  .ac-desk-dialog .sl-dialog-body{gap:11px;padding-block:13px}
+  .ac-desk-dialog .ac-access{margin-top:-3px}
+  .ac-desk-dialog .ac-desk{padding-top:11px}
+  .ac-desk-dialog .ac-note{padding-block:11px}
+  .ac-desk-dialog .ac-actions{margin-block:-4px -6px}
+}
+@media(min-width:712px) and (max-height:500px){
+  .ac-desk-dialog.sl-dialog{width:min(750px,calc(100% - 30px))}
+  .ac-desk-dialog .sl-dialog-header,.ac-desk-dialog .sl-dialog-footer{padding:9px 18px}
+  .ac-desk-dialog .sl-dialog-body{
+    display:grid;grid-template-columns:minmax(256px,1fr) minmax(0,1.2fr);
+    grid-template-areas:"identity note" "grant controls" "library terms";
+    align-items:start;align-content:center;align-content:safe center;
+    gap:9px 22px;grid-template-rows:auto auto auto;padding:12px 18px
+  }
+  .ac-desk-dialog .ac-user{grid-area:identity;align-self:center;gap:8px}
+  .ac-desk-dialog .ac-access{grid-area:grant;margin-top:-5px}
+  .ac-desk-dialog .ac-access+.ac-desk{padding-top:8px}
+  .ac-desk-dialog .ac-face{display:none}
+  .ac-desk-dialog .ac-desk{grid-area:library;padding-top:14px}
+  .ac-desk-dialog .ac-note{grid-area:note;padding:8px 12px}
+  .ac-desk-dialog .ac-note p{font-size:.9375rem;margin-top:2px}
+  .ac-desk-dialog .ac-actions{grid-area:controls}
+  .ac-desk-dialog .ac-sm{grid-area:terms}
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="312" viewBox="0 0 468 312" role="img" aria-labelledby="title">
+<title id="title">两种汤底的火锅，左边辣，右边清汤</title>
+<defs>
+ <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f4d9ad"/><stop offset="1" stop-color="#eebd85"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f8d995"/><stop offset=".64" stop-color="#b97b3e"/><stop offset="1" stop-color="#6a3a24"/></linearGradient>
+ <linearGradient id="chili" x2="1" y2="1"><stop stop-color="#d13c26"/><stop offset="1" stop-color="#8d251f"/></linearGradient>
+ <linearGradient id="broth" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#eab77b"/></linearGradient>
+ <pattern id="dot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".6" fill="#83533a" opacity=".34"/></pattern>
+ <path id="leaf" d="M0 12Q-16 6-15-10-2-9 1 4 8-11 18-8 14 7 0 12ZM0 13L-6-3M2 9l9-12"/>
+ <path id="pepper" d="M0-6Q15-14 20-23 18-4 8 3 1 8-5 2-8-3 0-6Z"/>
+ <path id="steam" d="M-14 0q15-8 5-16t6-17"/>
+ <clipPath id="pan"><circle cx="234" cy="154" r="98"/></clipPath>
+</defs>
+<rect width="468" height="312" rx="30" fill="url(#paper)"/>
+<rect width="468" height="312" rx="30" fill="url(#dot)"/>
+<path d="M24 53V25h28m364 0h28v28M24 259v28h28m364 0h28v-28" fill="none" stroke="#6e4632" stroke-width="1.5"/>
+<path d="M56 37h356M56 274h356" stroke="#b1835b" stroke-dasharray="4 4"/>
+<path d="M41 121h41M41 130h30m315 0h41m-31-9h31" stroke="#8b5439" stroke-width="1.5"/>
+<g stroke="#e9ae75" fill="#fff2cc" stroke-width="2">
+ <circle cx="56" cy="178" r="22"/><circle cx="411" cy="178" r="22"/>
+</g>
+<path d="M49 180q15-9 17-13-2 16-13 18-10 0-4-5Z" fill="#bc362a"/>
+<g transform="translate(411 178) scale(.68)" fill="#78a17a" stroke="#557455"><use href="#leaf"/></g>
+<path d="M292 266l104-39m-98 48l103-40" stroke="#75442e" stroke-width="4" stroke-linecap="round"/>
+<path d="M306 259l90-32m-84 40l89-32" stroke="#d29152" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M66 236q12-12 26-8m-28 20q15-8 27-5" fill="none" stroke="#b0743d" stroke-width="2"/>
+<ellipse cx="234" cy="259" rx="106" ry="19" fill="#a16d49" opacity=".27"/>
+<g fill="none" stroke-linecap="round">
+ <path d="M137 129q-27-20-33-3t27 36m202-33q27-20 33-3t-27 36" stroke="#654129" stroke-width="10"/>
+ <path d="M137 128q-27-20-33-3t27 36m202-33q27-20 33-3t-27 36" stroke="#d99e60" stroke-width="5"/>
+</g>
+<circle cx="234" cy="160" r="110" fill="#603521"/>
+<circle cx="234" cy="154" r="110" fill="url(#gold)" stroke="#764829" stroke-width="2"/>
+<circle cx="234" cy="154" r="104" fill="#382b23" stroke="#f8e0b5" stroke-width="3"/>
+<g clip-path="url(#pan)">
+ <circle cx="234" cy="154" r="99" fill="url(#broth)"/>
+ <path d="M258 45c50 39 26 78-12 101s-66 60-19 116H126V45Z" fill="url(#chili)"/>
+ <path d="M258 45c50 39 26 78-12 101s-66 60-19 116" fill="none" stroke="#5f3825" stroke-width="12"/>
+ <path d="M258 45c50 39 26 78-12 101s-66 60-19 116" fill="none" stroke="#f1cc8b" stroke-width="7"/>
+ <path d="M144 138a90 90 0 0 1 64-60m-60 105q8 26 36 45" fill="none" stroke="#f08462" stroke-width="2" opacity=".72"/>
+ <path d="M292 215q20-19 27-47" fill="none" stroke="#fff5d3" stroke-width="4" opacity=".82"/>
+ <g fill="#e9773b" stroke="#743025" stroke-width="1">
+  <use href="#pepper" transform="translate(176 108) rotate(-26)"/><use href="#pepper" transform="translate(199 144) rotate(21)"/>
+  <use href="#pepper" transform="translate(178 203) rotate(-21) scale(.8)"/><use href="#pepper" transform="translate(218 102) rotate(75) scale(.81)"/>
+ </g>
+ <g fill="#e89964" opacity=".78"><circle cx="160" cy="149" r="4"/><circle cx="183" cy="157" r="6"/><circle cx="221" cy="126" r="3"/><circle cx="204" cy="178" r="5"/><circle cx="171" cy="174" r="2.5"/></g>
+ <g fill="#fff0b9" stroke="#9e5b39" stroke-width="1.25">
+  <rect x="255" y="166" width="27" height="23" rx="5" transform="rotate(-18 267 178)"/>
+  <rect x="229" y="196" width="28" height="20" rx="5" transform="rotate(21 241 205)"/>
+  <rect x="286" y="122" width="23" height="19" rx="5" transform="rotate(17 298 134)"/>
+ </g>
+ <g fill="#91a16d" stroke="#52744c" stroke-width="1.5"><use href="#leaf" transform="translate(297 170) rotate(19)"/><use href="#leaf" transform="translate(270 216) rotate(-27) scale(.75)"/></g>
+ <g fill="#fff3b7" opacity=".72"><circle cx="299" cy="196" r="5"/><circle cx="305" cy="144" r="3"/><circle cx="269" cy="139" r="3"/><circle cx="243" cy="231" r="3"/></g>
+</g>
+<path d="M145 123q26-73 98-71" fill="none" stroke="#fff0c5" stroke-width="2" opacity=".7"/>
+<g stroke="#fff4d0" stroke-width="2.9" fill="none" stroke-linecap="round" opacity=".9">
+ <use href="#steam" transform="translate(210 40)"/><use href="#steam" transform="translate(237 38) scale(.86)"/><use href="#steam" transform="translate(262 41) scale(.78)"/>
+</g>
+</svg>

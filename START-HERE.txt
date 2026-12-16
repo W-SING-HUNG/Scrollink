@@ -1,0 +1,22 @@
+﻿叠影 Scrollink｜快速开始
+
+只试示例
+使用桌面浏览器打开文件名以 -Preview.html 结尾的离线示例，选择「试用一段聊天」。
+若只有源码，请先安装 Node.js 24.x（至少 24.15），在项目目录执行 npm run preview，
+然后在 preview 文件夹中打开生成的 HTML。使用内置示例，无需登录。
+
+处理自己的截图
+1. 安装 Node.js 24.x（至少 24.15，含 npm）：https://nodejs.org/
+2. Windows：解压完整源码，双击 Start-Trial.cmd。首次按 Y 安装依赖，保留此窗口。
+   或在 Windows、macOS、Linux 终端中进入有 package.json 的目录，依次运行：
+   npm ci --include=optional --ignore-scripts --no-fund --no-audit
+   npm run trial
+3. 打开 http://127.0.0.1:4391/，选择「登录 → 注册测试账户 → 填入示例」。
+4. 使用 demo@example.invalid，设置单独的 15–128 字符测试密码，选择「发送验证码」。
+5. 在启动窗口输入 M 并回车，找到「注册验证」。回原浏览器填写最新 6 位验证码，选择「验证邮箱」。
+6. 在工作台从示例开始，或选择「新建项目 → 选择截图」。
+7. 核对接缝与遮挡，导出并打开文件检查。继续编辑请另行保存项目。
+
+保存项目时请单独保管密码。项目文件含原图，分享时请选择核对过的成片。
+启动窗口输入 C 并回车清屏，输入 Q 并回车停止。下次启动可用原账户登录。
+诊断与迁移：docs/getting-started.md。更多使用方法：README.md。

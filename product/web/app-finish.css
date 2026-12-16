@@ -1,0 +1,64 @@
+/* Scrollink Accounts / Press. The mark, the cut and the answer never rotate.
+   All illustration hotspots are optional equivalents of a visible button. */
+:root{--sl-snap:cubic-bezier(.21,.72,.27,1);--sl-cover:#1c6553}
+.brand-art[data-printable] .fold-art{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.brand-art[data-printable]:has([data-proof=original]) .press-switch{color:#ac311d}
+#examples .show-choices button[aria-pressed=true]{font-weight:700}
+#examples .show-choices button:focus-visible{outline-color:#ff987b;outline-offset:4px}
+#examples .show-photo:focus-within{outline-color:#ff987b}
+#examples .show-guide span{box-shadow:0 0 0 1px #1c151030,0 2px 0 #68291638,0 5px 11px #1a110e36}
+#examples .show-guide span svg{pointer-events:none}
+#examples .show-source span{font-size:1.25em;line-height:1}
+#privacy .local-mark svg{transform-origin:bottom center}
+#faq details[open]{border-color:#bd826f}
+#faq details[open] summary{color:#9f321f}
+#faq details[open]>p{position:relative;padding-left:1.05em}
+#faq details[open]>p:before{
+ content:"";width:3px;border-radius:2px;display:block;position:absolute;
+ inset:.9em auto 2em 0;background:#e7a698;transform-origin:top
+}
+#faq summary{scroll-margin-block:1.2rem}
+#content #faq summary:focus-visible{outline:3px solid #165fd3;outline-offset:3px}
+#content #faq summary:focus-visible:before{right:0}
+#content #faq summary:focus-visible:after{right:8px}
+@media(forced-colors:active){
+ #content #faq summary:focus-visible:before{right:8px}
+ #content #faq summary:focus-visible{outline-color:Highlight}
+}
+@media(hover:hover) and (pointer:fine){
+ #examples .show-photo:hover .show-guide span{background:#ff825e}
+ #faq details:not([open]) summary:hover:before{background-color:#f8e5dc}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ /* Only presets with no visible handle sweep. As soon as input returns
+    to the image, clip and guide are back on the same synchronous value. */
+ #examples .show-photo[data-sweep]:not([data-mode=mix]) .show-before{
+   transition:clip-path .23s var(--sl-snap)
+ }
+ #examples .show-guide span{transition:background-color .14s,box-shadow .18s}
+ #examples .show-photo:active .show-guide span{background:#ff966e;box-shadow:0 0 0 5px #1719164d}
+ #examples .show-choices button[aria-pressed=true]{animation:ink-seat .2s var(--sl-snap)}
+ #privacy[data-placed] .local-mark svg{animation:ink-arrive .48s var(--sl-snap)}
+ #faq details[open]>p:before{animation:ink-rule .27s var(--sl-snap)}
+ #faq summary:before{transition:background-color .17s}
+ @supports (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete){
+  #faq details{interpolate-size:allow-keywords}
+  #faq details::details-content{
+   overflow:clip;block-size:0;
+   transition:block-size .2s var(--sl-snap),content-visibility .2s allow-discrete
+  }
+  #faq details[open]::details-content{block-size:auto}
+ }
+ @keyframes ink-seat{from{box-shadow:0 0 0 3px #f0b5a36b}}
+ @keyframes ink-arrive{from{translate:0 9px;scale:.93}70%{translate:0 0;scale:1.012}}
+ @keyframes ink-rule{from{transform:scaleY(.07)}}
+}
+@media(prefers-reduced-motion:reduce){
+ #faq summary:after,#faq summary:before{transition:none}
+}
+@media(forced-colors:active){
+ #faq details[open]>p:before{display:none}
+ #examples .show-choices button:focus-visible,#examples .show-photo:focus-within,#faq summary:focus-visible{outline-color:Highlight}
+ #examples .show-choices button[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
+}
+

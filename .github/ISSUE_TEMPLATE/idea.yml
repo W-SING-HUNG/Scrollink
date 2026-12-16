@@ -1,0 +1,28 @@
+name: 改进建议
+description: 描述想完成的任务、当前障碍和可验证的改进结果。
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: 请只用虚构示例，不要附原始聊天、项目或账户资料。
+  - type: textarea
+    id: goal
+    attributes:
+      label: 想完成什么任务？
+      placeholder: 在手机上把一次有多组问答的聊天整理成分张图片。
+    validations:
+      required: true
+  - type: textarea
+    id: obstacle
+    attributes:
+      label: 目前在哪里遇到困难？
+      description: 说明从哪个入口进入、当前的操作及额外步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 怎样判断改进有效？
+      description: 什么结果更合适？是否有现有操作需要保留？
+    validations:
+      required: true

@@ -1,0 +1,59 @@
+.help-site{display:flex;justify-content:center;gap:0 .9rem;flex-wrap:wrap;padding:.4rem 0 .2rem;margin-block-start:.5rem;border-top:1px solid var(--line)}
+.help-site a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 .16rem;color:var(--ink);font-size:.89rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.27em;border-radius:4px;scroll-margin-top:4.25rem}
+.help-site a.help-recommended{color:#a53420;background:#fff1e9;padding-inline:.52rem}
+.help-site a:focus-visible{outline:2px solid #2356a9;outline-offset:2px}
+.help-site a:hover{color:var(--accent-ink)}
+.help-site small{display:block;flex-basis:100%;text-align:center;font-size:.81rem;color:var(--muted);line-height:1.6}
+/* A single searchable page. Pin its top edge while answers change height. */
+.sl-dialog.help-dialog {
+  --help-gap:max(14px,env(safe-area-inset-top),calc((100dvh - 44rem) / 2));
+  margin:var(--help-gap,4vh) auto auto;
+  max-height:calc(100dvh - var(--help-gap) - max(14px,env(safe-area-inset-bottom)));
+  border-radius:16px;
+}
+.help-dialog .sl-dialog-header{border-bottom:0;align-items:center;padding-bottom:.4rem}
+.help-dialog .sl-dialog-body{padding-block:0 .7rem;overflow-anchor:none;scroll-padding-top:4.25rem}
+.help-dialog .help-query{position:sticky;top:0;z-index:2;padding:.55rem 0;background:#fff}
+.help-query label{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--muted)}
+.help-query label:focus-within{border-color:var(--accent-ink);box-shadow:0 0 0 3px var(--soft);background:#fff}
+.help-query input{font:inherit;font-size:1rem;min-width:0;width:100%;height:42px;outline:none;background:transparent;color:var(--ink);border:0}
+.help-query input::placeholder{color:var(--muted)}
+.help-dialog .help-feedback{color:var(--muted);margin:.4rem 0 .6rem;font-size:.875rem}
+.help-dialog [hidden]{display:none}
+.help-dialog .help-row+.help-row{box-shadow:inset 0 1px #e9ebed}
+.help-row summary,.help-examples button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;width:100%;cursor:pointer}
+.help-row summary{list-style:none;min-height:49px;font-size:1rem;font-weight:570;line-height:1.45;padding:.66rem 0}
+.help-row summary::-webkit-details-marker{display:none}
+.help-row summary svg{color:var(--muted);flex:none}
+.help-row[open] summary{font-weight:660}
+.help-row[open] summary svg{transform:rotate(180deg);color:var(--accent-ink)}
+.help-row :where(summary,button):focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px;border-radius:5px}
+.help-answer{display:grid;gap:.56rem;padding:0 .9rem 1rem 0;color:#474c53;line-height:1.66;font-size:.94rem;overflow-wrap:anywhere}
+.help-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:.2rem}
+.help-actions .btn{color:var(--ink);min-height:39px}
+.help-examples .help-answer{padding-right:0;gap:0}
+.help-examples p{padding-bottom:.45rem}
+.help-examples button{min-height:44px;color:var(--ink)}
+.help-examples button span+span{display:inline-flex;align-items:center;gap:.32rem;font-size:.88rem;color:var(--muted)}
+@media(hover:hover){.help-row summary:hover,.help-examples button:hover{color:var(--accent-ink)}}
+@media(max-width:510px){
+  .help-row summary{gap:8px}
+  .help-query label{gap:7px;padding-inline:10px}
+  .help-query input::placeholder{font-size:.88rem}
+  .help-answer{padding-right:0}
+  .help-actions .btn{min-height:44px}
+  .help-dialog .sl-dialog-body{padding-bottom:max(.75rem,env(safe-area-inset-bottom))}
+}
+@media(min-width:600px) and (max-height:650px){
+  .help-dialog .sl-dialog-header{padding-block:11px 4px}
+  .help-dialog .sl-dialog-body{padding-bottom:5px}
+  .help-dialog .help-query{padding:.35rem 0}
+  .help-row summary{min-height:44px;padding:.5rem 0}
+  .help-answer{gap:.44rem;padding-bottom:.6rem}
+  .help-actions{margin-top:0}
+}
+@media(max-height:430px){
+  .help-dialog .sl-dialog-header{padding-block:10px 5px}
+  .help-dialog .help-query{position:static;padding-top:.3rem}
+  .help-dialog .sl-dialog-body{scroll-padding-top:5px}
+}

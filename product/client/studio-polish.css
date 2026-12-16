@@ -1,0 +1,368 @@
+/* Scrollink studio · printed matter on a neutral cutting table.
+   All changes belong to the chrome. No image sizing, transforms on picture
+   ancestors, compositing, or overlays on the user's artwork. */
+:is(.studio,.sl-dialog) {
+  --ink:var(--sl-ink,#171916);
+  --muted:var(--sl-muted,#53564e);
+  --line:var(--sl-rule,#ddded5);
+  --accent:var(--sl-signal,#f65332);
+  --accent-ink:var(--sl-tone,#c53722);
+  --soft:#fff0e9;
+  --bg:#f1f2ed;
+  --sp-table:#e5e7e4;
+  --sp-sheet:0 0 0 1px #191c1719,0 3px 9px #191c170b,0 10px 28px #191c170a;
+  --sp-rule:#d5d8ce;
+  --sp-ring:#364b83;
+  --sp-ok:#176143;
+  --sp-checked:#e9f3eb;
+  color:var(--ink);
+}
+.sl-dialog :is(.sl-dialog-header,.sl-dialog-footer) {border-color:var(--line)}
+.sl-dialog .sl-dialog-title h2 {font-weight:700;letter-spacing:-.015em}
+.sl-dialog .sl-dialog-header>.icon-btn {background:#f1f2ee;color:#30342e}
+.sl-dialog .sl-dialog-header>.icon-btn:hover {background:#e5e7e2}
+.sl-dialog .sl-dialog-description {text-wrap:pretty}
+.sl-dialog :is(.sl-dialog-body,.dlv-settings,.sw-info),.studio :is(.source-list,#inspect-content) {
+  scrollbar-color:#a1a69b transparent;
+}
+:is(.sl-dialog,.studio) :where(button,select,input,a,summary,textarea):focus-visible {
+  outline-color:var(--sp-ring);
+}
+:is(.studio,.sl-dialog) :where(.btn,.sl-atlas-tab,.cast-tab,.sw-tile) {font-variant-numeric:tabular-nums}
+
+/* Distinguish file, edit and publish actions without another bar. */
+.studio :is(.studio-head,.pane-top,.workspace-tools,.source-footer) {
+  border-color:var(--line);
+}
+.studio .studio-head {background:var(--sl-paper,#fbfaf6)}
+.studio .studio-head .studio-brand {min-height:40px}
+.studio #project-name {font-weight:620;color:var(--ink)}
+.studio #sample-label {color:#555a50;background:#e9ebe3;border-radius:5px}
+.studio .studio-head .btn.ghost {color:#343831}
+.studio .studio-head .btn.export-trigger {border-radius:9px;font-weight:640}
+.studio .studio-head .btn.export-trigger svg {stroke-width:2}
+.studio #save-indicator:not(.up-to-date) {color:#834e14}
+.studio #save-indicator.up-to-date {color:var(--sp-ok)}
+.studio .workspace-tools button {
+  border-radius:8px;position:relative;color:#343833;font-weight:560;
+}
+.studio .workspace-tools button svg {color:currentColor}
+.studio .workspace-tools button[aria-pressed=true],
+.studio .workspace-tools button[aria-pressed=true]:hover {
+  color:#fff;background:var(--ink);font-weight:620;
+}
+.studio .workspace-tools button[aria-pressed=true] svg {color:#fff;stroke-width:2}
+.studio .workspace-tools .tool-review svg {color:var(--accent-ink)}
+/* A configured output is different from a seam still waiting for review.
+   Replace the ambiguous orange dot with a check in the same inline slot. */
+.studio .workspace-tools .is-applied:after {
+  width:6px;height:10px;background:none;border-radius:0;
+  border:solid var(--accent-ink);border-width:0 2px 2px 0;
+  transform:rotate(45deg);margin-bottom:3px;pointer-events:none;
+}
+.studio .workspace-tools .is-applied[aria-pressed=true]:after {border-color:currentColor}
+@media(min-width:1091px) {
+  .studio .workspace-tools :is(.tool-cast,.tool-review) {margin-inline-start:14px}
+  .studio .workspace-tools :is(.tool-cast,.tool-review)::before {
+    content:"";position:absolute;left:-10px;top:calc(50% - 9px);height:18px;
+    border-left:1px solid var(--sp-rule);pointer-events:none;
+  }
+}
+@media(hover:hover) {
+  .studio .workspace-tools button:not([aria-pressed=true],.has-review):hover,
+  .studio .studio-head .btn.ghost:hover:not(:disabled) {background:#eceee8;color:var(--ink)}
+  .studio .workspace-tools button:not([aria-pressed=true],.has-review):hover svg {color:var(--accent-ink)}
+}
+
+/* Source contact sheet. Keep ordering controls present, including on
+   hybrid tablets. Selection does not change the hit area or drag markers. */
+.studio .sources-pane {background:var(--sl-paper,#fbfaf6)}
+.studio .sources-pane :is(.pane-top,.source-footer) {background:#fff}
+.studio #source-count {background:#eff0eb;color:var(--muted)}
+.studio .src-item {
+  background:#fff;border-color:var(--line);border-radius:9px;
+  box-shadow:0 1px 2px #17191604;
+}
+.studio .src-item.src-selected {
+  background:#fff;border-color:var(--accent-ink);
+  box-shadow:inset 3px 0 var(--accent-ink);
+}
+.studio .src-item .src-badge {
+  border-radius:4px;font-variant-numeric:tabular-nums;color:#fff;background:#21241f;
+}
+.studio .src-selected .src-badge {background:#b9301b}
+.studio .src-selected .src-name {color:#982714}
+.studio .src-preview {border-radius:5px;background:#eceee9}
+.studio .src-name {min-height:24px;line-height:1.36}
+.studio .src-size {letter-spacing:.005em}
+@media(min-width:1031px) {
+  /* The drag grip lives alongside the dimensions row, not the name.
+     Reclaim the empty space above it without changing the image rail. */
+  .studio .src-meta {grid-template-columns:minmax(0,1fr)}
+  .studio .src-name {max-width:none;width:calc(100% + 12px)}
+}
+@media(min-width:1031px) and (max-width:1180px) {
+  .studio .source-list {padding-inline:8px}
+  .studio .src-item {padding-inline:8px;gap:9px}
+  .studio .src-item .src-grip {margin-left:-7px}
+}
+.studio .src-item:not(:hover,:focus-within,.src-selected) .src-actions {opacity:1}
+.studio .src-item:not(:hover,:focus-within,.src-selected) :is(.src-size,.src-meta) {transform:none}
+.studio .src-actions .btn.icon-btn {color:#454940}
+.studio .src-grip {color:#777d70}
+.studio .source-joint {font-weight:570;color:#495044;font-variant-numeric:tabular-nums}
+.studio .source-joint:before,.studio .source-joint:after {
+  height:0;background:none;border-top:1px dashed #b9beb3;
+}
+.studio .source-joint svg {color:inherit}
+.studio .source-joint.has-review {background:#fff2d5;color:#79400b}
+.studio .source-joint.is-active {background:var(--soft);color:#a82e19}
+.studio .mask-row.is-chosen,.studio .inspect-seam.is-chosen {
+  box-shadow:inset 3px 0 var(--accent-ink);
+}
+@media(hover:hover) {
+  .studio .src-item:not(.src-selected):hover {border-color:#9b9f95;background:#fff}
+  .studio .source-joint:not(.has-review):hover {background:var(--soft);color:#9e2815}
+}
+
+/* One edge colour from placement through final proof. Dots are confined
+   to the outside mat, and only appear while drawing or finding a match. */
+.studio .sl-stage,.sl-reader-dialog .sl-stage {
+  --sl-panel:#fff;
+  --sl-red:#b3331d;
+  --sl-cast:0 3px 11px #1b20151c,0 1px 3px #1b20150e;
+  background:var(--sp-table);
+}
+.studio .sl-stage:is([data-sl-tool=mask],[data-sl-tool=match]) {
+  background-image:radial-gradient(circle at 1px 1px,#afb4ab .74px,transparent .93px);
+  background-size:20px 20px;
+}
+.sl-dialog.sl-sweep .sw-mat,.sl-dialog.dlv-dialog .dlv-visual,
+.ds-dialog .ds-left,.seam-dialog .jn-view,.cast-dlg .cast-preview {background-color:var(--sp-table)}
+.sl-dialog.excerpt-dialog {--excerpt-pane:var(--sp-table)}
+.studio .sl-paper,.sl-reader-dialog .sl-paper,.sl-sweep .sw-sheet,
+.dlv-dialog .dlv-paper,.ds-dialog .dlv-paper {box-shadow:var(--sp-sheet)}
+.sl-stage.sl-stage .sl-zoombar {background:#fff;border-top-color:var(--line)}
+.sl-stage .sl-zoombar [data-sl-op=actual] {color:var(--ink);font-variant-numeric:tabular-nums}
+.sl-stage .sl-zoombar [data-sl-op=actual] span {font-size:.875rem}
+.sl-stage .sl-zoombar [aria-pressed=true] {
+  box-shadow:inset 0 0 0 1px #a9402b;background:#fff4ee;color:#a42c19;
+}
+.sl-stage .sl-zoombar [data-sl-op=read] {font-weight:610}
+.sl-stage .sl-zoombar i {background:var(--sp-rule)}
+.sl-stage .sl-maskbar {border-color:var(--sp-rule)}
+.sl-stage .sl-mask-index {color:var(--muted);font-weight:600}
+.studio #editing-hint {background:#22241ff5;font-size:.875rem;border-radius:10px}
+.studio #editing-hint button {width:30px;height:30px}
+.studio #editing-hint button:focus-visible {outline:2px solid #fff;outline-offset:-2px}
+.studio #editing-hint>span {text-wrap:balance}
+@media(max-width:350px) {
+  /* The control still has its own 30px target. At 320px the 18 CJK
+     characters can share a line; larger text wraps instead of clipping. */
+  .studio .stage-wrap #editing-hint {padding-inline:11px 4px;gap:4px}
+}
+.studio #finish-status:not(.needs-review) {color:var(--muted);background:#f6f7f3}
+@media(max-width:360px) {
+  /* Prefer the full edit/preview distinction over a redundant eye icon. */
+  .studio #finish-status {padding-inline:8px;gap:4px}
+  .studio #finish-status button {padding-inline:5px}
+  .studio #finish-status button i[data-icon=eye] {display:none}
+}
+
+
+/* Import is a deliberate second action. The same paper stack identifies
+   the file target and the empty library without pretending files exist. */
+.sl-dialog.desk-create-dialog .sl-dialog-header {border:0;padding-bottom:14px}
+.sl-dialog.desk-create-dialog .sl-dialog-description {color:var(--muted);font-size:1rem}
+.sl-dialog.desk-create-dialog .desk-file {
+  display:grid;grid-template-columns:38px auto;column-gap:11px;min-height:72px;
+  align-content:center;background:var(--ink);font-weight:620;color:#fff;
+}
+.desk-create-dialog .desk-file::before,.desk-create-dialog .desk-file svg {
+  grid-area:1/1;place-self:center;pointer-events:none;
+}
+.desk-create-dialog .desk-file::before {
+  content:"";height:32px;width:26px;border-radius:4px;
+  background:var(--sl-paper,#fbfaf6);box-shadow:-4px -3px var(--accent);
+}
+.desk-create-dialog .desk-file svg {color:var(--ink);position:relative}
+.sl-dialog.desk-create-dialog .desk-formats {
+  margin:10px 0 14px;color:var(--muted);font-size:.875rem;font-variant-numeric:tabular-nums;
+}
+.sl-dialog.desk-create-dialog .desk-paste {font-size:.94rem;color:#44493f;text-align:center}
+.sl-dialog.desk-create-dialog .desk-instructions {
+  color:#424a3f;justify-content:center;padding-top:12px;border-top:1px solid var(--line);
+}
+.desk-create-dialog .desk-instructions i {color:var(--sp-ok)}
+@media(max-width:370px) {
+  .sl-dialog.desk-create-dialog .sl-dialog-header {
+    display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:4px 8px;
+  }
+  .sl-dialog.desk-create-dialog .sl-dialog-title {display:contents}
+  .sl-dialog.desk-create-dialog .sl-dialog-title h2 {grid-area:1/1}
+  .sl-dialog.desk-create-dialog .sl-dialog-description {grid-area:2/1/3/-1;text-wrap:balance}
+  .sl-dialog.desk-create-dialog .sl-dialog-header .icon-btn {grid-area:1/2}
+}
+@media(hover:hover) {
+  .sl-dialog.desk-create-dialog .desk-file:hover {background:#33382f}
+}
+@media(max-height:480px) {
+  .sl-dialog.desk-create-dialog .sl-dialog-header {padding-block:10px}
+  .sl-dialog.desk-create-dialog .desk-file {min-height:56px}
+  .sl-dialog.desk-create-dialog .desk-formats {margin-block:6px 9px}
+}
+
+/* Project forms: separate storage choice, credentials, and consequences.
+   Keep native inputs, labels, error announcements and tab order. */
+.project-panel .project-destination,.dlv-dialog .dlv-tabs,.dlv-bundle .dlv-tabs,
+.cast-dlg .cast-tabs,.excerpt-dialog .excerpt-toggle {background:#edefe9;border-color:#edefe9}
+.project-panel .project-destination input:checked+span,
+.cast-dlg .cast-tab[aria-pressed=true],
+.excerpt-dialog .excerpt-toggle button[aria-pressed=true],
+.dlv-dialog .dlv-option input:checked+span,.dlv-bundle .dlv-option input:checked+span {
+  background:white;color:var(--ink);font-weight:650;
+  box-shadow:0 1px 3px #1719160f,inset 0 0 0 1.5px #62685e;
+}
+.project-panel .project-destination input:focus-visible+span,
+.dlv-dialog .dlv-option input:focus-visible+span {outline:2px solid var(--sp-ring);outline-offset:1px}
+.project-panel :is(.project-field input,.library-search,.library-bar select),.dlv-dialog .dlv-input {
+  border-color:#83897e;border-radius:8px;color:var(--ink);
+}
+.project-panel .project-field input:focus-visible,.project-panel .library-search:focus-within,
+.dlv-dialog .dlv-input:focus-within {
+  outline:2px solid var(--sp-ring);outline-offset:1px;box-shadow:none;border-color:transparent;
+}
+.project-panel .project-field:focus-within>span:first-child {color:#263f79}
+.project-panel :is(.project-note,.project-name-help,.project-empty p) {color:var(--muted)}
+.project-panel .project-info {background:#f2f3ef;color:#474d43;border-radius:9px;font-size:.875rem}
+.project-panel .project-info strong {color:#252920}
+.project-panel .project-password-help {
+  border-radius:0;background:transparent;color:#82502e;
+  padding:0 0 0 9px;border-left:2px solid #bf6934;font-size:.875rem;
+}
+.project-panel .project-error:not(:empty) {font-weight:590;color:#a32817}
+.project-panel .project-open i {background:#f1f2ee;color:#363c31}
+.project-panel .project-open:hover {background:#f3f4f0}
+.project-panel .project-open strong {font-weight:610}
+.project-panel .project-item {border-color:var(--line)}
+.project-panel .project-empty {margin-block:5px;padding:12px 0 18px;gap:6px}
+.project-panel .project-empty:has(>svg) {grid-template-rows:auto auto auto}
+.project-panel .project-empty>svg,.project-panel .project-empty:has(>svg)::before {
+  grid-area:1/1;align-self:center;justify-self:center;margin:5px 0 12px;
+}
+.project-panel .project-empty:has(>svg)::before {
+  content:"";width:56px;height:60px;background:#fff;border:1px solid var(--sp-rule);
+  border-radius:6px;box-shadow:-5px -4px #e6e9df,4px 3px #e7e9e2;
+}
+.project-panel .project-empty>svg {position:relative;color:var(--accent-ink)}
+.project-panel .project-empty p {font-size:.9375rem;text-wrap:balance}
+
+/* Review uses an ink marker for the current screen and a green check for completion. */
+.sl-sweep .sw-count {font-weight:630;color:#aa361f}
+.sl-sweep .sw-count.sw-complete {color:var(--sp-ok)}
+.sl-sweep .sw-progress {background:#e7e9e2}
+.sl-sweep .sw-progress::-webkit-progress-bar {background:#e7e9e2}
+.sl-sweep .sw-progress::-webkit-progress-value {background:var(--accent-ink)}
+.sl-sweep .sw-progress::-moz-progress-bar {background:var(--accent-ink)}
+.sl-sweep:has(.sw-complete) .sw-progress::-webkit-progress-value {background:var(--sp-ok)}
+.sl-sweep:has(.sw-complete) .sw-progress::-moz-progress-bar {background:var(--sp-ok)}
+.sl-sweep .sw-tile {border-radius:7px;border-color:#c8cdc1}
+.sl-sweep .sw-tile[aria-current=true] {background:var(--ink);color:white;border-color:var(--ink)}
+.sl-sweep .sw-seen:not([aria-current=true]) {background:var(--sp-checked);color:var(--sp-ok);border-color:#abc8b5}
+.sl-sweep .sw-reminder svg {color:var(--accent-ink);flex:none}
+.sl-sweep .sw-detail {font-weight:660;font-variant-numeric:tabular-nums}
+.sl-sweep .sw-tip {text-wrap:pretty}
+@media(min-width:670px) {
+  .sl-sweep .sw-context {border-inline-start:3px solid var(--accent-ink);padding-left:10px}
+  .sl-sweep:has(.sw-complete) .sw-context {border-color:var(--sp-ok)}
+  .sl-sweep .sw-help {color:#545b51}
+}
+/* Format glyphs are tied to the checked input, not to the file name.
+   The framed stage and virtual export canvas retain their original size. */
+.dlv-dialog .dlv-option span {gap:5px}
+.dlv-dialog .dlv-ratio .dlv-option span::before {
+  content:"";height:16px;aspect-ratio:3/4;
+  border:1.5px solid currentColor;border-radius:2px;flex:none;
+}
+.dlv-dialog .dlv-ratio [value=story]+span::before {aspect-ratio:9/16}
+.dlv-dialog .dlv-ratio [value=square]+span::before {aspect-ratio:1}
+.dlv-dialog .dlv-ratio :checked+span::before {background:var(--soft);color:var(--accent-ink)}
+.dlv-dialog .dlv-nav {color:var(--ink)}
+.dlv-dialog .dlv-page {font-variant-numeric:tabular-nums}
+.dlv-dialog .dlv-nav .dlv-zoom {background:#fff;border-color:var(--sp-rule)}
+.dlv-dialog .dlv-config[aria-expanded=true] {color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
+.dlv-dialog .dlv-feedback {line-height:1.55}
+.dlv-dialog .dlv-checks .btn.dlv-reviewed {color:var(--sp-ok)}
+.dlv-dialog .dlv-input input {font-size:1rem}
+.dlv-dialog .dlv-dims {color:#3e443b;font-variant-numeric:tabular-nums}
+.dlv-dialog .dlv-note {text-wrap:pretty}
+.dlv-dialog .dlv-buttons .btn.primary {font-weight:630}
+@media(min-width:666px) and (min-height:541px) {
+  .dlv-dialog .dlv-overview {grid-template-columns:40px minmax(0,1fr);column-gap:11px}
+  .dlv-dialog .dlv-kind {grid-area:1/2;line-height:1.25;font-size:1.23rem}
+  .dlv-dialog .dlv-dims {grid-area:2/2;font-size:.91rem}
+  .dlv-dialog .dlv-description {grid-area:3/2;margin-top:3px;text-wrap:pretty}
+  .dlv-dialog .sl-dialog-header .dlv-config {box-shadow:inset 0 0 0 1px #c8cdbf}
+  .dlv-dialog .sl-dialog-header .dlv-config[aria-expanded=true] {background:white;box-shadow:inset 0 0 0 1px var(--ink)}
+  .dlv-dialog .dlv-checks :is(.dlv-screen,.dlv-words-note .btn) {
+    background:var(--sl-paper,#fbfaf6);padding-inline:8px;border-color:#c7cbc1;border-radius:8px;
+  }
+  .dlv-dialog .dlv-checks .dlv-screen.dlv-reviewed {
+    background:var(--sp-checked);border-color:#adc5b1;color:var(--sp-ok);
+  }
+  .dlv-dialog .dlv-checks :is(.dlv-screen,.dlv-words-note .btn):not(:disabled):hover {
+    border-color:currentColor;
+  }
+  .dlv-dialog .dlv-overview::before {
+    content:"";grid-area:1/1/3/2;place-self:center;
+    width:17px;height:39px;border:2px solid #373d35;border-radius:3px;background:var(--sl-paper,#fbfaf6);
+    box-shadow:inset 0 4px var(--accent);
+  }
+  /* A single PNG is unconstrained: a short excerpt can be wider than tall.
+     Cross the two orientations instead of posing as a portrait preset. */
+  .dlv-dialog:has([name=dlv-mode][value=long]:checked) .dlv-overview::before {
+    width:22px;height:32px;margin:0 12px 6px 0;border-color:#62685e;box-shadow:none;
+  }
+  .dlv-dialog:has([name=dlv-mode][value=long]:checked) .dlv-overview::after {
+    content:"";grid-area:1/1/3/2;place-self:center;margin:16px 0 0 8px;
+    width:30px;height:20px;background:var(--sl-paper,#fbfaf6);
+    border:2px solid #373d35;border-radius:3px;box-shadow:inset 0 4px var(--accent);
+  }
+  .dlv-dialog:has([name=dlv-mode][value=pdf]:checked) .dlv-overview::before {width:28px}
+  .dlv-dialog:has([name=dlv-mode][value=slices]:checked) .dlv-overview::before {
+    width:24px;height:32px;box-shadow:inset 0 4px var(--accent),3px 3px #fff,4px 4px #4f554c;
+  }
+  .dlv-dialog:has([name=dlv-mode][value=slices]:checked):has([value=story]:checked) .dlv-overview::before {width:18px}
+  .dlv-dialog:has([name=dlv-mode][value=slices]:checked):has([value=square]:checked) .dlv-overview::before {width:32px}
+  .dlv-dialog .dlv-privacy-text,.dlv-dialog .dlv-words-text {font-size:.875rem}
+}
+
+/* Make active touch areas use the height already reserved in the shell.
+   Do not expand the header, toolbar, review window or zoom strip. */
+@media(max-width:1030px) {
+  .studio .src-actions .icon-btn.btn {width:44px;min-height:44px}
+  .studio .sources-pane .pane-top .btn {min-height:44px}
+  .studio .sources-pane .pane-top .drawer-close {width:44px;margin-right:0}
+}
+@media(max-width:660px) {
+  .studio .workspace-tools button {font-size:.875rem;font-weight:560}
+  .studio .workspace-tools button[aria-pressed=true] {font-weight:650}
+  .studio .studio-head .head-right .btn:not(.primary),.studio .studio-head .tool-history .btn {
+    width:44px;min-height:44px;
+  }
+  .studio .studio-head .btn.primary.export-trigger,.studio .studio-head .studio-brand {min-height:44px}
+  .studio .studio-head .studio-brand {justify-content:center;min-width:44px}
+}
+@media(max-width:370px) {
+  .studio .studio-head .head-right .btn:not(.primary),.studio .studio-head .tool-history .btn {width:40px}
+}
+@media(min-height:481px) {
+  .sl-stage.sl-stage.sl-small .sl-zoombar button {min-height:44px}
+}
+@media(forced-colors:active) {
+  .studio .workspace-tools button[aria-pressed=true],.sl-stage .sl-zoombar [aria-pressed=true],
+  .project-destination input:checked+span,.dlv-dialog .dlv-option input:checked+span,.sw-tile[aria-current=true] {
+    outline:2px solid Highlight;outline-offset:-3px;
+  }
+  .studio .src-item.src-selected {border-color:Highlight}
+}

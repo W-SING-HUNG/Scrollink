@@ -1,0 +1,200 @@
+/* The workspace starts with saved projects. The gallery provides example exercises. */
+:root:not(:has(body.is-editing)){scrollbar-gutter:stable}
+@supports not (scrollbar-gutter:stable){
+  html:not(:has(body.is-editing)){overflow-y:scroll}
+}
+.home{
+  --desk-edge:clamp(24px,6vw,100px);
+  --desk-ink:var(--ik-text);--desk-sub:var(--ik-muted);--desk-signal:var(--ik-signal);
+  --shelf-gap:clamp(18px,2.4vw,32px);--shelf-pad:clamp(22px,2.6vw,36px);
+  --desk-width:min(1120px,calc(100% - 2 * var(--desk-edge)));
+  min-height:100vh;min-height:100dvh;line-break:strict;
+  color:var(--ik-text);background:var(--ik-base);font-family:var(--ik-ui)
+}
+.home-header,.desk-main{width:var(--desk-width);margin-inline:auto}
+.home-header,.home-header nav,.home-header nav button,.desk-intro,
+.desk-local,.desk-guide-head,.desk-guide-head button,.desk-shelf-actions,
+.desk-shelf-actions button,.desk-new-copy,.desk-plus,.desk-folder{
+  display:flex;align-items:center
+}
+.home-header,.desk-intro,.desk-guide-head,.desk-shelf-actions{justify-content:space-between}
+.home-header{min-height:76px;gap:12px;border-bottom:1px solid var(--ik-line)}
+.desk-brand{min-height:44px;text-decoration:none;border-radius:8px}
+.home-header nav{min-width:0;gap:13px}
+.home-header nav button,.desk-local,.desk-guide-head button,.desk-shelf-actions button{
+  justify-content:center;min-height:44px;min-width:44px;gap:7px;
+  padding:6px 10px;font-weight:550;font-size:.93rem;line-height:1.4;
+  color:var(--ik-text);border-radius:var(--ik-small)
+}
+.home-header .ac-header{padding-inline:9px 3px}
+.ac-header [data-account-mark]:empty{display:none}
+.ac-header [data-account-mark]{
+  display:grid;place-items:center;border-radius:50%;width:31px;height:31px;flex:none;
+  background:var(--ik-wash);color:var(--ik-proof);
+  font-weight:640;font-size:.9rem;box-shadow:inset 0 0 0 1px #26396d27
+}
+.desk-main{padding-block:clamp(28px,5.5svh,58px) max(32px,env(safe-area-inset-bottom))}
+.desk-intro{margin-bottom:clamp(18px,2.6svh,30px);gap:12px}
+#desk-heading{
+  margin:0;font-family:var(--ik-display);font-size:clamp(2.4rem,3.25vw,3.15rem);
+  line-height:1.25;letter-spacing:.01em;font-weight:700
+}
+.desk-local,.desk-guide-head button{margin-inline-end:-8px;color:var(--ik-muted);font-size:.9rem}
+.desk-local [data-icon]{color:#287456}
+.desk-projects{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:var(--shelf-gap)}
+.desk-projects>*{border-radius:calc(var(--ik-r) + 3px);min-width:0;min-height:260px}
+#home .desk-create{
+  position:relative;isolation:isolate;display:flex;align-items:flex-start;
+  flex-direction:column;justify-content:space-between;
+  width:100%;padding:var(--shelf-pad);gap:30px;text-align:start;
+  color:#fffefa;background:#20231f;overflow:hidden;box-shadow:var(--ik-shadow)
+}
+.desk-plus,.desk-folder{justify-content:center;flex:none}
+.desk-plus{width:46px;height:46px;border-radius:50%;background:var(--ik-signal);color:#191b18}
+.desk-plus svg{stroke-width:2.15}
+.desk-new-copy{
+  align-items:flex-start;flex-direction:column;gap:7px;
+  max-width:58%;text-wrap:balance;line-height:1.4
+}
+.desk-new-copy strong{font-size:clamp(1.35rem,2vw,1.85rem);letter-spacing:.015em;font-weight:660}
+.desk-new-copy small{font-size:clamp(.875rem,1.12vw,.98rem);line-height:1.55;color:#e1e3dd}
+.desk-plate{
+  position:absolute;right:1.4%;top:50%;translate:0 -50%;
+  width:48%;height:auto;max-height:100%;pointer-events:none;z-index:-1
+}
+.desk-shelf{
+  display:flex;align-items:stretch;flex-direction:column;
+  padding:12px clamp(17px,2.3vw,30px) 10px;
+  background:var(--ik-paper);border:1px solid var(--ik-line)
+}
+.desk-pending{margin:auto;color:var(--ik-muted);font-size:.925rem}
+.desk-shelf:not([aria-busy=true]) .desk-pending{display:none}
+#desk-empty{
+  display:flex;align-items:center;gap:18px;flex:1;padding-block:24px
+}
+.desk-folder{border-radius:15px;background:var(--ik-wash);width:58px;height:58px;color:var(--ik-proof)}
+#desk-empty h2,.desk-guide-head h2{font-size:clamp(1.2rem,1.6vw,1.4rem);font-weight:650;line-height:1.4}
+#desk-empty p{margin-top:6px;font-size:.945rem;line-height:1.68;color:var(--ik-muted);text-wrap:pretty}
+.desk-shelf-actions{
+  border-top:1px solid var(--ik-line);gap:0 8px;flex-wrap:wrap;
+  padding-block-start:6px;margin-top:auto
+}
+.desk-shelf-actions button{padding-inline:6px;gap:6px;font-size:.91rem}
+.desk-shelf-actions>[data-act=library]{margin-inline-start:-5px}
+#desk-reopen{margin-inline-end:-5px;margin-inline-start:auto}
+#desk-reopen .desk-archive{color:var(--ik-proof)}
+.desk-shelf-actions:not(:has(>:not([hidden]))){display:none}
+#recent-root:not([hidden]){margin-block:auto}
+#recent-root .recent-entry{min-height:56px;padding:6px;gap:12px}
+#recent-root .recent-heading{margin-block:0;min-height:44px}
+#recent-root .recent-list{border-color:var(--ik-line)}
+#recent-root .recent-list li+li{border-color:#e8e8e1}
+#recent-root .recent-lock{color:var(--ik-proof);width:28px;height:28px;border-radius:7px;background:var(--ik-wash)}
+#recent-root .recent-label{gap:10px}
+#recent-root .recent-date,#recent-root .recent-all{color:var(--ik-muted);font-size:.855rem}
+#recent-root .recent-open{padding:0;font-size:.875rem}
+#recent-root .recent-retry{margin-bottom:12px}
+#home :where(button,a):focus-visible{outline:3px solid var(--ik-proof);outline-offset:3px}
+#home .recent-entry:focus-visible{outline-offset:-2px}
+#home :where(button,a):active{transform:none}
+@media(hover:hover){
+  #home .desk-create:hover{background:#2a2e29}
+  .home-header nav button:hover,.desk-local:hover,.desk-shelf-actions button:hover,
+  .desk-guide-head button:hover,.desk-shelf .recent-entry:hover,.desk-shelf .recent-all:hover{
+    background:#eeeee6
+  }
+}
+@media(max-width:944px){
+  .desk-projects{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+  .desk-new-copy{max-width:60%}
+  .desk-new-copy small{max-width:9em}
+  .desk-plate{right:0;width:45%}
+  .desk-folder{width:48px;height:48px}
+  #desk-empty{gap:13px}
+  #recent-root .recent-open{display:none}
+}
+@media(max-width:740px){
+  .home{--desk-edge:clamp(16px,5vw,28px);--shelf-gap:14px}
+  .home-header{min-height:62px;gap:8px}
+  .home-header nav{gap:3px}
+  .desk-brand img{width:28px;height:28px}
+  .desk-brand .brand-en,.home-header nav [data-act=help] span{display:none}
+  .home-header nav button,.home-header .ac-header{padding-inline:4px;gap:5px}
+  .ac-header [data-account-mark]{width:27px;height:27px;font-size:.82rem}
+  .desk-main{padding-block:20px max(24px,env(safe-area-inset-bottom))}
+  #desk-heading{font-size:1.875rem}
+  .desk-intro{margin-bottom:12px;gap:8px}
+  .desk-local{font-size:.83rem;gap:5px;padding-inline:8px}
+  .desk-projects{grid-template-columns:minmax(0,1fr)}
+  .desk-projects>*{min-height:auto;border-radius:var(--ik-r)}
+  #home .desk-create{padding:20px 22px;min-height:162px;gap:18px}
+  .desk-plus{width:36px;height:36px}
+  .desk-plus svg{width:21px;height:21px}
+  .desk-plate{max-width:190px;right:2%;width:45%}
+  .desk-new-copy{gap:3px;max-width:60%}
+  .desk-new-copy small{font-size:.855rem;max-width:none}
+  .desk-shelf{padding:10px 17px 7px}
+  #desk-empty{padding:8px 0 14px;gap:12px}
+  #desk-empty h2{font-size:1.05rem}
+  #desk-empty p{margin-top:3px;font-size:.88rem;line-height:1.45}
+  .desk-folder{height:40px;width:40px;border-radius:10px}
+  .desk-folder svg{width:22px;height:22px}
+  .desk-shelf-actions{padding-top:2px}
+  .desk-shelf-actions button{font-size:.86rem}
+  #recent-root .recent-entry{min-height:62px;gap:10px}
+  #recent-root .recent-label{gap:2px;align-items:stretch;flex-direction:column}
+  #recent-root .recent-open{display:inline}
+}
+@media(max-width:366px){
+  .desk-folder{display:none}
+  #home .desk-create{padding:17px}
+  .desk-shelf{padding-inline:13px}
+  .desk-shelf-actions button{padding-inline:4px;font-size:.82rem;gap:4px}
+  .desk-shelf-actions [data-act=library] i:last-child{display:none}
+}
+@media(max-height:720px) and (min-width:741px){
+  .home-header{min-height:60px}
+  .desk-main{padding-block:18px 24px}
+  .desk-intro{margin-bottom:14px}
+  .desk-projects>*{min-height:220px}
+  #home .desk-create{padding:24px}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .desk-plate g[class]{transition:transform var(--ik-turn) var(--ik-out)}
+  .desk-plate .plate-top{animation:desk-review .52s var(--ik-out) backwards}
+  .desk-plate .plate-middle{animation:desk-review .48s .05s var(--ik-out) backwards}
+  .desk-plus{transition:rotate var(--ik-turn) var(--ik-out)}
+  @keyframes desk-review{from{transform:translateY(18px)}}
+  @media(hover:hover){
+    .desk-create:hover .plate-top{transform:translateY(-12px)}
+    .desk-create:hover .plate-bottom{transform:translateY(10px)}
+    .desk-create:hover .desk-plus{rotate:90deg}
+  }
+  .desk-create:active .plate-top{transform:translateY(22px)}
+  .desk-create:active .plate-bottom{transform:translateY(-22px)}
+}
+@media(forced-colors:active){
+  .desk-create,.desk-file,.desk-plus,.desk-folder{border:1px solid ButtonText}
+  #home .desk-create .desk-new-copy small{color:ButtonText}
+}
+.desk-create-dialog .sl-dialog-body{padding:3px 24px 20px}
+.desk-create-dialog .sl-dialog-header{padding-bottom:12px}
+.desk-create-dialog .sl-dialog-footer{display:none}
+.desk-create-dialog .sl-dialog-header .icon-btn{min-width:44px;min-height:44px}
+.desk-create-dialog .desk-file{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;border-radius:12px;color:white;background:#202226;font-weight:600;font-size:1.02rem}
+.desk-create-dialog p{font-size:.93rem;color:#555e69;line-height:1.6}
+.desk-create-dialog .desk-formats{margin:9px 0 18px;text-align:center;font-size:.845rem}
+.desk-create-dialog .desk-instructions{display:flex;align-items:flex-start;gap:6px;font-size:.88rem}
+.desk-instructions i{margin-top:3px;flex:none}
+.desk-paste{margin-bottom:12px}
+#desk-boot {padding:24vh 22px;text-align:center;line-height:1.65}
+#desk-boot strong {font-size:1.08rem}
+#desk-boot p {margin-top:8px;color:#525a65;font-size:.94rem}
+@media(prefers-reduced-motion:no-preference) {
+  #desk-boot {animation:desk-boot-ready .12s .4s both}
+  @keyframes desk-boot-ready {from {opacity:0} to {opacity:1}}
+}
+.desk-formats span{display:inline-block;margin-inline:4px}
+@media(max-width:690px){.desk-paste{display:none}.desk-formats span{display:block}}
+@media(pointer:coarse){.desk-paste{display:none}}
+@media(max-width:690px){.desk-create-dialog .sl-dialog-body{padding:6px 17px 17px}}

@@ -1,0 +1,191 @@
+/* The document itself is a neutral, unanimated surface. Only tools, paper
+   outside its boundary, locks, layout options and delivery status have ink. */
+:is(.studio,.sl-dialog){
+ --ink:var(--ik-text);--muted:var(--ik-muted);--accent-ink:var(--ik-accent);
+ --line:var(--ik-line);--sp-rule:var(--ik-line);--sp-ring:var(--ik-proof);
+ --soft:#fff0e8;--sp-checked:#e6f6eb;
+ --sp-table:#e7e8e4;--sp-sheet:0 0 0 1px #26282517,0 1px 2px #28301e09,0 9px 21px -5px #19211b16;
+ --sp-grid:radial-gradient(circle at 1px 1px,#272a241c .85px,transparent 1px)
+}
+#studio .studio-head{color:white;background:var(--ik-text);border-color:var(--ik-text)}
+#studio .studio-head .studio-brand{color:var(--ik-paper);gap:6px;min-height:44px;min-width:44px;padding-inline:0 6px}
+#studio .studio-head .studio-brand img{width:28px;height:28px}
+#studio .studio-brand .desk-back-title{font-size:1rem;font-weight:620;white-space:nowrap}
+@media(max-width:660px){
+ #studio .studio-head .studio-brand{gap:3px;padding:0 3px 0 0}
+ #studio .studio-head .studio-brand img{width:24px;height:24px}
+ #studio .studio-brand .desk-back-title{font-size:.875rem}
+}
+@media(max-width:370px){
+ #studio .studio-brand .desk-back-title{display:none}
+}
+#studio .studio-head :is(.brand-zh,#project-name,.btn.ghost){color:var(--ik-paper)}
+#studio .studio-head .project-id{border-color:#fff3}
+#studio .studio-head #sample-label{background:#40413e;color:#fff}
+#studio .studio-head .btn.ghost:disabled{color:#f8f5eb;opacity:.42}
+#studio .studio-head .btn.ghost:not(:disabled):hover,#studio .studio-brand:hover{color:white;background:#ffffff1a}
+#studio .studio-head .btn.ghost:not(:disabled):hover svg{color:#fff}
+#studio .studio-head .export-trigger{color:#181911;background:#ff704e;border:0;border-radius:10px;font-weight:680}
+#studio .studio-head .export-trigger:hover{background:#ff8769}
+#studio .studio-head #save-indicator{color:#ffcf88}
+#studio .studio-head .save-trigger.saved-here i,#studio .studio-head #save-indicator.up-to-date{color:var(--ik-ok)}
+/* The project title row collapses on phones. Keep the pending-edit
+   cue on the save control, without changing the target's geometry. */
+@media(max-width:865px){
+ #studio .studio-head .save-trigger{position:relative}
+ #studio .studio-head .save-trigger.unsaved::after{
+  position:absolute;content:"";width:7px;height:7px;top:5px;right:5px;
+  background:#ffcf88;box-shadow:0 0 0 2px var(--ik-text);border-radius:50%
+ }
+}
+#studio .studio-head button:focus-visible{outline-color:#ffd7ab;outline-offset:0}
+.ink-status{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1;min-height:35px;
+ flex:none;max-width:12em;white-space:nowrap;padding:0 10px;border-radius:8px;
+ color:#f6f5ee;font:520 .83rem/1.35 var(--ik-ui);font-variant-numeric:tabular-nums}
+.ink-status::before{content:"";width:1.05em;height:.66em;background:var(--ik-signal);flex:none}
+.ink-status:hover,.ink-status:focus-visible{background:#ffffff23}
+@media(max-width:980px){.ink-status{display:none}}
+#studio .workspace-tools{background:var(--ik-paper)}
+#studio .workspace-tools button[aria-pressed=true]{color:#fff;background:var(--ik-text)}
+#studio .workspace-tools button[aria-pressed=true] svg{color:#ff936d}
+#studio .workspace-tools button[data-tool=mask][aria-pressed=true],
+#studio .workspace-tools button[data-tool=match][aria-pressed=true]{background:var(--ik-accent)}
+#studio .workspace-tools button[data-tool=mask][aria-pressed=true] svg,
+#studio .workspace-tools button[data-tool=match][aria-pressed=true] svg{color:white}
+#studio .workspace-tools button:not([aria-pressed=true],.has-review):hover{background:#f3eee6}
+#studio .sources-pane,#studio .inspect-pane{background:var(--ik-base)}
+#studio .pane-top,#studio .source-footer,#studio .sl-zoombar{background:var(--ik-paper)}
+#studio .pane-top h2{display:flex;align-items:center;gap:6px}
+#studio #source-count{font-family:var(--ik-mono);font-size:.85rem;background:var(--ik-wash);color:var(--ik-proof)}
+#studio .src-item{border-radius:12px;border-color:var(--ik-line);box-shadow:0 2px 4px #20231c05}
+#studio .src-selected{border-color:var(--ik-accent);box-shadow:inset 3px 0 var(--ik-accent)}
+#studio .src-badge{font-family:var(--ik-mono)}
+#studio .src-meta .src-size,#studio .source-dim #dimension-label{font-variant-numeric:tabular-nums}
+#studio .sl-stage,.sl-dialog.dlv-dialog .dlv-visual,
+.sl-dialog.sl-sweep .sw-mat,.sl-reader-dialog .sl-stage{
+ background-color:var(--sp-table);
+ background-image:var(--sp-grid);background-size:16px 16px
+}
+#studio .sl-stage:is([data-sl-tool=mask],[data-sl-tool=match]){background-color:#f3eee6;background-size:12px 12px}
+#studio .sl-zoombar [aria-pressed=true]{background:var(--ik-wash);color:var(--ik-proof);box-shadow:inset 0 0 0 1px #2c478f82}
+#studio .workspace-tools :is(.tool-review,.tool-excerpt) svg{color:var(--ik-proof)}
+#studio #finish-status{background:var(--ik-wash);color:#233765;border-color:#b6c4e1}
+#studio #finish-status button{color:#202f66}
+#studio .inspect-pane .inspect-tabs [aria-pressed=true]{color:var(--ik-text)}
+#studio .inspect-pane .inspect-tabs [aria-pressed=true]:after{background:var(--ik-signal)}
+#studio .inspect-pane .mask-row.is-chosen{background:var(--ik-wash)}
+.sl-dialog .sl-dialog-title h2{font-weight:730;line-height:1.32;letter-spacing:-.025em}
+.sl-dialog .sl-dialog-header>.icon-btn{color:var(--ik-text);background:#efefe9}
+.sl-dialog .sl-dialog-header>.icon-btn:hover{background:#e4e6df}
+.sl-dialog:is(.sl-sweep,.project-panel,.desk-create-dialog,.dlv-dialog) .sl-dialog-title h2::before{
+ display:inline-block;content:"";width:.94em;height:.78em;margin-right:.56em;
+ background:linear-gradient(var(--ik-signal),var(--ik-signal)) no-repeat left top/87% 43%,
+ linear-gradient(currentColor,currentColor) no-repeat right bottom/87% 43%;
+ vertical-align:-.005em
+}
+.sl-dialog :is(.btn.primary,.desk-file){background:var(--ik-text);color:white;border-radius:var(--ik-control)}
+.sl-dialog :is(.btn.primary,.desk-file):hover:not(:disabled){background:#353832}
+.desk-create-dialog .desk-file svg{color:#ff8d68}
+.sl-dialog.desk-create-dialog.is-dragging .desk-file{
+ outline:2px dashed var(--ik-signal);outline-offset:-6px;background:var(--ik-proof)
+}
+.sl-dialog.desk-create-dialog .desk-formats{font-variant-numeric:tabular-nums;color:var(--ik-muted)}
+.sl-dialog.project-panel .project-password-help{background:var(--ik-wash);color:#2c3d67;line-height:1.5}
+.sl-dialog.project-panel .project-field input:focus-within{border-color:var(--ik-proof);box-shadow:0 0 0 2px var(--ik-wash)}
+.sl-dialog.project-panel .project-item{border-color:var(--ik-line)}
+.sl-dialog.project-panel .project-item .project-open>i{background:var(--ik-base);color:var(--ik-text)}
+.sl-dialog.project-panel .project-open:hover>i{background:var(--ik-light);color:var(--ik-accent)}
+.sl-dialog.project-panel .project-destination input:checked+span{background:var(--ik-paper);color:var(--ik-accent);box-shadow:0 0 0 1px var(--ik-accent)}
+.sl-dialog.sl-sweep .sw-count.sw-complete{color:#154a32;background:var(--ik-ok)}
+/* The same native format group is available *before* opening settings
+   when the options rail has room. Mobile keeps every pixel of the proof. */
+.dlv-dialog .dlv-format-wrap legend{color:var(--ik-muted);font-size:.84rem;letter-spacing:.04em}
+.dlv-dialog .dlv-format-wrap .dlv-tabs{padding:0;gap:6px;background:none}
+.dlv-dialog .dlv-format-wrap .dlv-option span{
+ display:flex;align-items:center;justify-content:center;min-height:48px;
+ border-radius:9px;box-shadow:inset 0 0 0 1px var(--ik-line-bold);font-weight:570;color:#444841;
+ font-size:.91rem;background:#fff;gap:6px
+}
+.dlv-dialog .dlv-format-wrap .dlv-option input:checked+span{
+ background:var(--ik-text);box-shadow:none;color:white;font-weight:610
+}
+.dlv-dialog .dlv-format-wrap .dlv-option input:checked+span svg{color:#ff9775}
+.dlv-dialog .dlv-format-wrap .dlv-option input:focus-visible+span{outline:3px solid var(--ik-proof);outline-offset:2px}
+.dlv-dialog.dlv-inspecting .dlv-format-wrap{display:none}
+.dlv-dialog .dlv-config{font-variant-numeric:tabular-nums}
+.dlv-dialog .dlv-fields {gap:20px}
+.dlv-dialog .dlv-overview{
+ align-items:center;padding:18px 14px;gap:5px 12px;border:1px solid #dcded4;border-radius:14px;
+ background:var(--ik-base)
+}
+.dlv-dialog .dlv-overview .dlv-kind{font-size:1.16rem;color:var(--ik-text)}
+.dlv-dialog .dlv-overview .dlv-dims{font:550 .85rem/1.5 var(--ik-mono);letter-spacing:-.02em}
+.dlv-dialog .dlv-overview .dlv-description{font-size:.855rem;line-height:1.52}
+.dlv-dialog .dlv-checks{gap:12px}
+.dlv-dialog .dlv-checks .btn.dlv-screen:not(:disabled):not(.dlv-reviewed){color:var(--ik-proof);background:var(--ik-wash);border-color:transparent}
+.dlv-dialog .dlv-checks .btn.dlv-screen:not(.dlv-reviewed) svg{color:currentColor}
+.dlv-dialog .dlv-checks .btn.dlv-reviewed{background:var(--ik-ok);border:0;color:#124c2b}
+.dlv-dialog .dlv-checks .btn.dlv-reviewed svg{color:currentColor}
+.dlv-dialog .dlv-privacy-text{line-height:1.57}
+.dlv-dialog .dlv-recheck .dlv-privacy-text{color:var(--ik-accent)}
+.dlv-dialog .dlv-buttons .btn{border-radius:var(--ik-control)}
+.dlv-dialog .dlv-buttons .btn.dlv-save[href]{font-weight:640;background:var(--ik-text);color:white}
+.dlv-dialog .dlv-buttons .btn.dlv-save[href] svg{color:#ff916f}
+.dlv-dialog .dlv-nav {color:var(--ik-text)}
+.dlv-dialog .dlv-nav .dlv-zoom{border:1px solid #b7bbb1;background:var(--ik-paper);color:var(--ik-text)}
+.dlv-dialog .dlv-visual:not(:has(.dlv-marker:not([hidden]))) .dlv-page{font-weight:650}
+@media(min-width:991px) and (min-height:580px){
+ .dlv-dialog:not(.dlv-configuring) .dlv-format-wrap .dlv-tabs .dlv-option span{flex-direction:column;min-height:76px;gap:8px}
+ .dlv-dialog:not(.dlv-configuring) .dlv-format-wrap .dlv-tabs svg{width:21px;height:21px}
+ .dlv-dialog .sl-dialog-title h2{font-size:1.3rem}
+ .dlv-dialog .dlv-quick{gap:19px}
+ .dlv-dialog .dlv-checks .btn{min-height:44px}
+ .dlv-dialog .dlv-buttons .btn.dlv-save[href]{min-height:49px}
+}
+@media(max-height:539px){
+ .dlv-dialog .dlv-fields{gap:9px}
+ .dlv-dialog .dlv-overview{padding:8px;gap:2px 10px}
+ .dlv-dialog .dlv-format-wrap .dlv-option span{min-height:39px}
+ .dlv-dialog .dlv-format-wrap legend{margin-bottom:3px}
+}
+@media(max-width:665px) and (min-height:540px),(max-width:560px){
+ .dlv-dialog:not(.dlv-configuring) .dlv-format-wrap{display:none}
+ .dlv-dialog .dlv-fields{gap:13px}
+ .dlv-dialog .dlv-checks{gap:5px 12px}
+ .dlv-dialog .dlv-checks .dlv-privacy:has(+.dlv-words-note[hidden]){flex-direction:row;gap:10px;align-items:center}
+ .dlv-dialog .dlv-checks .dlv-privacy:has(+.dlv-words-note[hidden]) .dlv-screen{flex:none}
+ .dlv-dialog .dlv-checks .btn.dlv-screen{padding-inline:8px;min-height:37px}
+ .dlv-dialog .dlv-privacy-text{line-height:1.4}
+ .dlv-dialog .dlv-nav .btn.dlv-zoom{background:var(--ik-paper)}
+ .dlv-dialog .sl-dialog-title h2{font-size:1.05rem}
+ .dlv-dialog .sl-dialog-footer .dlv-stage-note{min-height:1rem}
+}
+@media(max-width:350px){
+ .sl-dialog:is(.dlv-dialog,.sl-sweep) .sl-dialog-title h2::before{display:none}
+}
+@media(forced-colors:active){
+ .studio .studio-head,.studio .studio-head .btn{border-block:1px solid CanvasText}
+ .ink-status,.dlv-dialog .dlv-format-wrap .dlv-option span{outline:1px solid ButtonText;outline-offset:-2px}
+ .dlv-dialog .dlv-format-wrap .dlv-option input:checked+span{text-decoration:underline}
+ .sl-dialog .sl-dialog-title h2::before{display:none}
+}
+.ink-status[data-act=seam-list]::before{
+ height:.72em;background:linear-gradient(to bottom,#dddecd 0 40%,transparent 40% 60%,#ff805e 60% 100%)
+}
+#studio .inspect-seam{display:block;width:100%;font-size:.9rem}
+#studio .ink-seam-slice{
+ display:block;position:relative;margin:0 11px 11px;overflow:hidden;
+ aspect-ratio:25/6;border-radius:5px;box-shadow:0 0 0 1px #15191320;background:var(--ik-base)
+}
+#studio .ink-seam-slice canvas{display:block;width:100%;height:100%;object-fit:contain}
+#studio .ink-seam-slice:before,#studio .ink-seam-slice:after{
+ content:"";position:absolute;top:var(--ik-y);inset-inline:0;height:2px;transform:translateY(-50%);
+ background:linear-gradient(to right,#ff7854 0 8%,transparent 8% 92%,#ff7854 92% 100%)
+}
+#studio .ink-seam-slice:after{height:1px;border-top:1px dashed #fd5424;opacity:0;background:none}
+#studio .inspect-seam:is(:hover,:focus-visible) .ink-seam-slice:after{opacity:1}
+#studio .inspect-seam:is(:hover,:focus-visible){border-color:var(--ik-accent)}
+@media(prefers-reduced-motion:no-preference){
+ #studio .ink-seam-slice:after{transition:opacity .15s ease}
+}
+

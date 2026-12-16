@@ -1,0 +1,129 @@
+/* Current task examples. All three cards open real editor actions, not
+   miniature copies of the app; their artwork uses only fictional inputs. */
+.desk-guide{margin-top:clamp(28px,5.5svh,56px)}
+.desk-guide-head{margin-bottom:12px;gap:12px}
+.desk-guide-head button{color:var(--ik-text)}
+.desk-tour{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,24px)}
+.ink-desk{
+  border:1px solid var(--ik-line);background:var(--ik-paper);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;justify-items:start;min-width:0;
+  border-radius:var(--ik-r);overflow:hidden;text-align:start
+}
+.ink-proof-note{
+  display:grid;gap:4px;min-width:0;
+  padding:17px 4px 18px 20px;font-weight:650;font-size:1.055rem;line-height:1.42
+}
+.ink-proof-note small{font-weight:450;color:var(--ik-muted);font-size:.88rem}
+.ink-desk>[data-icon]{margin-right:18px;color:var(--ik-muted)}
+.desk-art{
+  width:100%;min-width:0;height:clamp(112px,15.3svh,152px);
+  display:grid;place-items:center;grid-column:1/-1;overflow:hidden;isolation:isolate
+}
+.art-stitch{background:#dfe3f6}
+.art-privacy{background:#d6eae0}
+.art-proof{background:#f7dfd0}
+.proof-triptych,.ink-join{display:flex;align-items:center;justify-content:center;gap:6px}
+.desk-art img{
+  display:block;object-position:top center;
+  box-shadow:0 1px 3px #231e1b2a,0 7px 11px -5px #302d2633;
+  border-radius:4px
+}
+.ink-join img{object-fit:cover;width:46px;height:84px}
+.ink-join img:nth-child(2){translate:0 5px}
+.ink-join img:nth-child(3){translate:0 -4px}
+.proof-triptych img{object-fit:contain;width:64px;height:auto;border-radius:1px}
+.desk-bubble{display:flex;align-items:flex-start;gap:11px}
+.desk-avatar{
+  display:grid;place-items:center;background:#15685e;color:white;
+  width:38px;height:38px;font:600 1.125rem/1 var(--ik-mono);border-radius:9px
+}
+.desk-example{display:grid;gap:9px;font-size:1rem;line-height:1.36;font-weight:560}
+.desk-example i{display:block;width:42px;height:10px;border-radius:2px;background:#1b1c1d}
+.desk-example{position:relative;isolation:isolate;padding:0 14px 10px 14px}
+.desk-example i{margin:0 0 11px -14px}
+.desk-example:before{
+  content:"";position:absolute;inset:20px 0 0;z-index:-1;
+  background:white;border-radius:4px 10px 10px 10px;box-shadow:0 3px 10px #1f302512
+}
+@media(hover:hover){
+  .ink-desk:hover{border-color:#85877e;box-shadow:var(--ik-shadow)}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .ink-join img,.desk-avatar,.desk-example i{
+    transition:translate var(--ik-turn) var(--ik-out),scale var(--ik-turn) var(--ik-out)
+  }
+  @media(hover:hover){
+    .ink-desk:hover .ink-join img{translate:0 0}
+    .ink-desk:hover .desk-example i{scale:1.15 1}
+    .ink-desk:hover .desk-avatar{scale:1.09}
+  }
+}
+@media(max-width:944px) and (min-width:741px){
+  .ink-proof-note{font-size:.97rem;padding-inline-start:13px}
+  .ink-proof-note small{font-size:.8rem}
+  .ink-desk>[data-icon]{margin-right:12px}
+  .proof-triptych,.ink-join{gap:4px}
+  .proof-triptych img{width:53px}
+  .ink-join img{width:38px;height:73px}
+}
+@media(max-width:740px){
+  .desk-guide{margin-top:18px}
+  .desk-guide-head{margin-bottom:6px}
+  .desk-guide-head h2{font-size:1.16rem}
+  .desk-guide-head button{font-size:.875rem;gap:4px}
+  .desk-tour{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ink-desk{grid-template-columns:auto minmax(0,1fr) auto;gap:13px;padding:8px;border-radius:13px}
+  .ink-desk>[data-icon]{margin-right:4px}
+  .ink-proof-note{font-size:1rem;padding:0}
+  .ink-proof-note small{font-size:.83rem}
+  .desk-art{height:66px;width:98px;grid-column:auto;border-radius:8px}
+  .ink-join,.proof-triptych{gap:2px}
+  .ink-join img{width:18px;height:39px;border-radius:1px}
+  .proof-triptych img{width:25px}
+  .desk-bubble{scale:.46;white-space:nowrap;max-width:0;justify-content:center}
+  .desk-avatar,.desk-example{flex:none}
+}
+@media(max-width:366px){
+  .ink-desk{gap:10px}
+  .desk-art{width:76px;height:58px}
+  .ink-join img{width:14px;height:32px}
+  .proof-triptych img{width:20px}
+  .desk-bubble{scale:.37}
+  .ink-proof-note{font-size:.93rem}
+  .ink-proof-note small{font-size:.78rem}
+}
+@media(max-height:720px) and (min-width:741px){
+  .desk-guide{margin-top:20px}
+  .desk-guide-head{margin-bottom:7px}
+  .desk-art{height:108px}
+  .ink-proof-note{padding-block:12px}
+}
+@media(forced-colors:active){
+  .desk-art{border:1px solid ButtonText}
+  .desk-avatar,.desk-example i{border:1px solid currentColor}
+}
+.ink-roll{display:grid;gap:8px}
+.ink-sample{width:100%;padding:11px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;text-align:start;background:var(--ik-paper);border:1px solid var(--ik-line);border-radius:13px;color:var(--ik-text)}
+.ink-sample img{display:block;object-fit:cover;object-position:top center;width:44px;height:55px;border-radius:5px;box-shadow:0 1px 4px #1a1c151b,0 0 0 1px #1c1c1312}
+.ink-sample-name{display:grid;gap:4px}
+.ink-sample-name strong{display:block;font-size:1rem;line-height:1.32;letter-spacing:.015em}
+.ink-sample-name span{text-wrap:balance;color:var(--ik-muted);font-size:.875rem;font-weight:450;line-height:1.45}
+.ink-sample-go{display:inline-flex;align-items:center;color:var(--ik-accent)}
+.ink-sample:is(:focus-visible,:active){border-color:var(--ik-proof);background:var(--ik-wash)}
+.ink-sample:focus-visible{outline:3px solid var(--ik-proof);outline-offset:1px}
+.ink-sample-book .sl-dialog-body{padding-block:8px 18px}
+.ink-sample-book .sl-dialog-header .icon-btn{height:44px;width:44px}
+@media(max-width:400px){
+ .ink-sample{gap:10px;padding:10px}
+ .ink-sample img{width:36px;height:50px}
+ .ink-sample-name span{font-size:.835rem}
+}
+@media(hover:hover){
+ .ink-sample:hover{background:var(--ik-wash);border-color:var(--ik-proof)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .ink-sample,.ink-sample-go,.ink-sample img{transition:background-color .18s ease,border-color .18s ease,translate .21s var(--ik-out)}
+ .ink-sample:hover .ink-sample-go{translate:3px 0}
+ .ink-sample:hover img{translate:0 -2px}
+}

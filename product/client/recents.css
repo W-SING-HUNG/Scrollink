@@ -1,0 +1,106 @@
+/* The returning visitor has already made something; show real file names,
+   not thumbnails of private conversations or a shelf of starter templates. */
+.recent-panel {
+  width:100%;min-width:0;color:var(--ink,#191a1f);
+}
+.recent-heading,.recent-entry,.recent-label,.recent-retry {
+  display:flex;align-items:center;gap:16px;
+}
+.recent-heading {justify-content:space-between;gap:12px;margin-bottom:6px}
+.recent-heading h2 {font-size:1.125rem;line-height:1.45;letter-spacing:-.02em;font-weight:660}
+.recent-all {
+  min-height:44px;min-width:44px;padding:8px 6px;
+  font-size:.91rem;line-height:1.4;font-weight:540;
+  color:#4d555f;border-radius:8px;
+}
+.recent-list {list-style:none;padding:0;margin:0;border-top:1px solid #e3e6ea}
+.recent-list li {min-width:0}
+.recent-list li+li {border-top:1px solid #eceef1}
+.recent-entry {
+  width:100%;min-height:67px;padding:10px 6px;
+  justify-content:flex-start;gap:16px;border-radius:8px;text-align:start;
+}
+.recent-entry:active:not(:disabled) {transform:none;background:#f2f4f7}
+.recent-lock {flex:none;display:grid;place-items:center;width:24px;color:#616873}
+.recent-label {flex:auto;min-width:0;justify-content:space-between}
+.recent-name {
+  flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:1rem;font-weight:570;line-height:1.5;
+}
+.recent-date {font-size:.9rem;color:#5c636e;font-variant-numeric:tabular-nums;white-space:nowrap}
+.recent-open {
+  color:#3b434d;font-size:.91rem;font-weight:540;padding-inline-start:14px;
+  line-height:1.5;flex:none;
+}
+.recent-explanation {font-size:1rem;line-height:1.6;color:#4d5560;overflow-wrap:anywhere}
+.recent-retry {margin-top:10px;gap:10px;flex-wrap:wrap}
+.recent-retry .btn {min-height:44px}
+.project-unlock .sl-dialog-description {overflow-wrap:anywhere}
+.project-panel .sl-dialog-footer>.btn,.project-panel .sl-dialog-header>.icon-btn,
+.project-panel .project-field input {min-height:44px}
+.project-panel .sl-dialog-header>.icon-btn {width:44px;flex:none}
+@media(hover:hover) {
+  .recent-entry:hover,.recent-all:hover {background:#f6f7f9}
+  .recent-entry:hover .recent-open,.recent-all:hover {color:#ad351e}
+}
+@media(max-width:600px) {
+  .recent-heading {margin-bottom:2px}
+  .recent-heading h2 {font-size:1.04rem}
+  .recent-all {font-size:.89rem}
+  .recent-entry {min-height:70px;gap:11px;padding:10px 4px 10px 0}
+  .recent-label {flex-direction:column;align-items:stretch;gap:2px}
+  .recent-open {padding-inline-start:0}
+  .recent-date {font-size:.875rem;line-height:1.45}
+  .recent-lock {width:22px}
+}
+@media(forced-colors:active) {
+  .recent-all,.recent-entry {border:1px solid ButtonText}
+}
+
+.project-password-help {
+  font-size:.9rem;line-height:1.6;color:#4c535e;overflow-wrap:anywhere;
+  background:#f5f6f8;padding:10px 12px;border-radius:9px;
+}
+.project-panel .project-field,.project-panel .project-destination span {font-size:.89rem}
+.project-panel .project-destination label {min-height:44px}
+.project-panel .project-destination span {align-self:stretch;display:grid;align-items:center}
+.project-panel .project-open small {font-size:.8rem}
+.project-panel .project-item .icon-btn {width:44px;min-height:44px}
+@media(max-width:375px) {
+  .project-panel .project-item {gap:3px}
+  .project-panel .project-open {gap:8px;padding-inline:2px}
+  .project-panel .project-open>i {width:27px;height:32px}
+}
+
+.project-panel .library-bar select,.project-panel .library-search {height:44px}
+.project-panel .library-search input {font-size:1rem}
+.project-panel .project-manage-actions .btn,.project-panel .project-empty button {min-height:44px}
+
+.recent-heading:not(:has(button)) {margin-block:6px 13px}
+.project-panel .project-field>span {display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.project-name-help {font-size:.83rem;font-weight:480;color:#5c636e}
+.project-panel .library-search input {min-height:44px}
+@media(max-height:690px) {
+  .project-panel .sl-dialog-body {gap:10px}
+  .project-panel .sl-dialog-header {padding-block:12px}
+  .project-panel .sl-dialog-footer {padding-block:10px}
+  .project-password-help {padding-block:7px}
+}
+.project-panel .project-replace {min-height:44px;flex:none;align-items:center}
+.project-panel .project-password-help {text-wrap:pretty}
+@media(min-width:601px) and (max-height:690px) {
+  .recent-entry {min-height:54px;padding-block:7px}
+  .recent-heading {margin-bottom:2px}
+  .recent-heading:not(:has(button)) {margin-block:2px 8px}
+}
+
+/* Truncate the stem, never the number identifying a saved copy. */
+.project-copy-title {
+  display:flex;min-width:0;gap:6px;align-items:center;direction:ltr;
+}
+.project-copy-title>bdi {min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.project-copy-tag {
+  flex:none;font-size:.81rem;font-weight:580;line-height:1.55;
+  padding-inline:6px;background:#edf0e8;color:#3a4e39;border-radius:4px;
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
